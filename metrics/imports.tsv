@@ -507,3 +507,5 @@
 2026-11-28T00:00:58Z	backfill-openwall	2026-11-27..2026-11-28	8	diff-skip-known	8	8	4
 2026-11-28T07:36:12Z	import-maildir	0	0	0	0	none
 2026-11-28T07:35:38Z	backfill-openwall	2026-11-27..2026-11-28	12	diff-skip-known	12	12	0
+2026-11-28T16:50:03Z	import-maildir	1	1	0	0	none
+2026-11-28T16:49:24Z	backfill-openwall	2026-11-27..2026-11-28	12	diff-skip-known	12	12	1

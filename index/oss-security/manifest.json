@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "source": "oss-security",
-  "generated_at": "2026-11-28T07:36:24Z",
-  "built_from": {"0": "d8cf6e08db1940adcb6a31ea389339fdbf1a440d"},
+  "generated_at": "2026-11-28T16:50:17Z",
+  "built_from": {"0": "16c150f1346f08736c67a5aa27ce930f3000b06c"},
   "messages": {
     "2008": {"count": 1358, "sha256": "e7a49d2a86e94083b6358b2ed13d49bea50c5a5d998a0296ad83b098d1288745"},
     "2009": {"count": 1103, "sha256": "ecf8d86e677c520c89bc87030d27f6525c4269c5873c93cc86eca3739b9feda1"},
@@ -22,7 +22,7 @@
     "2023": {"count": 1172, "sha256": "a2ff81100186bb25b2e77f3a5e8ebfd717463b20cfe20ce3a4a80ef252ea14a3"},
     "2024": {"count": 1150, "sha256": "f3b3fec21f5b7006c5cde347e18b71a5f46d3cf856c4b777a25f00358553f831"},
     "2025": {"count": 1168, "sha256": "94f46ce6faa230b5aed67258dabf115150810a54ef65d125c5f557ca88b345d4"},
-    "2026": {"count": 3525, "sha256": "345189c532b4703af3b276eb4df8cf642462bca7a2f7b2fbb2570cc0e49f2fcb"}
+    "2026": {"count": 3526, "sha256": "1dc2bc03cbd0a97bcbe5c408e53363da3541f0bd59e76249c31501c958f3113b"}
   },
   "cves": {
     "1066": {"count": 1, "sha256": "4dcffb7e8d60aa1b367c7b8db41fdea60c047a11e651485a40d5f23bd46a81bb"},
@@ -59,7 +59,7 @@
     "2107": {"count": 2, "sha256": "41230acd99f8e1fb3b01f90458127f719cebfa1fa6c17a041a4d2f5ab55685de"}
   },
   "ghsas": {
-    "all": {"count": 797, "sha256": "8076a3c4a5821ab9487cba966e92a40cc778bbebbb9699855f7d3a5f99195606"}
+    "all": {"count": 798, "sha256": "a141de04d564c3e1f0ae359c9398ecd1705f9dc91ae87012bde965cc9425cdde"}
   },
   "bodies": {
     "2008": {"count": 1358, "bytes": 1663747, "sha256": "1ee6b51cb617314a412d0ea36f9a38bb3c62f7df469948979f6293434b77529f"},
@@ -80,10 +80,10 @@
     "2023": {"count": 1172, "bytes": 3134803, "sha256": "c75359562f1dd90e778f9e640441a795acfdbcf41b08a32aa597b76ccbeec86a"},
     "2024": {"count": 1150, "bytes": 3138855, "sha256": "25c65440eebb454a52f4528ae544534892cd92d66c5013de5b84c6aa753857c9"},
     "2025": {"count": 1168, "bytes": 2989772, "sha256": "39030515cec42d77df1eb942ca7bacd8756d7897642358a5078b1038b3d00cc1"},
-    "2026": {"count": 3525, "bytes": 10099066, "sha256": "4f24c89825a49d159b1d53c1731fccb3116197b021c0f2bd3012e5659f8c6e48"}
+    "2026": {"count": 3526, "bytes": 10101825, "sha256": "b2df09785a09ab490cd2a9096a2b7457647458f724b905fb6df662d05469508d"}
   },
-  "total_messages": 35402,
-  "total_stored": 49046,
+  "total_messages": 35403,
+  "total_stored": 49047,
   "total_cves": 23622,
-  "total_ghsas": 797
+  "total_ghsas": 798
 }
