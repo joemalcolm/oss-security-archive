@@ -1,0 +1,380 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Apache OpenMeetings: 18 CVEs fixed in 9.2.0</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="3">[&lt;prev]</a> <a href="5">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CAJmbs8gR=aWK3uHrpBo6EYJbXkKOikc4BrdZ=4dNe3uZDUv_Vg&#64;mail.gmail.com&gt;
+Date: Mon, 30 Nov 2026 10:16:34 +0700
+From: Maxim Solodovnik &lt;solomax&#64;...che.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Cc: security &lt;security&#64;...nmeetings.apache.org&gt;
+Subject: Apache OpenMeetings: 18 CVEs fixed in 9.2.0
+
+On 29 November the Apache OpenMeetings PMC published 18 security
+advisories. All of
+the issues are fixed in Apache OpenMeetings 9.2.0, and we recommend upgrading.
+
+---------
+
+Apache OpenMeetings: Missing Event description sanitizing during CalDAV import
+CVE-2026-79096 (low):
+<a href="https://openmeetings.apache.org/security.html#cve-2026-79096-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-79096-apache-openmeetings-apache-openmeet</a>
+
+The attacker can create an appointment with XSS in description and it
+will be imported to OM as-is via CalDAV import. XSS may bypass the
+same-origin policy and can steal sensitive browser data like cookies
+or session tokens, redirect users, or let attackers rewrite page
+content. Severity is low due this functionality seems to be (almost)
+unused (no feedback/issues since it was introduced).
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 3.3.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Room private files are accessible to any authenticated user
+CVE-2026-80232 (critical)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-80232-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-80232-apache-openmeetings-apache-openmeet</a>
+
+A regular authenticated user can list private-room root file metadata
+for a room they are not authorized to enter by requesting the room
+file listing endpoint with parentId=-2. File contents can be retrieved
+by calling room file web service with manually changed uid field.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 3.3.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: User impersonation via "Generate URL" functionality
+CVE-2026-80257 (critical)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-80257-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-80257-apache-openmeetings-apache-openmeet</a>
+
+Attacker can use "Generate URL" UI dialog to capture valid request and
+resend it with modified parameters to get invitation URL and be
+authorized as any other OM user.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 2.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Authenticated user can export/delete any other
+user's entire private-chat history
+CVE-2026-80334 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-80334-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-80334-apache-openmeetings-apache-openmeet</a>
+
+Any authenticated user can export and delete any other user's entire
+private-chat history.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: User with extended rights in one room can perform
+admin actions in other rooms
+CVE-2026-81037 (important)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-81037-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-81037-apache-openmeetings-apache-openmeet</a>
+
+Any user is moderator in their private room. As moderator they can
+grant/deny rights (and kick/mute) participants in any other room.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: SIP Dialer AMI Command Injection
+CVE-2026-86459 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-86459-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-86459-apache-openmeetings-apache-openmeet</a>
+
+If server has active Asterisk integration. An attacker can inject
+custom command via extension number with CRLF delimited payload.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: OAuth2 Login Flow Does Not Validate the state Parameter
+CVE-2026-86549 (important)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-86549-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-86549-apache-openmeetings-apache-openmeet</a>
+
+When OAuth2 login is enabled, state value for the authorization
+request is not used. An attacker can force a victim browser to
+complete login into an attacker-controlled OAuth-linked account. This
+is login CSRF and can support phishing, data confusion, or actions
+performed under the wrong account context.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Appointment ownership can be taken by any
+authenticated user
+CVE-2026-87728 (important)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-87728-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-87728-apache-openmeetings-apache-openmeet</a>
+
+Any OM user can take ownership of any calendar appointment via crafted
+webservice call.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Any authenticated user can read private appointment details
+CVE-2026-88468 (important)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-88468-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-88468-apache-openmeetings-apache-openmeet</a>
+
+Any authenticated user can read private appointment details for
+arbitrary appointments by id, bypassing the calendar visibility model.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: WebSession for password protected invitation is
+created without password check
+CVE-2026-89194 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-89194-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-89194-apache-openmeetings-apache-openmeet</a>
+
+An attacker can get authenticated WebSession by following
+password-protected invitation link without entering password. As a
+result room files and/or recordings can be accessed by "guessing"
+their ID.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Room file upload places files into arbitrary storage
+CVE-2026-92089 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-92089-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-92089-apache-openmeetings-apache-openmeet</a>
+
+Authenticated attacker with PRESENTER right in any room can upload
+file to the private room files of any user, room private files of any
+room, or group specific files of any group.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 5.0.1 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Whiteboard File References Allow Cross-User File Reads
+CVE-2026-92840 (important)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-92840-apache-openmeetings-apache-openmeet" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-92840-apache-openmeetings-apache-openmeet</a>
+
+A room participant with WHITEBOARD or PRESENTER rights can plant a
+whiteboard object that references another user's file id. The download
+endpoint fetches the file by unscoped id and only checks that the
+attacker's own whiteboard contains a matching reference, allowing the
+attacker to download private files.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Group admin can manage other groups
+CVE-2026-107933 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-107933-apache-openmeetings-apache-openmee" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-107933-apache-openmeetings-apache-openmee</a>
+
+User with GROUP_ADMIN rights can edit any user in managed group
+including: remove ADMIN rights, remove user from any group (included
+unmanaged), change personal data.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: LDAP authentication bypass via empty password
+CVE-2026-112162 (important)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-112162-apache-openmeetings-apache-openmee" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-112162-apache-openmeetings-apache-openmee</a>
+
+Precondition: this works only against a directory that accepts an
+unauthenticated bind (RFC 4513 5.1.2 - simple bind, non-empty DN,
+zero-length password). An unauthenticated remote attacker can log in
+as any existing LDAP-backed user by submitting that user's login with
+an EMPTY password.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Profile Image pictureUri Path Traversal Allows
+Arbitrary File Read
+CVE-2026-115625 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-115625-apache-openmeetings-apache-openmee" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-115625-apache-openmeetings-apache-openmee</a>
+
+Prerequisite: Attacker got SOAP level access and set pictureUri of any
+user to be relative path to desired resource. A logged-in user can
+read arbitrary files readable by the JVM once a traversal pictureUri
+is present, including configuration files, database files, keystores,
+and other secrets.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Stored XSS via unvalidated profilePictureUri
+CVE-2026-115626 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-115626-apache-openmeetings-apache-openmee" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-115626-apache-openmeetings-apache-openmee</a>
+
+Prerequisite: Attacker got SOAP level access and set pictureUri of any
+user to have javascript in it. As a result injected javascript will be
+executed in browser of any logged-in OM user.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Any room can be modified by any authenticated user
+CVE-2026-134747 (critical)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-134747-apache-openmeetings-apache-openmee" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-134747-apache-openmeetings-apache-openmee</a>
+
+Any OM user can modify any Room in a system via crafted webservice call.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 5.1.0 before 9.2.0.
+
+---------
+
+Apache OpenMeetings: Unauthorized access to private audio/video streams
+CVE-2026-135119 (moderate)
+<a href="https://openmeetings.apache.org/security.html#cve-2026-135119-apache-openmeetings-apache-openmee" rel="nofollow">https://openmeetings.apache.org/security.html#cve-2026-135119-apache-openmeetings-apache-openmee</a>
+
+Knowledge of a valid stream UID is sufficient to access the media
+stream. Because UIDs are unguessable, this affects anyone with prior
+room access - a current participant, a user who left the room, or one
+who was kicked.
+Fixed In: 9.2.0
+Affected: Apache OpenMeetings: from 6.0.0 before 9.2.0. Apache
+OpenMeetings Docker: from 6.0.0 before 9.2.0.
+
+
+Thanks,
+Maxim Solodovnik
+on behalf of the Apache OpenMeetings PMC
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
