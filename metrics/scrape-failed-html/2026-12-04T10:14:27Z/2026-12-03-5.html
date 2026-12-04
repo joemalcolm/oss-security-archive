@@ -1,0 +1,198 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Linux kernel &gt;= 4.16 IPv4 forwarding: forged ICMP PMTU below min_pmtu
+ is honoured by routers (remote DoS of forwarded DF traffic); GRE silently
+ drops IPv6 below 1280</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="4">[&lt;prev]</a> <a href="6">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID:
+ &lt;DU4P194MB29712EE7A66CF6E9294CEB7EA74B2&#64;DU4P194MB2971.EURP194.PROD.OUTLOOK.COM&gt;
+Date: Thu, 3 Dec 2026 12:03:18 +0000
+From: James Sawyer &lt;jamessawyer&#64;...look.com&gt;
+To: "oss-security&#64;...ts.openwall.com" &lt;oss-security&#64;...ts.openwall.com&gt;
+Subject: Linux kernel &gt;= 4.16 IPv4 forwarding: forged ICMP PMTU below min_pmtu
+ is honoured by routers (remote DoS of forwarded DF traffic); GRE silently
+ drops IPv6 below 1280
+
+Hello,
+
+Two related Linux kernel networking issues. Fixes were posted to netdev
+on 2026-12-03:
+  <a href="https://lore.kernel.org/netdev/?q=s%3A%22ipv4%3A+do+not+trust+ICMP-locked+PMTU+while+forwarding%22" rel="nofollow">https://lore.kernel.org/netdev/?q=s%3A%22ipv4%3A+do+not+trust+ICMP-locked+PMTU+while+forwarding%22</a>
+  <a href="https://lore.kernel.org/netdev/?q=s%3A%22ip_tunnel%3A+fragment+IPv6+payload+when+the+tunnel+MTU+is+below+IPV6_MIN_MTU%22" rel="nofollow">https://lore.kernel.org/netdev/?q=s%3A%22ip_tunnel%3A+fragment+IPv6+payload+when+the+tunnel+MTU+is+below+IPV6_MIN_MTU%22</a>
+Write-up: <a href="https://blog.jamessawyer.co.uk/2026/linux-router-forged-icmp-pmtu-forwarding/" rel="nofollow">https://blog.jamessawyer.co.uk/2026/linux-router-forged-icmp-pmtu-forwarding/</a>
+
+1. IPv4 forwarding honours a forged path MTU below min_pmtu (since v4.16)
+
+Since f87c10a8aa1e (2014), ip_dst_mtu_maybe_forward() ignores ICMP-learned path
+MTUs on forwarded packets, because they can be forged, unless the route is
+locked. d52e5a7e7ca4 (v4.16, 2018) marked ICMP-learned values below
+net.ipv4.route.min_pmtu (552) as locked, to stop hosts setting DF on their own
+packets, and switched the forwarding check to ip_mtu_locked(). So a forged value
+below 552 is the one learned PMTU that forwarding trusts.
+
+One ICMP type 3 code 4 sent to a Linux router, from the sender's own address,
+quoting a UDP packet from the router to destination D with next-hop MTU 551,
+creates "D ... mtu lock 552" for 600 s (renewable). No socket has to
+match: a quoted ICMP echo reply is handled by icmp_err() (present before
+v4.16), and a quoted UDP packet by udp_err_update_exception() on kernels
+with 4c3499f79f8c (2026). We measured both. The router then drops every forwarded IPv4 DF
+packet larger than 552 bytes to D and returns frag-needed (552) to the sender.
+For hosts behind the router, DF traffic above that size to D fails: in our
+tests 1200-byte UDP payloads with IP_PMTUDISC_DO and IP_PMTUDISC_PROBE, i.e.
+QUIC-sized datagrams, 0 of 3 delivered; non-DF UDP got through, and TCP
+transfers completed with the MSS to D reduced from 1448 to 500.
+
+Measured on 7.0.0-43-generic (Ubuntu 26.04) in network namespaces, 3 runs plus
+controls, reproduced independently on a second VM with separately written
+scripts, and on v7.4-rc1 in QEMU. A forged MTU of 1000 (stored unlocked) has no effect, and with
+route.min_pmtu=68 the same 551 is stored unlocked and has no effect.
+
+Reach: the router must accept the unsolicited ICMP on its input path. It does
+with no input filter, with ufw's default before.rules (which accept every
+destination-unreachable), or with an explicit frag-needed accept rule. A strict
+"ct state established,related" input policy blocks it from outside. An inside
+host (needs CAP_NET_RAW) can do it against a gateway that trusts its LAN, and
+so deny the other hosts behind that gateway.
+
+Native IPv6 forwarding is not affected. IPVS and ipmr have separate MTU logic
+and were not tested.
+
+Mitigation on routers, either:
+  nft: table inet pmtuguard { chain in { type filter hook input priority -10;
+       policy accept; icmp type destination-unreachable icmp code frag-needed
+       @th,48,16 &lt; 552 counter drop } }
+  or:  sysctl net.ipv4.route.min_pmtu=68  (router's own traffic can then be
+       clamped that low)
+
+2. ip_tunnel (GRE) carrying IPv6 drops packets silently when the tunnel MTU &lt; 1280
+
+If the underlay path MTU leaves less than 1280 bytes for an IPv6 payload,
+tnl_update_pmtu() sends no Packet Too Big (none is possible below 1280) and
+keeps outer DF, so ip_fragment() drops the packet. A forged frag-needed to a
+GRE endpoint with an unlocked value 552..1303 triggers it. Measured: IPv6 UDP
+1232-byte payloads over GRE 0 of 3 delivered, no ICMPv6 PTB seen on the sender
+(4 runs). sit already clears DF in this case; the proposed fix does the same.
+
+Both fixes were tested on v7.4-rc1 in QEMU: with them applied, the forwarded
+traffic is unaffected and IPv6 over GRE is delivered. No CVE has been
+requested by me.
+
+This was found with AI assistance; all results were measured in my own lab.
+A reproducer is available to maintainers on request and is not being published.
+
+James Sawyer
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
