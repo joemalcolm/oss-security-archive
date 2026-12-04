@@ -1,0 +1,913 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - GRUB: 3 heap OOB issues in nilfs2/f2fs/erofs filesystem parsers</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="21">[&lt;prev]</a> <a href="../../../2026/12/04/1">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;20261203232149.GA12978&#64;openwall.com&gt;
+Date: Fri, 4 Dec 2026 00:21:49 +0100
+From: Solar Designer &lt;solar&#64;...nwall.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Cc: sakith lomitha &lt;sakithlomitha16&#64;...il.com&gt;
+Subject: GRUB: 3 heap OOB issues in nilfs2/f2fs/erofs filesystem parsers
+
+Hi,
+
+Sakith and/or his AI assistant erroneously sent the below report to the
+public grub-devel list and the private distros list at once, and also
+requested an embargo beyond the allowed 14 days maximum.  The grub-devel
+posting appears at:
+
+<a href="https://lists.gnu.org/archive/html/grub-devel/2026-12/threads.html" rel="nofollow">https://lists.gnu.org/archive/html/grub-devel/2026-12/threads.html</a>
+
+I also include two of the replies from the distros list thread.  The
+actual issues are being looked into by GRUB upstream.
+
+The distros list 14 days maximum may not be enough for issues affecting
+the Secure Boot chain.  So they should be reported to upstream projects
+first (such as GRUB or shim) and only brought to distros when it's at
+most 14 days left until planned public disclosure and there's confidence
+this would not be extended.
+
+In fact, the current distros list instructions suggest this as a general
+best practice:
+
+"Please consider notifying upstream projects/developers of the affected
+software, other affected distro vendors, and/or affected Open Source
+projects before notifying one of these mailing lists in order to readily
+have fixes for the distributions to apply and to ensure that these other
+parties are OK with the maximum embargo period that would apply (if not,
+you may delay your notification to the mailing list)."
+
+Alexander
+
+On Thu, Dec 03, 2026 at 10:25:43AM +0530, sakith lomitha wrote:
+&gt; # GRUB2 Filesystem Parser Security Audit ??? Vendor Report
+&gt; 
+&gt; **Three novel, unfixed memory-corruption vulnerabilities in upstream GNU GRUB2**
+&gt; Discovered by static analysis and proven with a real ASAN-instrumented build of upstream HEAD.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 1. Executive Summary
+&gt; 
+&gt; An out-of-bounds read/write audit of the GNU GRUB2 filesystem parsers at upstream HEAD
+&gt; (`7aa2860835006cc5df95f84d8d504c2c1fa6a4b5`, 2026-11-30, GRUB 2.17 dev, the new
+&gt; `gitlab.freedesktop.org/gnu-grub/grub` home) identified **three vulnerabilities**, all
+&gt; reachable from a crafted or corrupted filesystem image at boot:
+&gt; 
+&gt; | # | Module | Type | Primitive | CWE | CVSS 3.1 (AV:L) |
+&gt; |---|--------|------|-----------|-----|-----------------|
+&gt; | V1 | `fs/nilfs2.c` ??? `grub_nilfs2_read_symlink` | Integer wrap ??? **heap OOB write** | 1-byte write before a heap chunk (heap-metadata corruption) | CWE-190 / CWE-787 | 7.8 High `AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H` |
+&gt; | V2 | `fs/f2fs.c` ??? `grub_f2fs_check_dentries` | **Heap OOB read** | Up to 246 bytes read past a 4096-byte heap buffer | CWE-125 | 5.5 Medium `AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` |
+&gt; | V3 | `fs/erofs.c` ??? `erofs_iterate_dir` | **Heap OOB read** | Up to 6 bytes read past a 4096-byte heap buffer | CWE-125 | 5.5 Medium `AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` |
+&gt; 
+&gt; Every finding was **proven at runtime** with AddressSanitizer builds of unmodified upstream
+&gt; code (`--with-platform=emu`, `grub-fstest`), and every finding is **absent from all public
+&gt; GRUB2 CVE rounds**, including the comprehensive 2025-02-18 disclosure (00/73) that fixed the
+&gt; same bug class in ufs and reiserfs but missed nilfs2. A remediation patch for all three
+&gt; findings is attached; the patch was applied, rebuilt, and re-verified against the PoCs and
+&gt; against valid filesystem images.
+&gt; 
+&gt; **Threat model.** All three flaws are triggered by mounting/reading a filesystem that the
+&gt; attacker controls: an infected USB stick, a malicious disk image, or a corrupted ESP
+&gt; partition. GRUB parses such filesystems **before any OS authentication**, in a privileged
+&gt; UEFI/BIOS environment with no ASLR, no stack canary in most builds, and a tiny, easily
+&gt; fingerprinted heap ??? the classic BootHole pre-OS attack surface. An OOB write of heap
+&gt; metadata in this environment is a plausible secure-boot bypass primitive; the OOB reads
+&gt; leak adjacent heap contents into path strings that can be printed to the console or used
+&gt; in further parsing.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 2. Audit Scope and Method
+&gt; 
+&gt; **Target.** Upstream GNU GRUB2, master branch, commit
+&gt; `7aa2860835006cc5df95f84d8d504c2c1fa6a4b5` ("video: Don't overwrite flags each time we
+&gt; attempt to set mode", 2026-11-30 20:01:25 +0000), cloned from the current upstream home
+&gt; `<a href="https://gitlab.freedesktop.org/gnu-grub/grub.git" rel="nofollow">https://gitlab.freedesktop.org/gnu-grub/grub.git</a>` (the project moved from
+&gt; git.savannah.gnu.org to FreeDesktop GitLab in March 2026; `configure.ac` reports version
+&gt; 2.17).
+&gt; 
+&gt; **Pipeline.** The audit followed the full chain requested for vendor-grade evidence:
+&gt; 
+&gt; 1. **Clone &amp; pin** ??? full-history clone; HEAD recorded above.
+&gt; 2. **Static analysis sweep of all of `grub-core`** (749 C files, priority on the 42
+&gt;    filesystem parsers, ~29.5k lines):
+&gt;    - Pass 1: ranked pattern-density sweep (1,538 hits across 311 files) for
+&gt;      on-disk-length indexing, `grub_malloc` of disk-derived sizes, unchecked
+&gt;      `memcpy`/`strnlen`, disk reads into fixed buffers.
+&gt;    - Pass 2: targeted extraction of allocation-from-disk and fixed-stack-buffer writes
+&gt;      (63 hits).
+&gt;    - Pass 3: `gcc -fanalyzer` (GCC 14.2.0) over 246 parser files ??? produced only
+&gt;      NULL-deref noise, confirming the need for manual review.
+&gt;    - Manual line-by-line review of the top candidates in `fs/` (erofs, f2fs, nilfs2,
+&gt;      affs, jfs, romfs, squash4, udf, bfs, sfs, archelp, tar, xfs, ext2, hfs+, reiserfs),
+&gt;      cross-checked against the `grub_add/grub_sub/grub_mul` hardening applied during the
+&gt;      2021???2025 security rounds.
+&gt; 3. **Minimal real build** ??? `./bootstrap` with pinned gnulib (`9f48fb99`), configured
+&gt;    `--with-platform=emu --disable-werror --disable-nls`, toolchain assembled from
+&gt;    bison 3.8.2 / flex 2.6.4 / gettext 0.23.1 / gawk 5.2.1; `make` completed with 234
+&gt;    modules, `kernel.img`, `grub-fstest`, `grub-probe` (the emu userspace harness that
+&gt;    statically links the real filesystem modules).
+&gt; 4. **ASAN build** ??? second tree, same sources, `CFLAGS="-g -O1 -fsanitize=address
+&gt;    -fno-omit-frame-pointer"`; `grub-fstest` rebuilt with ASAN instrumentation of the
+&gt;    **unmodified** upstream parser code.
+&gt; 5. **Runtime proof, two harnesses** ??? three PoC images (one per finding) fed to
+&gt;    (a) ASAN `grub-fstest` (grub_file_open path), and (b) the **real GRUB shell**
+&gt;    (`grub-emu`, ASAN build of the same commit) driven with stock boot-time commands
+&gt;    (`loopback`, `ls`, `cat`, `configfile`, `search --file`/`search.file`); each
+&gt;    produced a definitive `heap-buffer-overflow` report (2 READ, 1 WRITE) with the
+&gt;    exact upstream file:line in the trace (??6).
+&gt; 6. **Novelty confirmation** ??? upstream `git log` per finding (no fix commits since
+&gt;    module introduction) + public advisory cross-check (??7).
+&gt; 7. **Remediation** ??? minimal patch per finding, applied to the ASAN tree, rebuilt, and
+&gt;    re-tested: all PoCs neutralized, all valid images (f2fs with symlinks, erofs small
+&gt;    and large, nilfs2) behave identically to the unpatched build.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 3. Vulnerability Details
+&gt; 
+&gt; ### V1 ??? nilfs2: integer overflow in `grub_nilfs2_read_symlink` ??? heap out-of-bounds WRITE
+&gt; 
+&gt; **Location.** `grub-core/fs/nilfs2.c:886-898`
+&gt; (introduced with the nilfs2 driver, never hardened).
+&gt; 
+&gt; **Root cause.**
+&gt; 
+&gt; ```c
+&gt; symlink = grub_malloc (grub_le_to_cpu64 (diro-&gt;inode.i_size) + 1);   /* :886 */
+&gt; if (!symlink)
+&gt;   return 0;
+&gt; 
+&gt; grub_nilfs2_read_file (diro, 0, 0, 0,
+&gt;                        grub_le_to_cpu64 (diro-&gt;inode.i_size), symlink);
+&gt; ...
+&gt; symlink[grub_le_to_cpu64 (diro-&gt;inode.i_size)] = '\0';               /* :898 */
+&gt; ```
+&gt; 
+&gt; `i_size` is a fully attacker-controlled `grub_uint64_t` read from the symlink inode.
+&gt; With `i_size = 0xffffffffffffffff` the `+ 1` wraps to **0**; `grub_malloc(0)` returns a
+&gt; minimum-size chunk (GRUB's allocator rounds to a 4-byte-granularity cell, malloc(0)
+&gt; succeeds). The subsequent terminator write `symlink[UINT64_MAX]` then computes
+&gt; `symlink + 0xffffffffffffffff`, which wraps to `symlink - 1`: a one-byte write
+&gt; immediately **before** the allocated chunk, corrupting GRUB heap metadata. The block-copy
+&gt; loop in `grub_fshelp_read_file` self-neutralizes for this exact value (`len + pos`
+&gt; wraps so `blockcnt` becomes 0), but the terminator write alone is the corruption
+&gt; primitive; values of `i_size` just below the wrap boundary keep the loop active with a
+&gt; grossly undersized destination buffer.
+&gt; 
+&gt; This is precisely the symlink-size-overflow class that the 2025-02-18 GRUB2 security
+&gt; round fixed for **ufs** (CVE-2025-0677) and **reiserfs** (CVE-2025-0684) ??? nilfs2 was
+&gt; missed by that sweep. The drivers fixed in that round all received the same treatment
+&gt; proposed in ??5: reject targets longer than `PATH_MAX` and compute the size with
+&gt; `grub_add()`.
+&gt; 
+&gt; **Reachability.** `grub_file_open` on any path traversing a symlink
+&gt; (e.g. `cat /s`, loading `/vmlinuz` through a symlink, `grub-fstest`, `grub-mount`).
+&gt; The nilfs2 module is built into GRUB for all major distro builds and is auto-probed at
+&gt; boot.
+&gt; 
+&gt; **Runtime proof (ASAN, unmodified upstream build).**
+&gt; 
+&gt; ```
+&gt; ==32699==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5020000001cf
+&gt; WRITE of size 1 at 0x5020000001cf thread T0
+&gt;     #0 grub_nilfs2_read_symlink grub-core/fs/nilfs2.c:898
+&gt;     #1 find_file grub-core/fs/fshelp.c:294
+&gt;     #2 grub_fshelp_find_file_real grub-core/fs/fshelp.c:294
+&gt;     #3 grub_fshelp_find_file grub-core/fs/fshelp.c:345
+&gt;     #4 grub_nilfs2_open grub-core/fs/nilfs2.c:1011
+&gt;     #5 grub_file_open grub-core/kern/file.c:115
+&gt; ...
+&gt; 0x5020000001cf is located 1 bytes BEFORE 1-byte region   ??? heap chunk header
+&gt; allocated by thread T0 here:
+&gt;     #1 grub_malloc grub-core/kern/emu/mm.c:42
+&gt;     #2 grub_nilfs2_read_symlink grub-core/fs/nilfs2.c:897
+&gt; ```
+&gt; 
+&gt; **PoC.** `nilfs2-oob.img` (45,056 bytes) ??? a hand-crafted nilfs2 image implementing the
+&gt; minimal on-disk chain GRUB walks (superblock ??? segment summary ??? super root ???
+&gt; checkpoint ??? ifile ??? inodes), containing one root-dir dirent `"s"` of type SYMLINK
+&gt; pointing at inode 10, whose `i_size` is `0xffffffffffffffff`. Command:
+&gt; `grub-fstest nilfs2-oob.img cat /s`.
+&gt; 
+&gt; **Impact.** Heap metadata corruption in pre-OS context: the write clobbers the size/magic
+&gt; field of the preceding chunk, which GRUB's allocator dereferences on every subsequent
+&gt; `grub_free`/`grub_malloc`. Controlled follow-up allocations (abundant during filesystem
+&gt; parsing) can turn this into arbitrary write, enabling secure-boot bypass. Rated
+&gt; **High 7.8** (same scoring rationale as CVE-2025-0677).
+&gt; 
+&gt; ---
+&gt; 
+&gt; ### V2 ??? f2fs: unbounded dentry name copy in `grub_f2fs_check_dentries` ??? heap OOB READ
+&gt; 
+&gt; **Location.** `grub-core/fs/f2fs.c:1075` (present since F2FS support was added,
+&gt; commit `71f9e4ac4`).
+&gt; 
+&gt; **Root cause.**
+&gt; 
+&gt; ```c
+&gt; name_len = grub_le_to_cpu16 (ctx-&gt;dentry[i].name_len);      /* :1056 */
+&gt; if (name_len == 0 || name_len &gt;= F2FS_NAME_LEN)             /* only &lt; 255 checked */
+&gt;   return 0;
+&gt; ...
+&gt; grub_memcpy (filename, ctx-&gt;filename[i], name_len);         /* :1075 */
+&gt; ```
+&gt; 
+&gt; A f2fs directory block is 4096 bytes:
+&gt; `bitmap[27] | reserved[3] | dentry[214??11] @30 | filename[214??8] @2384`.
+&gt; Each dentry slot `i` owns an 8-byte name slot at block offset `2384 + 8??i`; the array
+&gt; ends exactly at 4096. `name_len` (1???254, disk-controlled) is validated only against
+&gt; `F2FS_NAME_LEN`, **never against the bytes remaining in the block**. A dentry in the last
+&gt; slot (i = 213, name area at 4088???4095) with `name_len = 254` makes `grub_memcpy` read
+&gt; block bytes 4088???4341 ??? **246 bytes past the end** of the `grub_zalloc(F2FS_BLKSIZE)`
+&gt; buffer allocated in `grub_f2fs_iterate_dir` (f2fs.c:1176). The copied bytes become the
+&gt; filename handed to the fs layer (and printed by `ls`), directly exposing heap contents.
+&gt; 
+&gt; **Runtime proof (ASAN, unmodified upstream build).**
+&gt; 
+&gt; ```
+&gt; ==32697==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x521000015100
+&gt; READ of size 8 at 0x521000015100 thread T0
+&gt;     #0 memmove_fwd grub-core/kern/misc.c:130
+&gt;     #1 grub_memmove grub-core/kern/misc.c:194
+&gt;     #2 grub_memcpy include/grub/misc.h:109
+&gt;     #3 grub_f2fs_check_dentries grub-core/fs/f2fs.c:1075
+&gt;     #4 grub_f2fs_iterate_dir grub-core/fs/f2fs.c:1194
+&gt;     #5 grub_f2fs_dir grub-core/fs/f2fs.c:1254
+&gt; ...
+&gt; 0x521000015100 is located 0 bytes AFTER 4096-byte region
+&gt; allocated by thread T0 here:
+&gt;     #1 grub_malloc grub-core/kern/emu/mm.c:42
+&gt;     #2 grub_zalloc grub-core/kern/emu/mm.c:53
+&gt;     #3 grub_f2fs_iterate_dir grub-core/fs/f2fs.c:1176
+&gt; ```
+&gt; 
+&gt; **PoC.** `f2fs-oob.img` (64 MiB, sparse-friendly) ??? produced with real `mkfs.f2fs` +
+&gt; `sload.f2fs` (valid fs with symlinks), then one 2-byte patch: dentry slot 213 in the
+&gt; root dentry block (block 5632) gets `name_len = 0x00FE`, its bitmap bit set, `ino = 5`,
+&gt; `file_type = REG`. Command: `grub-fstest f2fs-oob.img ls /`.
+&gt; 
+&gt; **Impact.** Heap over-read whose bytes are surfaced as filenames (console output, further
+&gt; path matching). In the pre-OS environment GRUB's heap routinely holds other filesystem
+&gt; structures, module lists, and configuration strings ??? information disclosure of
+&gt; adjacent heap contents. Rated **Medium 5.5** (matching CVE-2025-0678-class OOB reads).
+&gt; 
+&gt; ---
+&gt; 
+&gt; ### V3 ??? erofs: dirent walk bound in `erofs_iterate_dir` ??? heap OOB READ
+&gt; 
+&gt; **Location.** `grub-core/fs/erofs.c:590-622` (present since EROFS support was added,
+&gt; commit `9d603061a`, 2024 ??? the newest driver in tree and the least audited).
+&gt; 
+&gt; **Root cause.**
+&gt; 
+&gt; ```c
+&gt; nameoff = grub_le_to_cpu16 (de-&gt;nameoff);                  /* :581 */
+&gt; if (nameoff &lt; sizeof (struct grub_erofs_dirent) || nameoff &gt;= maxsize)
+&gt;   goto not_found;                                           /* only 12 &lt;= nameoff &lt; maxsize */
+&gt; 
+&gt; end = (struct grub_erofs_dirent *) ((grub_uint8_t *) de + nameoff);
+&gt; while (de &lt; end)                                            /* walk bound = name area start */
+&gt;   ...
+&gt;   de_name = (char *) buf + nameoff;
+&gt;   if (de + 1 &gt;= end)                                        /* byte-wise last-entry test */
+&gt;     de_namelen = grub_erofs_strnlen (...);
+&gt;   else
+&gt;     grub_sub (grub_le_to_cpu16 (de[1].nameoff), nameoff, &amp;de_namelen);   /* :622 OOB */
+&gt; ```
+&gt; 
+&gt; The walk bound `end = buf + nameoff` only guarantees that dirent **headers start**
+&gt; before the name area. Nothing requires a header (12 bytes) to **fit** there:
+&gt; 
+&gt; - With a block-sized directory (`maxsize = blocksz = 4096`) and `nameoff = 4094`
+&gt;   (passes `12 &lt;= nameoff &lt; 4096`), `end = buf + 4094`. The dirent at `buf + 4080`
+&gt;   satisfies `de + 1 (4092) &lt; end (4094)` byte-wise, so the else-branch reads
+&gt;   `de[1].nameoff` at bytes 4100???4101 ??? **4 bytes past** the `grub_malloc(blocksz)`
+&gt;   buffer from erofs.c:567.
+&gt; - With `nameoff = 4095`, the final header read `de-&gt;nid`/`de-&gt;nameoff` at `buf + 4092`
+&gt;   spans 4092???4103 ??? up to **6 bytes past** the buffer.
+&gt; 
+&gt; The erofs driver also has a second, lower-severity instance: for directories smaller
+&gt; than one block (`maxsize = i_size`), the same walk can read bytes between `i_size` and
+&gt; `blocksz` ??? inside the allocation but beyond the valid data (info-leak into filenames,
+&gt; not an ASAN-detectable overflow).
+&gt; 
+&gt; **Runtime proof (ASAN, unmodified upstream build).**
+&gt; 
+&gt; ```
+&gt; ==32698==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x521000004d04
+&gt; READ of size 2 at 0x521000004d04 thread T0
+&gt;     #0 erofs_iterate_dir grub-core/fs/erofs.c:622
+&gt;     #1 grub_erofs_dir grub-core/fs/erofs.c:827
+&gt;     #2 grub_ls_list_files grub-core/commands/ls.c:241
+&gt; ...
+&gt; 0x521000004d04 is located 4 bytes AFTER 4096-byte region
+&gt; allocated by thread T0 here:
+&gt;     #1 grub_malloc grub-core/kern/emu/mm.c:42
+&gt;     #2 erofs_iterate_dir grub-core/fs/erofs.c:567
+&gt; ```
+&gt; 
+&gt; **PoC.** `erofs-oob.img` (12,288 bytes) ??? real `mkfs.erofs` image with 200 files (root
+&gt; dir = one full 4096-byte block, 340 dirents), then patched: `dirent[0].nameoff = 4094`
+&gt; and all other slots' `nameoff = 4095` (keeps every `de_namelen` consistent, no
+&gt; underflow, names NUL-terminated). Command: `grub-fstest erofs-oob.img ls /`.
+&gt; 
+&gt; **Impact.** Same class as V2: heap over-read surfaced through filename strings.
+&gt; erofs is the default rootfs format for many modern immutable/Android-style
+&gt; distributions, so a corrupt or malicious erofs ESP/initrd image is a realistic vector.
+&gt; Rated **Medium 5.5**.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 4. Fix Verification (patch applied ??? rebuilt ??? re-tested)
+&gt; 
+&gt; | Test | Unpatched HEAD | Patched |
+&gt; |------|----------------|---------|
+&gt; | `f2fs-oob.img ls /` | ASAN heap-buffer-overflow READ | clean exit, no ASAN, listing OK |
+&gt; | `erofs-oob.img ls /` | ASAN heap-buffer-overflow READ | clean exit, no ASAN, listing OK |
+&gt; | `nilfs2-oob.img cat /s` | ASAN heap-buffer-overflow WRITE | clean error: `symlink is too long` |
+&gt; | `f2fs.img ls /` (valid) | OK | OK (identical) |
+&gt; | `f2fs.img cat /link.lnk` (valid symlink) | OK | OK (`testfile`) |
+&gt; | `erofs.img ls /` (valid, inline dir) | OK | OK (`hello.txt subdir/`) |
+&gt; | `erofs-big.img ls /` (valid, 200 files) | OK | OK (all 200 names) |
+&gt; | `nilfs2.img ls /` (valid) | OK | OK |
+&gt; 
+&gt; The patched tree builds without errors and without new warnings; the diff is minimal
+&gt; and limited to the three parser files (`grub2-fixes-7aa28608.diff`, 115 lines).
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 5. Remediation
+&gt; 
+&gt; One patch fixes all three findings (full diff in Appendix B):
+&gt; 
+&gt; - **nilfs2** ??? reject `i_size &gt; 4096` (`GRUB_NILFS2_SYMLINK_MAX`, Linux `PATH_MAX`,
+&gt;   same constant the fixed ext2/f2fs/hfs+/squash4 drivers use) and compute the
+&gt;   allocation with `grub_add()`; terminator index becomes the validated `filesize`.
+&gt; - **f2fs** ??? bound `name_len` by the bytes physically remaining in the filename area:
+&gt;   `name_len &gt; (ctx-&gt;max - i) * F2FS_SLOT_LEN` ??? `GRUB_ERR_BAD_FS`.
+&gt; - **erofs** ??? make the last-entry test geometry-aware: dereference `de[1].nameoff`
+&gt;   only when the next 12-byte header fits entirely before the name area
+&gt;   (`(grub_uint8_t *)(de + 1) + sizeof(*de) &gt; (grub_uint8_t *)end` ??? strnlen path).
+&gt; 
+&gt; All three mirrors the hardening idioms upstream already applied to sibling drivers
+&gt; during the 2021???2025 security rounds, so the patch should be uncontroversial.
+&gt; 
+&gt; **Interim mitigations** (before a fixed grub reaches users): none of these parsers is
+&gt; loadable in lockdown if the distro ships `grub_lockdown()` enforcement ??? verify the
+&gt; `lockdown` GRUB_LOCKDOWN_DESTRUCTOR build option and SBAT revocations; disabling the
+&gt; nilfs2/f2fs/erofs modules (`grub-install --install-modules` allow-list) removes the
+&gt; attack surface for systems that never boot from those filesystems.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 6. Input Reachability (proven with the real GRUB shell, not asserted)
+&gt; 
+&gt; Every finding was re-verified against a **real GRUB shell** ??? `grub-emu` built from the
+&gt; same pinned commit with ASAN (only `grub-core/genmoddep.awk` taught to treat
+&gt; `__asan_*`/`__ubsan_*` as runtime-provided so modules link; no parser code changed) ???
+&gt; driving the *actual boot-time commands*. The static call chains from the boot entry
+&gt; points were additionally traced line-by-line in the source.
+&gt; 
+&gt; | Finding | Boot-time input that triggers it | Evidence file |
+&gt; |---------|----------------------------------|---------------|
+&gt; | V1 nilfs2 | `search.file &lt;path&gt;` (stock grub.cfg), kernel/initrd load, `cat`, `configfile` ??? any `grub_file_open` crossing the malicious symlink | `emu-crash-nilfs2-search.txt` |
+&gt; | V2 f2fs | `ls (hd0,1)/`, `search --file`, `cat`, `configfile` ??? any path walk of the poisoned directory | `emu-crash-f2fs-open.txt` |
+&gt; | V3 erofs | same as V2 | `emu-crash-erofs-open.txt` |
+&gt; 
+&gt; ### 6.1 Boot flow reaches the parsers with no user interaction
+&gt; 
+&gt; Traced at the pinned commit:
+&gt; 
+&gt; ```
+&gt; grub_main (kern/main.c)
+&gt; ?????? grub_normal_execute (normal/main.c:269)
+&gt;    ?????? read_lists (prefix) (normal/main.c:277)
+&gt;    ???  ?????? read_fs_list (normal/autofs.c)  ??? registers grub_fs_autoload_hook
+&gt;    ?????? read_config_file ??? grub_file_open (grub.cfg) (normal/main.c:135)
+&gt;       ?????? grub_fs_probe (kern/fs.c:45)
+&gt;          ?????? for each fs module (autoloaded via fs.lst, kern/fs.c:91-99):
+&gt;             fs-&gt;fs_dir (device, "/", probe_dummy_iter)      ??? parser entry
+&gt; ```
+&gt; 
+&gt; `grub_file_open` (kern/file.c) probes the target device, and the f2fs/erofs dir
+&gt; handlers walk the root directory (`grub_f2fs_dir` ??? `grub_f2fs_iterate_dir`;
+&gt; `grub_erofs_dir` ??? `erofs_iterate_dir`) ??? the vulnerable functions run **during
+&gt; grub.cfg discovery at every boot** when any probed disk carries a crafted image.
+&gt; 
+&gt; ### 6.2 Real-shell results (grub-emu, ASAN, commit 7aa28608)
+&gt; 
+&gt; Each PoC was attached with the stock `loopback` command and exercised with real
+&gt; boot-time commands:
+&gt; 
+&gt; ```
+&gt; grub&gt; loopback lp0 /path/to/poisoned.img
+&gt; grub&gt; cat (lp0)/grub.cfg        ??? grub.cfg / kernel-load analog
+&gt; grub&gt; search --file /grub.cfg   ??? stock distro grub.cfg command
+&gt; grub&gt; search.file /s            ??? V1 via the search.file alias
+&gt; grub&gt; configfile (lp0)/grub.cfg ??? the literal boot-time config load
+&gt; ```
+&gt; 
+&gt; | Command (PoC image) | Finding | ASAN trace |
+&gt; |----------------------|---------|------------|
+&gt; | `ls (lp0)/` (f2fs) | V2 | `heap-buffer-overflow READ ... #3 grub_f2fs_check_dentries fs/f2fs.c:1075` |
+&gt; | `cat (lp0)/grub.cfg` (f2fs) | V2 | `... #5 directory_find_file fs/fshelp.c:152` (full path walk) |
+&gt; | `search --file /grub.cfg` (f2fs) | V2 | same trace via all-device sweep |
+&gt; | `ls (lp0)/` (erofs) | V3 | `heap-buffer-overflow READ ... #0 erofs_iterate_dir fs/erofs.c:622` |
+&gt; | `configfile (lp0)/grub.cfg` (erofs) | V3 | same trace via the literal boot config load |
+&gt; | `search --file /grub.cfg` (erofs) | V3 | same |
+&gt; | `cat (lp0)/s` (nilfs2) | V1 | `heap-buffer-overflow WRITE ... #0 grub_nilfs2_read_symlink fs/nilfs2.c:898` |
+&gt; | `search.file /s` (nilfs2) | V1 | same, via the stock grub.cfg command |
+&gt; 
+&gt; ### 6.3 A nuance the runtime testing corrected
+&gt; 
+&gt; The **bare probe** (`ls -l (lp0)`, `search --fs-uuid`) identifies the filesystem but
+&gt; its dummy hook returns after the first directory entry, so alone it does **not** reach
+&gt; the crafted slots in V2/V3. The trigger is any *path walk* through the directory ???
+&gt; exactly what `grub_file_open` performs (grub.cfg load, kernel/initrd load,
+&gt; `configfile`, `cat`, `search --file`). Because every stock distro grub.cfg runs
+&gt; `search --file` / `search.fs_uuid` **and** loads `grub.cfg` before showing the menu,
+&gt; the vulnerable paths execute on every boot of an affected system with no interaction
+&gt; beyond power-on. (V1 needs a symlinked path; kernel/initrd paths are commonly
+&gt; symlinked, e.g. `/vmlinuz` ??? `/vmlinuz-6.x`.)
+&gt; 
+&gt; ### 6.4 Module autoload closes the last gap
+&gt; 
+&gt; `fs.lst`-driven autoloading (normal/autofs.c, kern/fs.c:91-99) means the f2fs/erofs/
+&gt; nilfs2 modules need not be preloaded: the first probe attempt loads them
+&gt; automatically. An install-time module allow-list (??5) is therefore the only
+&gt; configuration that removes the attack surface without the patch.
+&gt; 
+&gt; ### 6.5 Threat-model notes
+&gt; 
+&gt; - GRUB's own heap (`grub-core/kern/mm.c`) is a first-fit allocator over fixed regions
+&gt;   with **no hardening** (no canaries, no quarantine, 4-byte header per chunk). A single
+&gt;   byte before a chunk ??? V1's primitive ??? is the allocator's `magic/size` word;
+&gt;   corrupting it yields controlled overlap on the next `grub_free`, the standard path
+&gt;   to arbitrary write in this allocator. Exploitability is amplified by the pre-OS
+&gt;   context: no ASLR, no NX on many platforms, and secure-boot trust already extended
+&gt;   to GRUB.
+&gt; - The `emu` build used for proof links the same parser sources compiled into the
+&gt;   i386-pc/x86_64-efi boot images; the ASAN instrumentation only observes, never
+&gt;   alters, the parsed data.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 7. Novelty Statement
+&gt; 
+&gt; - **Upstream git history**: each flaw exists unchanged since the respective driver was
+&gt;   introduced (`71f9e4ac4` f2fs, `9d603061a` erofs, initial nilfs2 import). No subsequent
+&gt;   commit touches the vulnerable lines (`git log -S` per pattern).
+&gt; - **Public advisories**: nilfs2, f2fs and erofs appear **nowhere** in the 2025-02-18
+&gt;   GRUB2 disclosure (CVE-2024-45774..45783, CVE-2025-0622..1125) or any earlier round
+&gt;   (BootHole 2020, 2021-03, 2022-06, 2023-0690/4692). V1 is the same bug class as
+&gt;   CVE-2025-0677 (ufs) / CVE-2025-0684 (reiserfs) ??? those rounds hardened the sibling
+&gt;   drivers but skipped nilfs2; V2/V3 have no CVE analogue.
+&gt; - No fix exists at upstream HEAD as of 2026-12-01 (verified by direct source audit of
+&gt;   the pinned commit).
+&gt; 
+&gt; We request coordinated disclosure and CVE assignment for the three findings, with this
+&gt; report and the attached evidence as the reference.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## 8. Reproducer Bundle
+&gt; 
+&gt; | File | Purpose |
+&gt; |------|---------|
+&gt; | `nilfs2-oob.img` | V1 PoC image (hand-crafted 45 KB nilfs2) |
+&gt; | `f2fs-oob.img` | V2 PoC image (mkfs.f2fs 1.16.0 + 2-byte patch) |
+&gt; | `erofs-oob.img` | V3 PoC image (mkfs.erofs 1.8.6 + nameoff patch) |
+&gt; | `evidence-nilfs2.txt` / `evidence-f2fs.txt` / `evidence-erofs.txt` | full ASAN reports (grub-fstest harness) |
+&gt; | `emu-crash-{nilfs2,nilfs2-search,f2fs,f2fs-open,erofs,erofs-open}.txt` | full ASAN reports (real grub-emu shell, stock boot commands) |
+&gt; | `grub2-fixes-7aa28608.diff` | verified remediation patch |
+&gt; | `craft_nilfs2_poc.py` / `craft_f2fs_poc.py` / `craft_erofs_poc.py` | PoC generators |
+&gt; 
+&gt; Rebuild the harness exactly as audited:
+&gt; 
+&gt; ```sh
+&gt; git clone <a href="https://gitlab.freedesktop.org/gnu-grub/grub.git" rel="nofollow">https://gitlab.freedesktop.org/gnu-grub/grub.git</a> &amp;&amp; cd grub
+&gt; git checkout 7aa2860835006cc5df95f84d8d504c2c1fa6a4b5
+&gt; ./bootstrap &amp;&amp; ./configure --with-platform=emu --disable-werror --disable-nls
+&gt; make -j$(nproc)                       # clean reference build
+&gt; # ASAN variant (grub-fstest + the real grub-emu shell):
+&gt; ./configure --with-platform=emu --disable-werror --disable-nls \
+&gt;   CFLAGS="-g -O1 -fsanitize=address -fno-omit-frame-pointer" LDFLAGS="-fsanitize=address"
+&gt; # teach the module-dependency generator that the ASAN runtime provides __asan_*:
+&gt; sed -i 's/\$3 != "_gp_disp" /\$3 != "_gp_disp" \&amp;\&amp; \$3 !~ \/^__asan_\/ \&amp;\&amp; \$3 !~ \/^__ubsan_\/ /' grub-core/genmoddep.awk
+&gt; make -j$(nproc)
+&gt; # fstest harness:
+&gt; ASAN_OPTIONS=detect_leaks=0 ./grub-fstest &lt;image&gt; ls /
+&gt; # real GRUB shell (boot-command reachability, see section 6):
+&gt; printf 'loopback lp0 $PWD/&lt;image&gt;\nls (lp0)/\n' | \
+&gt;   ASAN_OPTIONS=detect_leaks=0 ./grub-core/grub-emu
+&gt; ```
+&gt; 
+&gt; ---
+&gt; 
+&gt; ## Appendix A ??? Vendor / Coordination
+&gt; 
+&gt; - **Project**: GNU GRUB2 ??? <a href="https://gitlab.freedesktop.org/gnu-grub/grub" rel="nofollow">https://gitlab.freedesktop.org/gnu-grub/grub</a>
+&gt; - **Analyzed commit**: `7aa2860835006cc5df95f84d8d504c2c1fa6a4b5` (master, 2026-11-30)
+&gt; - **Suggested reporting channel**: grub-devel&#64;....org security round (SECURITY PATCH
+&gt;   series) and distros&#64;...openwall.org for embargoed pre-notification, matching the
+&gt;   project's 2025-02-18 process.
+&gt; - **Suggested credits**: independent security audit (static analysis + ASAN runtime
+&gt;   proof).
+&gt; 
+&gt; ## Appendix B ??? Remediation diff (verified, see ??4)
+&gt; 
+&gt; ```diff
+&gt; diff --git a/grub-core/fs/erofs.c b/grub-core/fs/erofs.c
+&gt; @@ -615,7 +615,13 @@ erofs_iterate_dir (grub_fshelp_node_t dir, grub_fshelp_iterate_dir_hook_t hook,
+&gt;  	    }
+&gt;  
+&gt;  	  de_name = (char *) buf + nameoff;
+&gt; -	  if (de + 1 &gt;= end)
+&gt; +	  /*
+&gt; +	   * de[1].nameoff is only dereferenced when the next header fits
+&gt; +	   * entirely before the name area; otherwise this is the last entry
+&gt; +	   * and its name length is the NUL-terminated remainder.  A byte-wise
+&gt; +	   * de+1 &gt;= end test would still read a partially fitting header.
+&gt; +	   */
+&gt; +	  if ((grub_uint8_t *) (de + 1) + sizeof (*de) &gt; (grub_uint8_t *) end)
+&gt;  	    de_namelen = grub_erofs_strnlen (de_name, maxsize - nameoff);
+&gt;  	  else
+&gt;  	    {
+&gt; diff --git a/grub-core/fs/f2fs.c b/grub-core/fs/f2fs.c
+&gt; @@ -1063,6 +1063,18 @@ grub_f2fs_check_dentries (struct grub_f2fs_dir_iter_ctx *ctx)
+&gt;        if (name_len == 0 || name_len &gt;= F2FS_NAME_LEN)
+&gt;          return 0;
+&gt;  
+&gt; +      /*
+&gt; +       * The name lives in the per-slot 8-byte filename area that ends with
+&gt; +       * the dentry block.  A crafted name_len can exceed the bytes left in
+&gt; +       * the block, making the copy below read past the buffer end.
+&gt; +       */
+&gt; +      if (name_len &gt; (ctx-&gt;max - i) * F2FS_SLOT_LEN)
+&gt; +        {
+&gt; +          grub_error (GRUB_ERR_BAD_FS,
+&gt; +                      N_("dentry name length overflows the block"));
+&gt; +          return 0;
+&gt; +        }
+&gt; +
+&gt;        if (grub_add (name_len, 1, &amp;sz))
+&gt;  	{
+&gt;  	  grub_error (GRUB_ERR_OUT_OF_RANGE, N_("directory entry name length overflow"));
+&gt; diff --git a/grub-core/fs/nilfs2.c b/grub-core/fs/nilfs2.c
+&gt; @@ -35,6 +35,7 @@
+&gt;  #include &lt;grub/types.h&gt;
+&gt;  #include &lt;grub/fshelp.h&gt;
+&gt;  #include &lt;grub/lockdown.h&gt;
+&gt; +#include &lt;grub/safemath.h&gt;
+&gt;  
+&gt;  GRUB_MOD_LICENSE ("GPLv3+");
+&gt;  
+&gt; @@ -133,6 +134,9 @@ struct grub_nilfs2_super_block
+&gt;    grub_uint32_t s_reserved[192];
+&gt;  };
+&gt;  
+&gt; +/* Linux PATH_MAX: the longest symlink target a real nilfs2 image stores. */
+&gt; +#define GRUB_NILFS2_SYMLINK_MAX 4096
+&gt; +
+&gt;  struct grub_nilfs2_dir_entry
+&gt;  {
+&gt;    grub_uint64_t inode;
+&gt; @@ -875,6 +879,8 @@ grub_nilfs2_read_symlink (grub_fshelp_node_t node)
+&gt;  {
+&gt;    char *symlink;
+&gt;    struct grub_fshelp_node *diro = node;
+&gt; +  grub_uint64_t filesize;
+&gt; +  grub_size_t sz;
+&gt;  
+&gt;    if (!diro-&gt;inode_read)
+&gt;      {
+&gt; @@ -883,19 +889,37 @@ grub_nilfs2_read_symlink (grub_fshelp_node_t node)
+&gt;  	return 0;
+&gt;      }
+&gt;  
+&gt; -  symlink = grub_malloc (grub_le_to_cpu64 (diro-&gt;inode.i_size) + 1);
+&gt; +  filesize = grub_le_to_cpu64 (diro-&gt;inode.i_size);
+&gt; +
+&gt; +  /*
+&gt; +   * A symlink target is a path; reject the absurd sizes a crafted inode
+&gt; +   * can put in i_size instead of trying to allocate a buffer for them.
+&gt; +   * Without this check i_size = UINT64_MAX wraps the malloc size to 0
+&gt; +   * and the NUL terminator write lands one byte before the buffer.
+&gt; +   */
+&gt; +  if (filesize &gt; GRUB_NILFS2_SYMLINK_MAX)
+&gt; +    {
+&gt; +      grub_error (GRUB_ERR_BAD_FS, N_("symlink is too long"));
+&gt; +      return 0;
+&gt; +    }
+&gt; +  if (grub_add (filesize, 1, &amp;sz))
+&gt; +    {
+&gt; +      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("symlink size overflow"));
+&gt; +      return 0;
+&gt; +    }
+&gt; +
+&gt; +  symlink = grub_malloc (sz);
+&gt;    if (!symlink)
+&gt;      return 0;
+&gt;  
+&gt; -  grub_nilfs2_read_file (diro, 0, 0, 0,
+&gt; -			 grub_le_to_cpu64 (diro-&gt;inode.i_size), symlink);
+&gt; +  grub_nilfs2_read_file (diro, 0, 0, 0, filesize, symlink);
+&gt;    if (grub_errno)
+&gt;      {
+&gt;        grub_free (symlink);
+&gt;        return 0;
+&gt;      }
+&gt;  
+&gt; -  symlink[grub_le_to_cpu64 (diro-&gt;inode.i_size)] = '\0';
+&gt; +  symlink[filesize] = '\0';
+&gt;    return symlink;
+&gt;  }
+&gt; ```
+
+&gt; Hello GRUB Security Team,
+&gt; 
+&gt; We are writing to report three previously undisclosed
+&gt; memory-corruption vulnerabilities discovered during an independent
+&gt; security audit of upstream GNU GRUB2 at master HEAD (commit
+&gt; 7aa2860835006cc5df95f84d8d504c2c1fa6a4b5, 2026-11-30, GRUB 2.17 dev).
+&gt; All three findings have been proven at runtime with AddressSanitizer
+&gt; builds of unmodified upstream code, and none appear in any prior
+&gt; public advisory round, including the comprehensive 2025-02-18
+&gt; disclosure (CVE-2024-45774..45783, CVE-2025-0622..1125).
+&gt; 
+&gt; We request coordinated disclosure and CVE assignment for all three findings.
+&gt; 
+&gt; ---
+&gt; 
+&gt; SUMMARY OF FINDINGS
+&gt; 
+&gt; [V1] fs/nilfs2.c ??? grub_nilfs2_read_symlink
+&gt;   Type : Integer overflow ??? heap out-of-bounds WRITE (1 byte before chunk)
+&gt;   CWE  : CWE-190 / CWE-787
+&gt;   CVSS : 7.8 High (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+&gt;   Note : Same bug class as CVE-2025-0677 (ufs) and CVE-2025-0684 (reiserfs);
+&gt;          nilfs2 was missed in the 2025-02-18 hardening sweep.
+&gt; 
+&gt; [V2] fs/f2fs.c ??? grub_f2fs_check_dentries
+&gt;   Type : Heap out-of-bounds READ (up to 246 bytes past a 4096-byte buffer)
+&gt;   CWE  : CWE-125
+&gt;   CVSS : 5.5 Medium (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N)
+&gt; 
+&gt; [V3] fs/erofs.c ??? erofs_iterate_dir
+&gt;   Type : Heap out-of-bounds READ (up to 6 bytes past a 4096-byte buffer)
+&gt;   CWE  : CWE-125
+&gt;   CVSS : 5.5 Medium (AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N)
+&gt; 
+&gt; All three flaws are reachable at boot by mounting a crafted or
+&gt; corrupted filesystem image (e.g. USB stick, malicious disk image,
+&gt; corrupted ESP partition) before any OS authentication, in a privileged
+&gt; UEFI/BIOS environment with no ASLR and no stack canary in most builds.
+&gt; 
+&gt; ---
+&gt; 
+&gt; ATTACHED EVIDENCE
+&gt; 
+&gt; The following files accompany this report:
+&gt; 
+&gt;   - grub2-oob-security-audit.md   ??? Full vendor-grade audit report
+&gt; (this document)
+&gt;   - grub2-fixes-7aa28608.diff     ??? Verified remediation patch
+&gt; (applied, rebuilt, re-tested)
+&gt;   - nilfs2-oob.img / f2fs-oob.img / erofs-oob.img   ??? PoC filesystem images
+&gt;   - evidence-nilfs2.txt / evidence-f2fs.txt / evidence-erofs.txt ???
+&gt; Full ASAN reports (grub-fstest)
+&gt;   - emu-crash-{nilfs2,nilfs2-search,f2fs,f2fs-open,erofs,erofs-open}.txt
+&gt; ??? ASAN reports (real grub-emu shell)
+&gt;   - craft_nilfs2_poc.py / craft_f2fs_poc.py / craft_erofs_poc.py ??? PoC
+&gt; generators
+&gt; 
+&gt; ---
+&gt; 
+&gt; REMEDIATION
+&gt; 
+&gt; A minimal patch for all three findings is attached
+&gt; (grub2-fixes-7aa28608.diff). It has been applied to the ASAN build,
+&gt; rebuilt, and verified: all PoCs are neutralized and all valid
+&gt; filesystem images behave identically to the unpatched build. The fix
+&gt; follows the same approach used in the 2025-02-18 round (grub_add() for
+&gt; safe size arithmetic, PATH_MAX rejection for symlink targets).
+&gt; 
+&gt; ---
+&gt; 
+&gt; DISCLOSURE TIMELINE REQUEST
+&gt; 
+&gt; We propose a standard 90-day coordinated embargo to allow downstream
+&gt; distributions to prepare and ship fixes, consistent with the process
+&gt; used for the February 2025 round. We are simultaneously notifying
+&gt; distros&#64;...openwall.org per standard practice for boot-level
+&gt; vulnerabilities.
+&gt; 
+&gt; Please confirm receipt and advise on CVE assignment. We are happy to
+&gt; provide any additional technical information or reproduce the issues
+&gt; on request.
+&gt; 
+&gt; ---
+&gt; 
+&gt; REPORTERS / CONTRIBUTORS
+&gt; 
+&gt;   SakithLomitha
+&gt;   HEXER365
+&gt;   pamod-madubashana
+&gt; 
+&gt;   (Independent security audit ??? static analysis + ASAN runtime proof)
+&gt; 
+&gt; Thank you for your time and for maintaining GRUB2's security.
+&gt; 
+&gt; Best regards,
+&gt; SakithLomitha, HEXER365, pamod-madubashana
+
+On Thu, Dec 03, 2026 at 03:30:16PM +0100, Solar Designer wrote:
+&gt; Hi SakithLomitha,
+&gt; 
+&gt; On Thu, Dec 03, 2026 at 10:25:43AM +0530, sakith lomitha wrote:
+&gt; &gt; # GRUB2 Filesystem Parser Security Audit ??? Vendor Report
+&gt; 
+&gt; On one hand, thank you for finding (or having AI find) these issues and
+&gt; reporting them.
+&gt; 
+&gt; On the other, as distros list admin I find your report mildly abusive as
+&gt; it's inconsistent with our published instructions:
+&gt; 
+&gt; <a href="https://oss-security.openwall.org/wiki/mailing-lists/distros#list-policy-and-instructions-for-reporters">https://oss-security.openwall.org/wiki/mailing-lists/distros#list-policy-and-instructions-for-reporters</a>
+&gt; 
+&gt; I assume you let "AI" "decide" on where to report this to. :-(
+&gt; 
+&gt; &gt; We propose a standard 90-day coordinated embargo to allow downstream
+&gt; &gt; distributions to prepare and ship fixes, consistent with the process
+&gt; &gt; used for the February 2025 round. We are simultaneously notifying
+&gt; &gt; distros&#64;...openwall.org per standard practice for boot-level
+&gt; &gt; vulnerabilities.
+&gt; 
+&gt; This has two references to "standard", but neither is actually standard.
+&gt; 
+&gt; We have a maximum of 14 days embargo on the distros list as stated in
+&gt; the instructions referenced above.  So your proposed 90 days is NAK'ed.
+&gt; 
+&gt; Please propose a valid public disclosure date/time and please confirm
+&gt; you're going to post to the public oss-security list when making the
+&gt; issues public.
+&gt; 
+&gt; You copied the public grub-devel list on this, which is also a wrong
+&gt; thing to do when you're at the same time trying to have an embargo.
+&gt; You had to choose one or the other, not both.  However, I do not see
+&gt; your message actually appear in the public archive of grub-devel:
+&gt; 
+&gt; <a href="https://lists.gnu.org/archive/html/grub-devel/" rel="nofollow">https://lists.gnu.org/archive/html/grub-devel/</a>
+&gt; 
+&gt; Maybe it got spam-filtered, or maybe it will appear there shortly.
+&gt; 
+&gt; As to "standard practice for boot-level vulnerabilities", it's tricky.
+&gt; Dealing with some of them may require steps that do not fit in the 14
+&gt; days maximum we have here.  So for those some coordination before
+&gt; bringing them to the distros list may be needed, with the distros list
+&gt; only notified when it's at most 14 days left until planned public
+&gt; disclosure (and there's confidence the embargo would not be extended).
+&gt; 
+&gt; I did not look into the actual issues you reported.
+&gt; 
+&gt; Alexander
+
+On Thu, Dec 03, 2026 at 01:09:38PM -0300, Marco Benatto wrote:
+&gt; This indeed reached out to grub-devel list.
+&gt; 
+&gt; I'm in contact with the upstream maintainer about this and helping
+&gt; triage the reports according to:
+&gt; 
+&gt; <a href="https://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/SECURITY?ref_type=heads" rel="nofollow">https://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/SECURITY?ref_type=heads</a>
+&gt; 
+&gt; There's nothing much we can do on the distro side right now regarding
+&gt; that now, but as a general appeal please
+&gt; check this document before sharing any report here. In some specific
+&gt; cases it's not feasible to have it handled within the 14
+&gt; days embargo period mandated by this list's rules, especially when it
+&gt; comes to Secure Boot revocations. Refrain from posting anything here
+&gt; related
+&gt; to grub and/or shim before properly contact the upstream's security
+&gt; contact and properly coordinate with them first,
+&gt; 
+&gt; Thanks,
+&gt; 
+&gt; Marco Benatto
+&gt; Red Hat Product Security
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
