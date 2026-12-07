@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "oss-security",
-  "generated_at": "2026-12-06T22:46:26Z",
+  "generated_at": "2026-12-07T07:52:42Z",
   "built_from": {"0": "bd71ff9bcf1616891e6bb05453efa7e7d8adcb9b"},
   "messages": {
     "2008": {"count": 1358, "sha256": "e7a49d2a86e94083b6358b2ed13d49bea50c5a5d998a0296ad83b098d1288745"},
