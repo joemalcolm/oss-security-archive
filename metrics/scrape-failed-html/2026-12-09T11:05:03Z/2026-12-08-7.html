@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Go 1.27.5 and Go 1.26.12 are released with 6 security
+ fixes</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="6">[&lt;prev]</a> <a href="8">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;94dc1dd9-ab7e-4c55-90b4-670449018fce&#64;oracle.com&gt;
+Date: Tue, 8 Dec 2026 09:33:41 -0800
+From: Alan Coopersmith &lt;alan.coopersmith&#64;...cle.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Go 1.27.5 and Go 1.26.12 are released with 6 security
+ fixes
+
+
+
+
+-------- Forwarded Message --------
+Subject: 	[security] Go 1.27.5 and Go 1.26.12 are released
+Date: 	Tue, 8 Dec 2026 17:24:13 +0000
+From: 	announce&#64;...ang.org
+To: 	golang-nuts&#64;...glegroups.com
+
+
+Hello gophers,
+
+We have just released Go versions 1.27.5 and 1.26.12, minor point releases.
+
+These releases include 6 security fixes following the security policy &lt;<a href="https://go.dev/doc/security/policy" rel="nofollow">https://go.dev/doc/security/policy</a>&gt;:
+
+   * net/http: HTTPS proxy HTTP/2 connection pooled under target authority
+
+     Under certain circumstances, an HTTPS proxy could observe the content of
+     HTTPS requests
+     sent by a net/http client. If the client is configured to use an https:// proxy,
+     and the client sends an unencrypted HTTP request to some target host via the
+     proxy,
+     the encrypted connection to the proxy was improperly placed in the client
+     connection pool
+     under the address of the target host. A subsequent encrypted HTTPS request
+     to that target
+     would then be sent directly to the proxy.
+
+     Thanks to Dickson Wu (SEAL &amp; CertiK) for reporting this issue.
+
+     This is CVE-2026-97053 and Go issue &lt;<a href="https://go.dev/issue/83349" rel="nofollow">https://go.dev/issue/83349</a>&gt;.
+
+   * net/http: excessive CPU consumption in IDNA processing
+
+     Conversion of Unicode hostnames to ASCII did not limit the maximum size of
+     DNS labels, resulting in potential excessive CPU consumption while processing
+     a long, invalid hostname. IDNA processing now checks the length of labels for
+     validity before conversion.
+
+     Thanks to KC1zs4 (&lt;<a href="https://github.com/KC1zs4" rel="nofollow">https://github.com/KC1zs4</a>&gt;) for reporting this issue.
+
+     This is CVE-2026-97044 and Go issue &lt;<a href="https://go.dev/issue/82374" rel="nofollow">https://go.dev/issue/82374</a>&gt;.
+
+   * encoding/json: excessive memory consumption from unused JSON errors in decoding
+
+     When using the ReportErrorsWithLegacySemantics(true) option
+     (always set by encoding/json, off by default in encoding/json/v2),
+     a malicious input could cause decoding to construct a large number
+     of error values, leading to CPU and/or memory consumption disproportionate
+     to the input size.
+
+     Thanks to Anthropic and Ada Logics for reporting this issue.
+
+     This is CVE-2026-97050 and Go issue &lt;<a href="https://go.dev/issue/83251" rel="nofollow">https://go.dev/issue/83251</a>&gt;.
+
+   * mime/multipart: small field names can pin large Content-Disposition headers
+     in memory
+
+     A Content-Disposition header containing a small field and/or file name in a
+     long header value (filled with spaces or other parameters) pinned the entire
+     header
+     in memory while only counting the field and file name against parsing limits.
+
+     Thanks to SecBuddy (with Hy4 @HY-CyberTeam) of Tencent @KeenSecurityLab for
+     reporting this issue.
+
+     This is CVE-2026-97049 and Go issue &lt;<a href="https://go.dev/issue/83244" rel="nofollow">https://go.dev/issue/83244</a>&gt;.
+
+   * net/http, net/http/httputil, mime/multipart: excessive allocations in media
+     type parsing
+
+     A maliciously-crafted Content-Type or Content-Disposition header could cause
+     excessive allocations in parsing, by including large numbers of unused RFC 2231
+     continuation parameters. This affects net/http.Request form parsing,
+     net/http/httputil.ReverseProxy, and mime/multipart.Reader.
+
+     Thanks to Anthropic and Ada Logics for reporting this issue.
+
+     This is CVE-2026-97048 and Go issue &lt;<a href="https://go.dev/issue/83243" rel="nofollow">https://go.dev/issue/83243</a>&gt;.
+
+   * net/http/httputil: excessive CPU usage in ReverseProxy when forwarding many
+     trailers
+
+     A malicious backend returning a very large number of trailers could cause
+     excessive
+     consumption in ReverseProxy, due to inefficient trailer deduplication in the
+     net/http
+     server. The server now handles deduplication of large numbers of trailers
+     more efficiently.
+
+     Thanks to Thinnawarth Mathuros (benzdeus) for reporting this issue.
+
+     This is CVE-2026-97047 and Go issue &lt;<a href="https://go.dev/issue/82948" rel="nofollow">https://go.dev/issue/82948</a>&gt;.
+
+View the release notes for more information:
+<a href="https://go.dev/doc/devel/release#go1.27.5" rel="nofollow">https://go.dev/doc/devel/release#go1.27.5</a>
+
+You can download binary and source distributions from the Go website:
+<a href="https://go.dev/dl/" rel="nofollow">https://go.dev/dl/</a>
+
+To compile from source using a Git clone, update to the release with
+|git checkout go1.27.5| and build as usual.
+
+Thanks to everyone who contributed to the releases.
+
+Cheers,
+Michael and David for the Go team
+
+-- 
+You received this message because you are subscribed to the Google Groups "golang-announce" group.
+To view this discussion visit <a href="https://groups.google.com/d/msgid/golang-announce/3ca71369.EAAACgU1EjoAAAAAAAAAA-p9MGAAAYKKSQYAAAAAADE8OwBrGD09%40mailjet.com" rel="nofollow">https://groups.google.com/d/msgid/golang-announce/3ca71369.EAAACgU1EjoAAAAAAAAAA-p9MGAAAYKKSQYAAAAAADE8OwBrGD09%40mailjet.com</a>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
