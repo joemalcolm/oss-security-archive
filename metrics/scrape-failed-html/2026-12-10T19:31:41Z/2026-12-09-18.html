@@ -1,0 +1,230 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - HTTP-Message-Signature for Perl (2 CVEs)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="17">[&lt;prev]</a> <a href="19">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;53f5eb54-74ba-43a3-a74d-510e2dfb4446&#64;cpansec.org&gt;
+Date: Wed, 9 Dec 2026 18:05:51 +0000
+From: Robert Rothenberg &lt;rrwo&#64;...nsec.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: HTTP-Message-Signature for Perl (2 CVEs)
+
+CVE-2026-147787
+   HTTP::Message::Signature versions from 0.1.1 before 0.2.0 for Perl
+   decompress a downloaded signatures directory without a size limit
+   when verify_public_keys is enabled
+
+CVE-2026-147788
+   HTTP::Message::Signature versions before 0.2.1 for Perl include
+   unescaped key ids from the Signature-Input header in error messages
+
+
+========================================================================
+CVE-2026-147787                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-147787
+
+   Distribution:  HTTP-Message-Signature
+       Versions:  from 0.1.1 before 0.2.0
+       MetaCPAN:  <a href="https://metacpan.org/dist/HTTP-Message-Signature" rel="nofollow">https://metacpan.org/dist/HTTP-Message-Signature</a>
+       VCS Repo: <a href="https://github.com/robrwo/perl-HTTP-Message-Signature" rel="nofollow">https://github.com/robrwo/perl-HTTP-Message-Signature</a>
+
+
+HTTP::Message::Signature versions from 0.1.1 before 0.2.0 for Perl
+decompress a downloaded signatures directory without a size limit when
+verify_public_keys is enabled
+
+Description
+-----------
+HTTP::Message::Signature versions from 0.1.1 before 0.2.0 for Perl
+decompress a downloaded signatures directory without a size limit when
+verify_public_keys is enabled.
+
+HTTP::Message::Signature verifies HTTP Message Signatures (RFC 9421).
+
+The directory is fetched from the host named in the request's
+Signature-Agent header. With the non-default verify_public_keys option,
+the response body is decoded according to its Content-Encoding and
+passed to the directory's signature check before the
+max_public_keys_json_size limit is applied.
+
+This is an incomplete fix for CVE-2026-138259, which added the limit in
+version 0.1.1.
+
+A remote client can name a server that returns a small compressed
+response which expands to exhaust the verifier's memory.
+
+Problem types
+-------------
+- CWE-409 Improper Handling of Highly Compressed Data (Data
+   Amplification)
+
+Solutions
+---------
+Upgrade to HTTP-Message-Signature v0.2.0 or later.
+
+References
+----------
+<a href="https://github.com/robrwo/perl-HTTP-Message-Signature/commit/1b7c6f7ec7b30b1dcc680c89fb7dfa85a3d04e83.patch" rel="nofollow">https://github.com/robrwo/perl-HTTP-Message-Signature/commit/1b7c6f7ec7b30b1dcc680c89fb7dfa85a3d04e83.patch</a>
+<a href="https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.2.0/changes" rel="nofollow">https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.2.0/changes</a>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-138259" rel="nofollow">https://www.cve.org/CVERecord?id=CVE-2026-138259</a>
+
+
+========================================================================
+CVE-2026-147788                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-147788
+
+   Distribution:  HTTP-Message-Signature
+       Versions:  before 0.2.1
+       MetaCPAN:  <a href="https://metacpan.org/dist/HTTP-Message-Signature" rel="nofollow">https://metacpan.org/dist/HTTP-Message-Signature</a>
+       VCS Repo: <a href="https://github.com/robrwo/perl-HTTP-Message-Signature" rel="nofollow">https://github.com/robrwo/perl-HTTP-Message-Signature</a>
+
+
+HTTP::Message::Signature versions before 0.2.1 for Perl include
+unescaped key ids from the Signature-Input header in error messages
+
+Description
+-----------
+HTTP::Message::Signature versions before 0.2.1 for Perl include
+unescaped key ids from the Signature-Input header in error messages.
+
+HTTP::Message::Signature verifies HTTP Message Signatures (RFC 9421).
+
+When a signature's keyid is not found in the public keys, or does not
+match the signature algorithm, the error message includes the keyid as
+sent by the client. The error for a query-param component with multiple
+values includes the parameter name in the same way.
+
+A remote client can insert misleading text into logs that record these
+errors.
+
+Problem types
+-------------
+- CWE-117 Improper Output Neutralization for Logs
+
+Solutions
+---------
+Upgrade to HTTP-Message-Signature v0.2.1 or later.
+
+References
+----------
+<a href="https://github.com/robrwo/perl-HTTP-Message-Signature/commit/c89b5251ae2675afbb895549e3176529ff8e3e02.patch" rel="nofollow">https://github.com/robrwo/perl-HTTP-Message-Signature/commit/c89b5251ae2675afbb895549e3176529ff8e3e02.patch</a>
+<a href="https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.2.1/changes" rel="nofollow">https://metacpan.org/release/RRWO/HTTP-Message-Signature-v0.2.1/changes</a>
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

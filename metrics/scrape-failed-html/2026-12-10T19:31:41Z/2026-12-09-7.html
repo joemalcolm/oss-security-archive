@@ -1,0 +1,250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Re: Sun RPC cross-request information disclosure due
+ to stale buffer read</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="6">[&lt;prev]</a> <a href="8">[next&gt;]</a> <a href="../../../2026/12/04/3">[&lt;thread-prev]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;lhuy09ya7j5.fsf&#64;oldenburg.str.redhat.com&gt;
+Date: Wed, 09 Dec 2026 14:49:18 +0100
+From: Florian Weimer &lt;fweimer&#64;...hat.com&gt;
+To: "Casper H.S. Dik - Senior Principal Software Engineer"
+ &lt;casper.dik&#64;...cle.com&gt;
+Cc: oss-security&#64;...ts.openwall.com
+Subject: Re: Sun RPC cross-request information disclosure due
+ to stale buffer read
+
+* Casper H. S. Dik:
+
+&gt; Hi Florian,
+&gt;
+&gt; Thanks for the report.
+&gt;
+&gt; Looking through the old source code archive, so like that most have
+&gt; existed in SunOS 3.0, around 1984.
+&gt;
+&gt; There are several copied in Solaris itself today and I have located
+&gt; three different version; the original version work on sockets and
+&gt; later STREAM based networking.
+&gt;
+&gt;
+&gt; Unfortunately, the proposed fix is not correct.
+
+Yes, that was my impression as well.  Thank you for looking into this
+and providing explanations.
+
+&gt; diff --git a/sunrpc/svc_udp.c b/sunrpc/svc_udp.c
+&gt; --- a/sunrpc/svc_udp.c
+&gt; +++ b/sunrpc/svc_udp.c
+&gt; @@ -297,9 +297,15 @@ svcudp_recv (SVCXPRT *xprt, struct rpc_msg *msg)
+&gt;    if (rlen &lt; 16)                /* &lt; 4 32-bit ints? */
+&gt;      return FALSE;
+&gt;    xdrs-&gt;x_op = XDR_DECODE;
+&gt; -  XDR_SETPOS (xdrs, 0);
+&gt; +  if (!XDR_SETPOS (xdrs, 0))
+&gt; +    return FALSE;
+&gt; +  /* Bound decode to bytes received in this datagram.  */
+&gt; +  xdrs-&gt;x_private = xdrs-&gt;x_base;
+&gt; +  xdrs-&gt;x_handy = (u_int) rlen;
+&gt;    if (!xdr_callmsg (xdrs, msg))
+&gt;      return FALSE;
+&gt;
+&gt; The xdrs structure has three important fields when it comes to
+&gt; consuming data and one implicit field:
+&gt;
+&gt;  * x_base: the address of the buffer
+&gt;  * x_private: the address of where we are currently are in the buffer
+&gt;  * x_handy: how much we have consumed.
+&gt;  * the size of the buffer; it only be derived: x_bufsize = x_handy +
+&gt;    (x_private - x_base)
+
+The service structure already keeps track of the appropriate buffer
+length for the recvmsg call.  It's not necessary to stick this into the
+XDR structure (which cannot be changed).
+
+I expect a real fix to look like this:
+
+diff --git a/sunrpc/svc_udp.c b/sunrpc/svc_udp.c
+index 44fbada691..681f98e150 100644
+--- a/sunrpc/svc_udp.c
++++ b/sunrpc/svc_udp.c
+@@ -166,7 +166,8 @@ svcudp_bufcreate (int sock, u_int sendsz, u_int recvsz)
+     }
+   su-&gt;su_iosz = ((MAX (sendsz, recvsz) + 3) / 4) * 4;
+   rpc_buffer (xprt) = buf;
+-  xdrmem_create (&amp;(su-&gt;su_xdrs), rpc_buffer (xprt), su-&gt;su_iosz, XDR_DECODE);
++  /* This will be reinitialized on receive.  */
++  xdrmem_create (&amp;(su-&gt;su_xdrs), rpc_buffer (xprt), 0, XDR_DECODE);
+   su-&gt;su_cache = NULL;
+   xprt-&gt;xp_p2 = (caddr_t) su;
+   xprt-&gt;xp_verf.oa_base = su-&gt;su_verfbody;
+@@ -297,8 +298,7 @@ again:
+     }
+   if (rlen &lt; 16)		/* &lt; 4 32-bit ints? */
+     return FALSE;
+-  xdrs-&gt;x_op = XDR_DECODE;
+-  XDR_SETPOS (xdrs, 0);
++  xdrmem_create (xdrs, rpc_buffer (xprt), rlen, XDR_DECODE);
+   if (!xdr_callmsg (xdrs, msg))
+     return FALSE;
+   su-&gt;su_xid = msg-&gt;rm_xid;
+@@ -335,8 +335,7 @@ svcudp_reply (SVCXPRT *xprt, struct rpc_msg *msg)
+   struct msghdr *mesgp;
+ #endif
+ 
+-  xdrs-&gt;x_op = XDR_ENCODE;
+-  XDR_SETPOS (xdrs, 0);
++  xdrmem_create (xdrs, rpc_buffer (xprt), su-&gt;su_iosz, XDR_ENCODE);
+   msg-&gt;rm_xid = su-&gt;su_xid;
+   if (xdr_replymsg (xdrs, msg))
+     {
+@@ -377,10 +376,8 @@ svcudp_getargs (SVCXPRT *xprt, xdrproc_t xdr_args, caddr_t args_ptr)
+ static bool_t
+ svcudp_freeargs (SVCXPRT *xprt, xdrproc_t xdr_args, caddr_t args_ptr)
+ {
+-  XDR *xdrs = &amp;(su_data (xprt)-&gt;su_xdrs);
+-
+-  xdrs-&gt;x_op = XDR_FREE;
+-  return (*xdr_args) (xdrs, args_ptr);
++  xdr_free (xdr_args, args_ptr);
++  return true;
+ }
+ 
+ static void
+
+Basically, use the proper APIs instead of poking at XDR struct
+internals.
+
+To illustrate that the change is safe for svcudp_freeargs, I replaced
+the quasi-inline expansion with a call to the public xdr_free function.
+Its implementation looks like this:
+
+void
+xdr_free (xdrproc_t proc, char *objp)
+{
+  XDR x;
+
+  x.x_op = XDR_FREE;
+  (*proc) (&amp;x, objp);
+}
+
+In other worse, it's undefined if proc reads any XDR field except x_op.
+This means that the change that xdrmem_create makes in svcudp_reply
+should not influence callback behavior.
+
+Thanks,
+Florian
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
