@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - rsyslog: imfile: local users can crash rsyslogd through followed
+ symlinks in watched directories (GHSA-cc95-63cx-9c9v)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="4">[&lt;prev]</a> <a href="6">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CADk+mPAokbys9AzTVcZeryiyfwWoRapLSBbY=GwpX-M4N5g8fg&#64;mail.gmail.com&gt;
+Date: Thu, 10 Dec 2026 07:04:04 -0800
+From: rgerhards&#64;...scon.com
+To: oss-security&#64;...ts.openwall.com
+Subject: rsyslog: imfile: local users can crash rsyslogd through followed
+ symlinks in watched directories (GHSA-cc95-63cx-9c9v)
+
+Hello,
+
+rsyslog has published the following security advisory(ies).
+
+Fix: <a href="https://github.com/rsyslog/rsyslog/commit/eedcb56275cdf22b3c859834218f1177200fd520" rel="nofollow">https://github.com/rsyslog/rsyslog/commit/eedcb56275cdf22b3c859834218f1177200fd520</a>
+
+GHSA-cc95-63cx-9c9v: imfile: local users can crash rsyslogd through
+followed symlinks in watched directories
+Advisory: <a href="https://github.com/rsyslog/rsyslog/security/advisories/GHSA-cc95-63cx-9c9v" rel="nofollow">https://github.com/rsyslog/rsyslog/security/advisories/GHSA-cc95-63cx-9c9v</a>
+
+### Summary
+
+When an imfile wildcard input follows symbolic links, rsyslogd can
+crash (segmentation fault) on a rename in a directory that imfile
+watches because of such a link. A local user who may create entries in
+a watched log directory, or rename files in the directory a followed
+link points into, can trigger the crash at will and repeat it after
+every restart. All inputs and outputs of the daemon stop.
+
+### Impact
+
+Local denial of service of the whole rsyslogd process. The attacker
+needs a local account with write access to one of the directories
+described under "Who is affected"; no network position helps. While
+rsyslogd is down, nothing is logged, so the crash can be used to
+suppress logging. Severity: Low.
+
+### Worst case
+
+- **Maximum impact:** rsyslogd terminates; with automatic restart
+(e.g. systemd `Restart=on-failure`) the attacker can crash it again
+after each restart, so logging stays interrupted as long as they keep
+doing it.
+- **Checked and ruled out:** The fault is a read through a NULL
+pointer at a small fixed offset; no memory is written
+(AddressSanitizer build, both triggers). We see no path to code
+execution or to disclosure of memory.
+- **Not checked:** Platforms other than Linux (imfile's inotify mode
+is Linux-only; polling mode was only partly checked, see below).
+
+### Who is affected
+
+- **Default configuration:** not affected. imfile is not loaded in the
+default configuration of rsyslog or of the major distributions.
+- **Required for exposure:** imfile in inotify mode (the default
+`mode` on Linux) with a wildcard `File=` pattern whose directory
+contains symlinks, and one of:
+  1. a less trusted user can create entries (for example a symlink) in
+the watched directory, or
+  2. a followed symlink points into a directory where a less trusted
+user can rename files, and another imfile input names a file in the
+parent directory of the wildcard's directory, declared after the
+wildcard input.
+  Without a less trusted user, case 2 still crashes rsyslogd on
+ordinary log rotation (bug report rsyslog#8174, e.g. Kubernetes
+`/var/log/containers/*.log`).
+- **Settings that do NOT protect:** SELinux or AppArmor confinement of
+rsyslogd does not help: the crash is caused by file system events that
+rsyslogd is allowed to receive. Running rsyslogd as an unprivileged
+user does not help either.
+- **Not affected:** imfile inputs without wildcards; wildcard
+directories that only root (or the log-writing service itself) can
+write to; systems without imfile.
+
+### Workarounds / mitigations
+
+- **Make watched directories and link targets root-writable only.**
+  *Why it works:* both triggers need a less trusted user to create
+entries or rename files there.
+  *Limit:* does not stop the crash on ordinary rotation in case 2 (a
+reliability bug, not an attack).
+  *Checked:* tested by us.
+- **Use `module(load="imfile" mode="polling")`.**
+  *Why it works:* the crash happens in the inotify event handler.
+  *Limit:* polling has higher latency and CPU cost; checked only for case 2.
+  *Checked:* case 2 by the issue reporter; case 1 not tested.
+- **Declare plain file inputs before wildcard inputs in the same
+directory tree.**
+  *Why it works:* avoids case 2 only.
+  *Limit:* case 1 stays open.
+  *Checked:* reported by the issue reporter.
+
+### Patches
+
+Fixed in rsyslog#8221 (first in daily stable 8.2612.10, built
+2026-12-10). Affected: all releases before 8.2612.10 that have imfile
+symlink support.
+
+### References
+
+- <a href="https://github.com/rsyslog/rsyslog/issues/8174" rel="nofollow">https://github.com/rsyslog/rsyslog/issues/8174</a>
+- <a href="https://github.com/rsyslog/rsyslog/pull/8221" rel="nofollow">https://github.com/rsyslog/rsyslog/pull/8221</a>
+
+### Credits
+
+- Rainer Gerhards of Adiscon with a Claude agent (imfile audit), 2026-11-16
+- Anthropic (Claude OSS Scan, ANT-2026-R7273BS7), 2026-11-23
+- xiandu568 (public report rsyslog#8174), 2026-12-03 (AI use: not yet stated)
+- Robson Pereira (fix for case 2, rsyslog#8197), 2026-12-07 (AI use:
+not yet stated)
+
+Affected: rsyslog &lt; 8.2612.10
+Fixed in: daily stable 8.2612.10
+Severity: Medium, CVSS 3.1 4.7 (CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H)
+
+Regards,
+the rsyslog security team
+(sent automatically by the rsyslog release system)
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

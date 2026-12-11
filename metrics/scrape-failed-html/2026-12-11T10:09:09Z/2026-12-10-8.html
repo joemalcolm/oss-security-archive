@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Xen Security Advisory 544 v2 (CVE-2026-145923,CVE-2026-145927) -
+ Linux: frontends and backends can trigger UAF in each other</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="7">[&lt;prev]</a> <a href="9">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-Id: &lt;E1xbhAy-0000000HPFK-13KX&#64;xenbits.xenproject.org&gt;
+Date: Thu, 10 Dec 2026 16:39:24 +0000
+From: Xen.org security team &lt;security&#64;....org&gt;
+To: xen-announce&#64;...ts.xen.org, xen-devel&#64;...ts.xen.org,
+ xen-users&#64;...ts.xen.org, oss-security&#64;...ts.openwall.com
+CC: Xen.org security team &lt;security-team-members&#64;....org&gt;
+Subject: Xen Security Advisory 544 v2 (CVE-2026-145923,CVE-2026-145927) -
+ Linux: frontends and backends can trigger UAF in each other
+
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+   Xen Security Advisory CVE-2026-145923,CVE-2026-145927 / XSA-544
+                              version 2
+
+      Linux: frontends and backends can trigger UAF in each other
+
+UPDATES IN VERSION 2
+====================
+
+CVEs assigned.
+
+ISSUE DESCRIPTION
+=================
+
+The fix of XSA-332 introduced delayed handling of events in order to
+avoid continuous event handling in the kernel in case of event storms.
+
+In case a frontend or a backend sets its connection state to "0", the
+other side will normally react with removing the connected device.
+
+In case an event has been delayed, handling it might access memory
+which has been freed when the device was removed. Accesses include
+writing to such memory, which might be in other use already
+(CVE-2026-145923).
+
+Additionally the xen-blkback driver has a delayed handling of tearing
+down some data, which might access the same memory area as the delayed
+event handling, potentially causing the same problems (CVE-2026-145927).
+
+IMPACT
+======
+
+The frontends and backends of the Linux kernel PV device drivers can
+trigger a use after free (UAF) in each other, resulting in potential
+crashes of the driver. This can cause Denial-of-Service either on the
+guest side or on the host side.
+
+Data leaks and privilege escalations cannot be ruled out.
+
+VULNERABLE SYSTEMS
+==================
+
+All Linux systems (guest and host) with a kernel 5.10 or newer or with
+the fix of XSA-332 are affected. Linux systems with a kernel 3.16 ...
+5.9 and without the fix of XSA-332 are affected by the issue in the
+xen-blkback driver only.
+
+Linux systems with a kernel 3.15 or older are not affected. Linux
+guests with a kernel 5.9 or older and without the fix of XSA-332 are
+not affected.
+
+MITIGATION
+==========
+
+There is no known mitigation.
+
+RESOLUTION
+==========
+
+Applying the set of attached patches resolves this issue.
+
+xsa544-linux-?.patch   Linux
+
+$ sha256sum xsa544*
+f9033bd6d93695b5e6c9413950898a06a18c8ab754502e740303f64d2ac7338c  xsa544-linux-1.patch
+7b0ce616eab546775ac098ffe943766386582c61e34c4037efd180f74c719c5e  xsa544-linux-2.patch
+$
+
+NOTE REGARDING LACK OF EMBARGO
+==============================
+
+This issue was disclosed in public.
+-----BEGIN PGP SIGNATURE-----
+
+iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmsa1aYMHHBncEB4ZW4u
+b3JnAAoJEIP+FMlX6CvZcRIH/1i1weutAfThh2LQps5MA8BgcngJZV+s/v7t3kPQ
+T8/9VKtWr8b/1EzFVUttb4HtApiRBh4fnO23la8L0jsnFFDc1RS1zk/AeyVvBwHS
+/RlTIQQNJ3Mi560pRmgVZ5/rZcdou31n8tgOFlaQeCTIlmeiklrfv/WreAYFS9Mi
+gSkoGWlTtpTbd4Jr1vSMxLs01iSWX/rON3Y+uthODMFIHOqnzW6Phz5SLiYHSO7C
+9LTV4Mqxugt0yvYg6SKonF1fi0a4oG7rjw+QbiT0fjQ+G+9PH9iuUSeEZj3daUqY
+eZB68qgYPG0I7Z5ckJULetpSg5kSFV2gbR8wdR5v01uJXhg=
+=Zd2D
+-----END PGP SIGNATURE-----
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="8/1" rel="nofollow" download>xsa544-linux-1.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (1621 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="8/2" rel="nofollow" download>xsa544-linux-2.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (1759 bytes)</strong></span>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

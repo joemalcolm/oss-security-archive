@@ -1,0 +1,250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Re: zip4j: Seven Security Issues</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="1">[&lt;prev]</a> <a href="3">[next&gt;]</a> <a href="../../../2026/12/07/2">[&lt;thread-prev]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CALtw-a=HA4055NMBkMU7FXKL0rGaf7k=dCg7r3gY0ZsmLz+LVg&#64;mail.gmail.com&gt;
+Date: Thu, 10 Dec 2026 10:28:35 +0400
+From: Huzaifa Sidhpurwala &lt;huzaifas&#64;...hat.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Re: zip4j: Seven Security Issues
+
+Hi All,
+
+I am happy to inform you that the upstream maintainer has responded and
+fixed the security issues in release v2.12.0.
+<a href="https://github.com/srikanth-lingala/zip4j/releases/tag/v2.12.0" rel="nofollow">https://github.com/srikanth-lingala/zip4j/releases/tag/v2.12.0</a>
+
+We have assigned CVE ids to the security issues as follows:
+
+On Mon, Dec 7, 2026 at 8:39 PM Huzaifa Sidhpurwala &lt;huzaifas&#64;...hat.com&gt;
+wrote:
+
+&gt; Hi All,
+&gt;
+&gt; During a security assessment of zip4j we identified seven vulnerabilities
+&gt; in the archive-parsing and extraction paths. Details follow; patches are
+&gt; also attached to this email.
+&gt;
+&gt; 1.  Arbitrary file write outside extraction root (dangling-symlink
+&gt; getCanonicalPath() bypass) - CWE-59 / CWE-22
+&gt;
+Fix: 7a264b66e96bd43116cb6cedd86e628bf1d56c91
+Follow-ups by the maintainer:
+  - 64ae609976af94e85a625e41ddc4333c98367be4 — reject chained symlinks that
+escape the output directory
+  - e88083314ae90f4863676984dd9ca856f91cfa3a — stop rejecting legitimate
+relative symlinks
+  - 85ef7683571eaf53e46057be4751bb3089df1649 — add an opt-in to allow
+outside symlinks (off by default)
+Public overlap: issues #586, #594 and #599 and pull request #591 describe
+this; the release notes attribute the fix to #586, #594 and #599.
+
+We have assigned CVE-2026-149241
+
+
+&gt; 2.  Unbounded allocation from zip64 EOCD size field (98 B input → 2 GiB
+&gt; allocation) - CWE-770
+&gt;
+Fix: 3603dd72453666f153a9e3c762daa99a65c18611
+
+We have assigned CVE-2026-149242
+
+&gt; 3.  Unbounded allocation from symlink entry uncompressedSize (117 B → 2
+&gt; GiB) - CWE-770
+&gt;
+Fix: 607794bf9e19486fef68ba6964777bb4c2dd0056
+
+We have assigned CVE-2026-149243
+
+&gt; 4.  Decompression bomb via overlapping offsetLocalHeader (bypasses disk
+&gt; quotas) - CWE-405 / CWE-409
+&gt;
+Fix: f7af3636c83d7af19e184713c111f5affd5f05aa
+Follow-ups by the maintainer:
+  - b76c7a89623b074be80bc27fe723254817e7fc73 — reject entries whose data
+overlaps another entry
+  - ba73a7a08e287ae01eba6951ce9cdf0e7215841f — fail when an entry is larger
+than its declared size
+  - 5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a — skip exact repeats of an
+entry instead of rejecting them
+  - cfb537a9387ae255131cfe458dabc57e059b46c8 — comment correction only
+
+We have assigned CVE-2026-149244
+
+&gt; 5.  Retained-heap amplification via extra-data records (~12:1) - CWE-770
+&gt;
+
+Fix: 508982afffd51ebf0411633a1c601600bc40b20c
+Follow-up by the maintainer: 2378fc37e77bc18ac89eaa2d1266d9b22df83653 —
+stop the entry-count check rejecting numbered split archives
+
+We have assigned CVE-2026-149245
+
+&gt; 6.  Retained-heap amplification via central-directory strings (~2.3:1) -
+&gt; CWE-770
+&gt;
+
+Fix: f74c57ab7a612707732f2be6498337c3f54f6e0d
+
+We have assigned CVE-2026-149246
+
+&gt; 7.  CPU stall via deep entry paths (getCanonicalPath()/mkdirs()
+&gt; super-linear cost) - CWE-40
+&gt;
+
+Fix: 5cec9bf0ca4ed90e9cf00bb7a06373945da6a4a1
+
+We have assigned CVE-2026-149247
+
+&gt;
+&gt; Finding 1 allows an attacker to create a file at an attacker-controlled
+&gt; path (with attacker-chosen content, POSIX mode, and mtime) using the
+&gt; default, documented extraction API — we recommend prioritising it.
+&gt; Findings 2–4 are pre-authentication denial-of-service issues reachable
+&gt; with sub-100-KB inputs.
+&gt; Findings 5–7 are lower-severity resource-consumption issues reported for
+&gt; completeness.
+&gt;
+&gt; We have been trying to contact the upstream maintainer for several months,
+&gt; but have received no response. In the meantime, some of the issues have
+&gt; been made public by other parties via its GitHub repository; for example
+&gt; <a href="https://github.com/srikanth-lingala/zip4j/pull/591" rel="nofollow">https://github.com/srikanth-lingala/zip4j/pull/591</a> and
+&gt; <a href="https://github.com/srikanth-lingala/zip4j/pull/600" rel="nofollow">https://github.com/srikanth-lingala/zip4j/pull/600</a>
+&gt; In the meantime, more details about the issues are available on request (I
+&gt; don't want to put too many details in the email)
+&gt;
+&gt; Acknowledgements: Red Hat Lightwell Project.
+&gt;
+&gt; Can CVE IDs please be assigned to these security issues?
+&gt;
+&gt; --
+&gt; Regards,
+&gt;
+&gt; Huzaifa Sidhpurwala
+&gt; Senior Principal Product Security Engineer
+&gt; AI security, safety and trustworthiness
+&gt;
+
+
+-- 
+Regards,
+
+Huzaifa Sidhpurwala
+Senior Principal Product Security Engineer
+AI security, safety and trustworthiness
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
