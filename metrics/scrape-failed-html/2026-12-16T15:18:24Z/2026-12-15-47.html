@@ -1,0 +1,269 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Apache Wicket: 10 CVEs fixed in 10.13.0 and 11.1.0</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="46">[&lt;prev]</a> <a href="48">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CAGXsc+ZWUdk9ro8m4fDj3C2NNke_O_3MWPe2K3NypCoBaFbjiQ&#64;mail.gmail.com&gt;
+Date: Tue, 15 Dec 2026 21:31:03 +0100
+From: Emond Papegaaij &lt;papegaaij&#64;...che.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Apache Wicket: 10 CVEs fixed in 10.13.0 and 11.1.0
+
+On 15 December the Apache Wicket PMC published 10 security advisories.
+All of the issues are fixed in Apache Wicket 10.13.0 and 11.1.0, and we
+recommend upgrading. Wicket 9.x and older are end of life and receive no
+fixes; several of these issues also affect those releases, as noted per
+advisory. Users of those releases should move to Wicket 10 (LTS) or 11.
+
+Apache Wicket: Denial of service through inefficient regular expression
+in UrlValidator
+CVE-2026-120394 (MEDIUM):
+<a href="https://lists.apache.org/thread/do1rjb5hn64z4zdv5pxocgkn5zdck1gz" rel="nofollow">https://lists.apache.org/thread/do1rjb5hn64z4zdv5pxocgkn5zdck1gz</a>
+UrlValidator checks the authority part of a URL with a regular
+expression that backtracks quadratically when the authority contains no
+'@'. A long value submitted to a form field validated by UrlValidator,
+including UrlTextField, keeps a request thread busy for minutes to
+hours, and repeated requests can exhaust the server's request threads.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; unsupported releases from
+1.4.0
+
+Apache Wicket: XSS via bundle css classes written unescaped into
+JavaScript by AutoLabelResolver and AjaxFileDropBehavior
+CVE-2026-123778 (HIGH):
+<a href="https://lists.apache.org/thread/jmghqfw87kdmhg5wxxyossk476dmcpmk" rel="nofollow">https://lists.apache.org/thread/jmghqfw87kdmhg5wxxyossk476dmcpmk</a>
+AutoLabelResolver (wicket:for) writes the css classes from the resource
+bundle keys AutoLabel.CSS.error, AutoLabel.CSS.required and
+AutoLabel.CSS.disabled into JavaScript string literals without escaping
+them, and AjaxFileDropBehavior does the same with
+AjaxFileDropBehavior.CSS.dragover. Where a party other than the
+developer can influence these texts, a single quote in the value leads
+to script execution. These places were not covered by the earlier fix
+for resource bundle texts written into JavaScript.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; unsupported releases from
+6.13.0
+
+Apache Wicket: The session id is not renewed when a session is signed in
+through AuthenticatedWebSession#signIn(boolean)
+CVE-2026-135192 (HIGH):
+<a href="https://lists.apache.org/thread/43xmnbpwoohdjyyv49y2jtddon6cfvxr" rel="nofollow">https://lists.apache.org/thread/43xmnbpwoohdjyyv49y2jtddon6cfvxr</a>
+AuthenticatedWebSession#signIn(boolean), the documented way to sign a
+session in after a persistent ("remember me") or external login, does
+not renew the container session id, unlike signIn(String, String). An
+attacker who can plant a session id in the victim's browser can take
+over the session once it is signed in this way.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; unsupported releases from
+1.4.6
+
+Apache Wicket: Resource isolation does not stop another origin from
+sending messages to a WebSocketBehavior
+CVE-2026-135469 (LOW):
+<a href="https://lists.apache.org/thread/5n3kcmt2dflscx6t8zr9tfgs1j8yrznh" rel="nofollow">https://lists.apache.org/thread/5n3kcmt2dflscx6t8zr9tfgs1j8yrznh</a>
+The WebSocket handshake never reaches
+ResourceIsolationRequestCycleListener, and
+WebSocketAwareResourceIsolationRequestCycleListener exempts all
+WebSocket messages from its check. Where the browser sends the session
+cookie with the handshake, a page on another origin can open a
+connection to a page in the user's session and have
+WebSocketBehavior#onMessage() process its messages as that user.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; 9.x and older not assessed
+
+Apache Wicket: AjaxDownloadBehavior#markCompleted() sets a cookie whose
+name is taken from the request
+CVE-2026-137928 (LOW):
+<a href="https://lists.apache.org/thread/12yxjrl3hz0fnnwhymmj2knlt3tzzglv" rel="nofollow">https://lists.apache.org/thread/12yxjrl3hz0fnnwhymmj2knlt3tzzglv</a>
+AjaxDownloadBehavior#markCompleted() sets a cookie at path / whose name
+comes from the wicket-ajaxdownload request parameter. Another site can
+navigate a visitor to the resource and overwrite any cookie the browser
+holds for the application's host at that path, including the session
+cookie, with the value 'complete'.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; unsupported releases from
+8.0.0
+
+Apache Wicket: XML injection via the redirect URL in
+WebSocketResponse#sendRedirect
+CVE-2026-143880 (LOW):
+<a href="https://lists.apache.org/thread/m4qvvymxh95c6s5ojvx44hzpmssgvyry" rel="nofollow">https://lists.apache.org/thread/m4qvvymxh95c6s5ojvx44hzpmssgvyry</a>
+WebSocketResponse#sendRedirect() writes the redirect URL into a CDATA
+section of the ajax-response without escaping it. Where an application
+redirects during WebSocket processing to a URL it built from
+attacker-influenced data that is not URL-encoded, a ']]&gt;' in the URL
+injects elements that the Wicket client executes as script.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; unsupported releases from
+7.2.0
+
+Apache Wicket: DiskPageStore deserializes its index file without class
+restriction, bypassing page store encryption
+CVE-2026-145855 (HIGH):
+<a href="https://lists.apache.org/thread/v5nqo5c8qpkz0968pm32l98o8dy6y0bm" rel="nofollow">https://lists.apache.org/thread/v5nqo5c8qpkz0968pm32l98o8dy6y0bm</a>
+DiskPageStore deserializes its DiskPageStoreIndex file with an
+unrestricted ObjectInputStream, and page store encryption does not cover
+the index. Where encryption is enabled to protect a page store folder an
+untrusted party can write to, a planted index is deserialized on the
+next application start, which with a suitable gadget chain can lead to
+code execution.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; unsupported releases from
+9.13.0
+
+Apache Wicket: RENDER authorization and onConfigure() are not applied to
+the components of a submitted StatelessForm
+CVE-2026-147398 (LOW):
+<a href="https://lists.apache.org/thread/o35dvsx2r5zdrg7n1zmy1qrnl16w4xjq" rel="nofollow">https://lists.apache.org/thread/o35dvsx2r5zdrg7n1zmy1qrnl16w4xjq</a>
+On a page instance created for the request itself, as on every
+StatelessForm submission, RENDER authorization and onConfigure() are
+applied only to the form and its parents, not to the components inside
+it. A request can invoke a submitting component, or update the model of
+a form component, that the application denied through RENDER or hid or
+disabled in onConfigure().
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; 9.x and older not assessed
+
+Apache Wicket: A cross-origin listener invocation is replayed when its
+resumption after sign in is intercepted a second time
+CVE-2026-147527 (LOW):
+<a href="https://lists.apache.org/thread/26o27ox64fcx36vbs6ybldvvo0cnm9bd" rel="nofollow">https://lists.apache.org/thread/26o27ox64fcx36vbs6ybldvvo0cnm9bd</a>
+When the resumption of an intercepted request is itself intercepted
+again, for example by a second-factor or terms-acceptance page,
+ResourceIsolationRequestCycleListener loses the origin of the request
+that chose the URL. A listener invocation chosen by another origin then
+runs once in the user's session after they sign in. This is caused by an
+incomplete fix for CVE-2026-82898.
+Fixed in: 10.13.0, 11.1.0
+Affected: 10.12.0, 11.0.0
+
+Apache Wicket: AbstractWebSocketProcessor takes the host of absolute
+URLs from the client-supplied wicket-ajax-baseurl parameter
+CVE-2026-147544 (LOW):
+<a href="https://lists.apache.org/thread/d8j2zrpj1hq6k8t9tblqrk65tn31y21b" rel="nofollow">https://lists.apache.org/thread/d8j2zrpj1hq6k8t9tblqrk65tn31y21b</a>
+AbstractWebSocketProcessor takes the base URL of a WebSocket connection
+from the client-supplied wicket-ajax-baseurl parameter without replacing
+its protocol, host and port. A client can therefore choose the host of
+absolute URLs rendered while events of its connection are processed,
+which matters where such URLs reach other people, for example by e-mail.
+Fixed in: 10.13.0, 11.1.0
+Affected: from 10.0.0 before 10.13.0, 11.0.0; unsupported releases from
+6.5.0
+
+Thanks,
+Emond Papegaaij
+on behalf of the Apache Wicket PMC
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
