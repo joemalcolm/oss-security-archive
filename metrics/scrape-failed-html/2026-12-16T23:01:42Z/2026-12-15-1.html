@@ -1,0 +1,679 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - CVE-2026-150246: LPE via AccountsService and shadow-utils - Prefix
+ symlink race to root</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="../../../2026/12/14/21">[&lt;prev]</a> <a href="2">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;ayEw-N66vMrPncJy&#64;devuan&gt;
+Date: Tue, 15 Dec 2026 13:23:38 +0100
+From: Alejandro Colomar &lt;alx+shadow&#64;...nel.org&gt;
+To: oss-security&#64;...ts.openwall.com, ~hallyn/shadow&#64;...ts.sr.ht
+Cc: Matko Zlatić &lt;matko.zlatic&#64;...il.com&gt;, 
+	serge&#64;...lyn.com, ipedrosa&#64;...hat.com, lwn&#64;....net
+Subject: CVE-2026-150246: LPE via AccountsService and shadow-utils - Prefix
+ symlink race to root
+
+Hi,
+
+Sorry, I sent to linux-distros@ by accident.  The message below was
+meant for oss-security@.
+
+BTW, Red Hat allocated CVE-2026-150246 to track this issue.
+
+
+Have a lovely day!
+Alex
+
+&gt; Date: 2026-12-15 13:06:16+0100
+&gt; From: Alejandro Colomar &lt;alx+shadow&#64;...nel.org&gt;
+&gt;
+&gt; Hi!
+&gt; 
+&gt; I've released publicly shadow-utils versions: 4.20.5, 4.19.5, 4.18.1,
+&gt; 4.17.5, 4.16.1, 4.15.4, 4.14.9, and 4.13.1.  Upgrade immediately if
+&gt; you're using AccountsService (quite likely, these days), and consider
+&gt; upgrading soon if you're not.
+&gt; 
+&gt; The bug that enables this LPE is decades old, so you can assume your
+&gt; version of shadow-utils is vulnerable.
+&gt; 
+&gt; Below are the details about the security issue (from the previous email,
+&gt; to linux-distros@).
+&gt; 
+&gt; The releases 4.20.5 and 4.19.5 provide tarballs at
+&gt; &lt;<a href="https://github.com/shadow-maint/shadow/releases/tag/4.20.5" rel="nofollow">https://github.com/shadow-maint/shadow/releases/tag/4.20.5</a>&gt;
+&gt; and
+&gt; &lt;<a href="https://github.com/shadow-maint/shadow/releases/tag/4.19.5" rel="nofollow">https://github.com/shadow-maint/shadow/releases/tag/4.19.5</a>&gt;.
+&gt; For the older releases, we've only provided signed tags, assuming
+&gt; distros would not release them pristine, but rather adapt the patches to
+&gt; their own stuff.
+&gt; 
+&gt; If you need any help, let us know.
+&gt; 
+&gt; I'd like to publicly thank the reporter, Matko, for the very clear and
+&gt; detailed report, which allowed us to understand and fix the bug quickly,
+&gt; and also for the persistence in reporting the vulnerability.
+&gt; 
+&gt; 
+&gt; Have a lovely day!
+&gt; Alex
+&gt; 
+&gt; &gt; Date: 2026-12-11 14:00:27+0100
+&gt; &gt; From: Alejandro Colomar &lt;alx+shadow&#64;...nel.org&gt;
+&gt; &gt;
+&gt; &gt; Hi!
+&gt; &gt; 
+&gt; &gt; 
+&gt; &gt; === Whole-thread proposed embargo until: 2026-12-15 12:00 UTC ===
+&gt; &gt; 
+&gt; &gt; There's a local privilege escalation (LPE) vulnerability which grants
+&gt; &gt; root to a user.
+&gt; &gt; 
+&gt; &gt; It works thanks to a combination of incorrect parsing of some
+&gt; &gt; command-line options in shadow-utils ('--prefix', and possibly also
+&gt; &gt; '--root'), and a root daemon such as AccountsService.
+&gt; &gt; 
+&gt; &gt; The bug in shadow-utils is present since several decades ago.
+&gt; &gt; The code in AccountsService seems correct, but the fact that it's a root
+&gt; &gt; daemon is what makes it so bad.  I assume it has been a root daemon
+&gt; &gt; since forever.
+&gt; &gt; 
+&gt; &gt; Due to the damage of the vulnerability, we'll release new versions of
+&gt; &gt; versions that were EOL, all the way back to 4.13.x (originally released
+&gt; &gt; in 2022).
+&gt; &gt; 
+&gt; &gt; The vulnerability has been reported in public in AccountsService
+&gt; &gt; &lt;<a href="https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157" rel="nofollow">https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157</a>&gt;,
+&gt; &gt; but it hasn't received any attention.
+&gt; &gt; 
+&gt; &gt; There's an exploit published at
+&gt; &gt; &lt;<a href="https://github.com/Hexxit6/lpe-prefix-symlink" rel="nofollow">https://github.com/Hexxit6/lpe-prefix-symlink</a>&gt;.
+&gt; &gt; 
+&gt; &gt; The reporter (Matko) also claimed to have written the report for the 5th
+&gt; &gt; time when it was sent to us, so we don't know where else this has been
+&gt; &gt; reported public.
+&gt; &gt; 
+&gt; &gt; The report to shadow-utils, however, was made in private (but not
+&gt; &gt; encrypted):
+&gt; &gt; 
+&gt; &gt; 	Date: Sun, 6 Dec 2026 17:30:38 +0100
+&gt; &gt; 	From: Matko Zlatić &lt;matko.zlatic&#64;...il.com&gt;
+&gt; &gt; 	To: alx&#64;...nel.org
+&gt; &gt; 	Cc: ipedrosa&#64;...hat.com, serge&#64;...lyn.com
+&gt; &gt; 	Subject: Fwd: LPE via AccountsService - Prefix symlink race to root
+&gt; &gt; 	References: &lt;CANnEb6o=WEmKqjLoMJW6J9hLC8TVOykvrUoFuMxEwNA5LVqf-w&#64;...l.gmail.com&gt;
+&gt; &gt; 	In-Reply-To: &lt;CANnEb6o=WEmKqjLoMJW6J9hLC8TVOykvrUoFuMxEwNA5LVqf-w&#64;...l.gmail.com&gt;
+&gt; &gt; 	Message-ID: &lt;CANnEb6qYfAQw+Hdr+nc8ihWW6BLTzVJkgNzGr3SsxiHcz46KpQ&#64;...l.gmail.com&gt;
+&gt; &gt; 
+&gt; &gt; Even thought this has been reported in public, we've decided to embargo
+&gt; &gt; our work, hoping those reports didn't get enough attention and are not
+&gt; &gt; being exploited.  It would't help much being public before a fix is
+&gt; &gt; available, given we don't know any mitigations a user can apply.
+&gt; &gt; 
+&gt; &gt; We now have a fix, so we could go public already if necessary.  However,
+&gt; &gt; we think it might be better to keep an embargo until Tuesday, to allow
+&gt; &gt; distros to release patched versions.  I assume some distros won't read
+&gt; &gt; this until Monday, and it might take a day to do the work, which
+&gt; &gt; explains why Tuesday.  Let us know if a different embargo is needed.
+&gt; &gt; I propose going public on 2026-12-15.  I'll publish the release at
+&gt; &gt; 12:00 UTC (+/- a few minutes).
+&gt; &gt; 
+&gt; &gt; The fix is large (but relatively simple).  To minimize the amount of
+&gt; &gt; private patches, we applied in public some refactors necessary for the
+&gt; &gt; fix, without any mentions that it had any relationship with a security
+&gt; &gt; fix.
+&gt; &gt; 
+&gt; &gt; We're aware that it'll be difficult to backport.  That's why I've worked
+&gt; &gt; on doing the backporting to all versions 4.13..master.  We'll publish
+&gt; &gt; tarballs for 4.20.5 and 4.19.5, and then publish tags for 4.18.1,
+&gt; &gt; 4.17.5, 4.16.1, 4.15.4, 4.14.9, and 4.13.1 (these tags are meant to
+&gt; &gt; provide the patches publicly, so that they can be picked by anyone; we
+&gt; &gt; assume downstream users will have to adapt the patches anyway, and won't
+&gt; &gt; publish the upstream releases verbatim).  Let me know if you need any
+&gt; &gt; help backporting patches.
+&gt; &gt; 
+&gt; &gt; We have tested the fix on master, and build-tested the backported
+&gt; &gt; patches to all previous releases.
+&gt; &gt; 
+&gt; &gt; An alternative fix that needs less backporting work would be to ignore
+&gt; &gt; the --prefix (and possibly --root) option entirely.  This is simple, as
+&gt; &gt; one only needs to remove a loop, and assign NULL instead.  We've opted
+&gt; &gt; for a similar approach in groupmems(8), which is not supported upstream,
+&gt; &gt; and distros didn't seem to make it very useful either.
+&gt; &gt; 
+&gt; &gt; I'll reply to this message with patch sets that fix the vulnerability in
+&gt; &gt; all versions (including 'master'), with one subthread per version.
+&gt; &gt; Be warned that it's a lot of patches; sorry for that in advance!
+&gt; &gt; 
+&gt; &gt; Below goes the original bug report.
+&gt; &gt; 
+&gt; &gt; 
+&gt; &gt; Have a lovely day!
+&gt; &gt; Alex
+&gt; &gt; 
+&gt; &gt; &gt; Date: 2026-12-06 17:30:38+0100
+&gt; &gt; &gt; From: Matko Zlatić &lt;matko.zlatic&#64;...il.com&gt;
+&gt; &gt; &gt; To: alx&#64;...nel.org
+&gt; &gt; &gt; Cc: ipedrosa&#64;...hat.com, serge&#64;...lyn.com
+&gt; &gt; &gt; Subject: Fwd: LPE via AccountsService - Prefix symlink race to root
+&gt; &gt; &gt; References: &lt;CANnEb6o=WEmKqjLoMJW6J9hLC8TVOykvrUoFuMxEwNA5LVqf-w&#64;...l.gmail.com&gt;
+&gt; &gt; &gt; In-Reply-To: &lt;CANnEb6o=WEmKqjLoMJW6J9hLC8TVOykvrUoFuMxEwNA5LVqf-w&#64;...l.gmail.com&gt;
+&gt; &gt; &gt; Message-ID: &lt;CANnEb6qYfAQw+Hdr+nc8ihWW6BLTzVJkgNzGr3SsxiHcz46KpQ&#64;...l.gmail.com&gt;
+&gt; &gt; &gt;
+&gt; &gt; &gt; This is now my 5th time writing this email. I hope you this finally reaches
+&gt; &gt; &gt; someone it concerns, I also created an issue here:
+&gt; &gt; &gt; <a href="https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157" rel="nofollow">https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157</a>
+&gt; &gt; &gt; .
+&gt; &gt; &gt; All the best!
+&gt; &gt; &gt;
+&gt; &gt; &gt; ---------- Forwarded message ---------
+&gt; &gt; &gt; From: Matko Zlatić &lt;matko.zlatic&#64;...il.com&gt;
+&gt; &gt; &gt; Date: Fri, Dec 4, 2026 at 10:24 PM
+&gt; &gt; &gt; Subject: LPE via AccountsService - Prefix symlink race to root
+&gt; &gt; &gt; To: &lt;team&#64;...urity.debian.org&gt;
+&gt; &gt; &gt;
+&gt; &gt; &gt;
+&gt; &gt; &gt; Hi everyone,
+&gt; &gt; &gt; I decided to disclose this, because all VR programs have long waiting
+&gt; &gt; &gt; queues.
+&gt; &gt; &gt; Best regards!
+&gt; &gt; &gt;
+&gt; &gt; &gt; ## Summary
+&gt; &gt; &gt; An unprivileged local user changes their own real name without a password,
+&gt; &gt; &gt; then a symlink race in usermod turns that string into a root-owned write to
+&gt; &gt; &gt; /etc/passwd.
+&gt; &gt; &gt; Target: accountsservice (26.27.3)
+&gt; &gt; &gt; Helpers: usermod, shadow-utils (4.13)
+&gt; &gt; &gt; Environment: latest Ubuntu 26.04, Kali 2026.3, Debian 13 (GNOME), Mint
+&gt; &gt; &gt; 22.3, possibly other distribustions
+&gt; &gt; &gt;
+&gt; &gt; &gt;
+&gt; &gt; &gt; ## POC (<a href="https://github.com/Hexxit6/lpe-prefix-symlink" rel="nofollow">https://github.com/Hexxit6/lpe-prefix-symlink</a>)
+&gt; &gt; &gt; Run the following command in a bash shell as any user that has a set
+&gt; &gt; &gt; password:
+&gt; &gt; &gt; ```bash
+&gt; &gt; &gt; # run the exploit script
+&gt; &gt; &gt; python3 ./exploit.py
+&gt; &gt; &gt;
+&gt; &gt; &gt; # switch to the user you ran the exploit script to update UID/EID
+&gt; &gt; &gt; # we can also update or add a user to /etc/passwd because we are now the
+&gt; &gt; &gt; owner
+&gt; &gt; &gt; su user
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; The separate `exploit-mint.py` exists because Mint and Debian accounts
+&gt; &gt; &gt; normally carry a GECOS such as `user,,,`, which AccountsService appends to
+&gt; &gt; &gt; the `-c` value, so the daemon resolves `/home/user/pfx,,,` instead of the
+&gt; &gt; &gt; comma-free `/home/user/pfx`; the Mint variant creates and flips the
+&gt; &gt; &gt; suffixed path while still sending `--prefix=/home/user/pfx` over D-Bus.
+&gt; &gt; &gt;
+&gt; &gt; &gt;
+&gt; &gt; &gt; ## Detailed explanation
+&gt; &gt; &gt; ### Step 1: the daemon lets the caller change their own name
+&gt; &gt; &gt; The attacker starts by finding the D-Bus object for their own account. The
+&gt; &gt; &gt; AccountsService method `FindUserByName` returns the object path, for
+&gt; &gt; &gt; example `/org/freedesktop/Accounts/User1000`. The attacker then calls
+&gt; &gt; &gt; `SetRealName` on that object.
+&gt; &gt; &gt;
+&gt; &gt; &gt; In AccountsService’s `upstream/src/user.c`, `user_set_real_name()` first
+&gt; &gt; &gt; asks the D-Bus invocation for the caller’s uid:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="upstream/src/user.c"}
+&gt; &gt; &gt; if (!get_caller_uid (context, &amp;uid)) {
+&gt; &gt; &gt;         throw_error (context, ERROR_FAILED, "identifying caller failed");
+&gt; &gt; &gt;         return TRUE;
+&gt; &gt; &gt; }
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; It then checks whether the target account’s uid is the caller’s uid. If it
+&gt; &gt; &gt; is, the action is the self-service action; otherwise it is the
+&gt; &gt; &gt; administrative action:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="upstream/src/user.c"}
+&gt; &gt; &gt; if (accounts_user_get_uid (ACCOUNTS_USER (user)) == (uid_t) uid)
+&gt; &gt; &gt;         action_id = "org.freedesktop.accounts.change-own-user-data";
+&gt; &gt; &gt; else
+&gt; &gt; &gt;         action_id = "org.freedesktop.accounts.user-administration";
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; The only validation on the new name is a comma check:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="upstream/src/user.c"}
+&gt; &gt; &gt; if (g_utf8_strchr (real_name, -1, ',') != NULL) {
+&gt; &gt; &gt;         throw_error (context, ERROR_FAILED,
+&gt; &gt; &gt;                      "setting real name failed: real name '%s' must not
+&gt; &gt; &gt; contain commas",
+&gt; &gt; &gt;                      real_name);
+&gt; &gt; &gt;         return TRUE;
+&gt; &gt; &gt; }
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; There is no check for a leading `-`, no check for `--`, and no check that
+&gt; &gt; &gt; the value could be confused with an option. The daemon then calls
+&gt; &gt; &gt; `daemon_local_check_auth()` with the chosen action. polkit answers “yes”
+&gt; &gt; &gt; because of `allow_any=yes`, and the callback runs.
+&gt; &gt; &gt;
+&gt; &gt; &gt; At this point the attacker has done nothing privileged. They have only
+&gt; &gt; &gt; asked to change their own display name. The value they chose happens to be:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```text
+&gt; &gt; &gt; --prefix=/home/user/pfx
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; ### Step 2: the name becomes a root helper’s argument
+&gt; &gt; &gt; The authorized callback in `upstream/src/user.c` prepares the GECOS value
+&gt; &gt; &gt; and builds the command line:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="upstream/src/user.c"}
+&gt; &gt; &gt; if (user-&gt;gecos != NULL)
+&gt; &gt; &gt;         first_comma = g_utf8_strchr (user-&gt;gecos, -1, ',');
+&gt; &gt; &gt;
+&gt; &gt; &gt; if (first_comma != NULL) {
+&gt; &gt; &gt;         /* Preserve the existing value of the GECOS
+&gt; &gt; &gt;          * except for the first element, full name.
+&gt; &gt; &gt;          */
+&gt; &gt; &gt;         new_gecos = g_strconcat (name, first_comma, NULL);
+&gt; &gt; &gt; } else {
+&gt; &gt; &gt;         new_gecos = g_strdup (name);
+&gt; &gt; &gt; }
+&gt; &gt; &gt;
+&gt; &gt; &gt; argv[0] = "/usr/sbin/usermod";
+&gt; &gt; &gt; argv[1] = "-c";
+&gt; &gt; &gt; argv[2] = new_gecos;
+&gt; &gt; &gt; argv[3] = "--";
+&gt; &gt; &gt; argv[4] = accounts_user_get_user_name (ACCOUNTS_USER (user));
+&gt; &gt; &gt; argv[5] = NULL;
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; The comma check in `user_set_real_name()` applies to the new name, not to
+&gt; &gt; &gt; the GECOS suffix that may already exist. If the account’s current GECOS is
+&gt; &gt; &gt; `User,,,`, the new GECOS becomes `--prefix=/home/user/pfx,,,`. The lab
+&gt; &gt; &gt; accounts are created with `useradd` and have an empty GECOS, so in the lab
+&gt; &gt; &gt; the value is exactly the attacker’s string. On a real account with commas
+&gt; &gt; &gt; already in the GECOS, the attacker has to account for the appended suffix
+&gt; &gt; &gt; when placing the symlink, but the injection itself still works.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The callback then calls `spawn_sync()` from AccountsService’s
+&gt; &gt; &gt; `upstream/src/util.c`:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="upstream/src/util.c"}
+&gt; &gt; &gt; if (!g_spawn_sync (NULL, (gchar **) argv, NULL, 0, NULL, NULL,
+&gt; &gt; &gt;                    NULL, NULL, &amp;status, error))
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; `g_spawn_sync()` does not invoke a shell. The `argv` array goes directly to
+&gt; &gt; &gt; `execve`. So metacharacters such as `;`, `$()`, or backticks have no
+&gt; &gt; &gt; special meaning. The only thing that matters is that `argv[2]` is a single
+&gt; &gt; &gt; string that begins with `--prefix=`.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The `--` at `argv[3]` is a normal `getopt` end-of-options marker. It
+&gt; &gt; &gt; protects the username at `argv[4]` from being interpreted as an option. It
+&gt; &gt; &gt; does not protect `argv[2]`, because `argv[2]` is the required argument of
+&gt; &gt; &gt; `-c`. A `getopt`-style parser will consume it as data even though it starts
+&gt; &gt; &gt; with `-`.
+&gt; &gt; &gt;
+&gt; &gt; &gt; More importantly, `usermod` does not begin with a normal `getopt` pass.
+&gt; &gt; &gt;
+&gt; &gt; &gt; ### Step 3: shadow-utils scans every argv element for a prefix
+&gt; &gt; &gt; Near the start of `main()` in shadow-utils’ `shadow/src/usermod.c`, before
+&gt; &gt; &gt; the tool parses its normal options, it calls:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/src/usermod.c"}
+&gt; &gt; &gt; process_root_flag ("-R", argc, argv);
+&gt; &gt; &gt; prefix = process_prefix_flag ("-P", argc, argv);
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; The implementation of `process_prefix_flag()` is in shadow-utils’
+&gt; &gt; &gt; `shadow/lib/prefix_flag.c`:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/prefix_flag.c"}
+&gt; &gt; &gt; for (int i = 0; i &lt; argc; i++) {
+&gt; &gt; &gt;         const char *val = strprefix(argv[i], "--prefix=");
+&gt; &gt; &gt;
+&gt; &gt; &gt;         if (streq(argv[i], "--prefix")
+&gt; &gt; &gt;             || val != NULL
+&gt; &gt; &gt;             || streq(argv[i], short_opt)) {
+&gt; &gt; &gt;                 if (val)
+&gt; &gt; &gt;                         prefix = val;
+&gt; &gt; &gt;                 else
+&gt; &gt; &gt;                         prefix = argv[++i];
+&gt; &gt; &gt;         }
+&gt; &gt; &gt; }
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; This loop has no idea which arguments belong to which option. It does not
+&gt; &gt; &gt; know that `argv[1]` is `-c` and `argv[2]` is the argument of `-c`. It just
+&gt; &gt; &gt; walks the whole array looking for a prefix spelling. In the exploit,
+&gt; &gt; &gt; `argv[2]` is `--prefix=/home/user/pfx`, so `strprefix()` returns a pointer
+&gt; &gt; &gt; to `/home/user/pfx`, and that becomes the prefix.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The same file then sets the database paths:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/prefix_flag.c"}
+&gt; &gt; &gt; passwd_db_file = xaprintf("%s/%s", prefix, PASSWD_FILE);
+&gt; &gt; &gt; pw_setdbname(passwd_db_file);
+&gt; &gt; &gt;
+&gt; &gt; &gt; group_db_file = xaprintf("%s/%s", prefix, GROUP_FILE);
+&gt; &gt; &gt; gr_setdbname(group_db_file);
+&gt; &gt; &gt; ...
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; `PASSWD_FILE` is `"etc/passwd"`, so the passwd database path becomes
+&gt; &gt; &gt; `/home/user/pfx/etc/passwd`. The group and other database paths are set the
+&gt; &gt; &gt; same way.
+&gt; &gt; &gt;
+&gt; &gt; &gt; There is a privilege-drop block immediately after the prefix is selected:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/prefix_flag.c"}
+&gt; &gt; &gt; /* Drop privileges */
+&gt; &gt; &gt; if ((setregid (getgid (), getgid ()) != 0)
+&gt; &gt; &gt;     || (setreuid (getuid (), getuid ()) != 0)) {
+&gt; &gt; &gt;         ...
+&gt; &gt; &gt;         exit (EXIT_FAILURE);
+&gt; &gt; &gt; }
+&gt; &gt; &gt;
+&gt; &gt; &gt; if (streq(prefix, "") || streq(prefix, "/"))
+&gt; &gt; &gt;         return "";
+&gt; &gt; &gt; /* should we prevent symbolic link from being used as a prefix? */
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; The drop is intended for setuid account-management tools. If an ordinary
+&gt; &gt; &gt; user runs a setuid `usermod`, the real uid is the user and the effective
+&gt; &gt; &gt; uid is root; `setreuid(getuid(), getuid())` drops the effective root uid.
+&gt; &gt; &gt; But here the caller is not an ordinary user invoking a setuid binary. The
+&gt; &gt; &gt; caller is the root AccountsService daemon, and it spawned `usermod` as
+&gt; &gt; &gt; root. The real uid and effective uid are both 0, so the “drop” keeps uid 0.
+&gt; &gt; &gt; It is a no-op.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The prefix is also checked for being absolute and for not being the empty
+&gt; &gt; &gt; string or `/`. `/home/user/pfx` passes both checks. The code comment about
+&gt; &gt; &gt; symbolic links is the missing defense: there is no `lstat`, no `O_NOFOLLOW`
+&gt; &gt; &gt; on the prefix, and no check that the prefix is a real directory. The prefix
+&gt; &gt; &gt; is just a string.
+&gt; &gt; &gt;
+&gt; &gt; &gt; ### Step 4: the fake database and the watcher
+&gt; &gt; &gt; Before sending the D-Bus call, the attacker prepares a directory and a
+&gt; &gt; &gt; symlink. The PoC in `report/exploit.py` does this in `build_fake_db()` and
+&gt; &gt; &gt; `Watcher`.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The fake root is `/home/user/pfxA`. It contains an `etc` directory with:
+&gt; &gt; &gt;
+&gt; &gt; &gt; - `passwd`: a copy of the real `/etc/passwd` with the attacker’s own line
+&gt; &gt; &gt; removed, and a new line for the attacker at the end with uid 0 and gid 0.
+&gt; &gt; &gt; - `group`: a copy of the real group file, so lookups that need groups still
+&gt; &gt; &gt; work.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The passwd copy is padded with a very large number of blank lines. The PoC
+&gt; &gt; &gt; uses one million. The padding is not needed for correctness; it is a
+&gt; &gt; &gt; scheduling aid. It keeps `usermod` busy parsing long enough for the
+&gt; &gt; &gt; attacker’s watcher thread to run before `usermod` reaches the
+&gt; &gt; &gt; close-and-rename stage.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The attacker then creates:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```text
+&gt; &gt; &gt; /home/user/pfx -&gt; /home/user/pfxA
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; and starts an inotify watcher on `/home/user/pfxA/etc/passwd` for `IN_OPEN`.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The watcher counts opens. The first open is the account lookup. The second
+&gt; &gt; &gt; open is the one that matters. When the count reaches two, the watcher
+&gt; &gt; &gt; creates a temporary symlink whose target is `/` and atomically replaces
+&gt; &gt; &gt; `pfx` with it:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```python
+&gt; &gt; &gt; os.symlink("/", tmp)
+&gt; &gt; &gt; os.replace(tmp, self.link)
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; After that, `/home/user/pfx` points to `/`, so the path
+&gt; &gt; &gt; `/home/user/pfx/etc/passwd` denotes `/etc/passwd`.
+&gt; &gt; &gt;
+&gt; &gt; &gt; ### Step 5: usermod opens the fake database twice
+&gt; &gt; &gt; `usermod` begins by finding the account it was asked to modify. In
+&gt; &gt; &gt; shadow-utils’ `shadow/src/usermod.c`:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/src/usermod.c"}
+&gt; &gt; &gt; pwd = prefix_getpwnam (user_name);
+&gt; &gt; &gt; if (NULL == pwd) {
+&gt; &gt; &gt;         eprintf(_("%s: user '%s' does not exist\n"), Prog, user_name);
+&gt; &gt; &gt;         exit (E_NOTFOUND);
+&gt; &gt; &gt; }
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; `prefix_getpwnam()` is in shadow-utils’ `shadow/lib/prefix_flag.c`. When a
+&gt; &gt; &gt; prefix is set, it opens the prefixed passwd file with a plain `fopen()`:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/prefix_flag.c"}
+&gt; &gt; &gt; fg = fopen(passwd_db_file, "r");
+&gt; &gt; &gt; ...
+&gt; &gt; &gt; while (NULL != (pwd = fgetpwent(fg))) {
+&gt; &gt; &gt;         if (streq(name, pwd-&gt;pw_name))
+&gt; &gt; &gt;                 break;
+&gt; &gt; &gt; }
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; This is the first open. It reads the fake file and finds the attacker’s
+&gt; &gt; &gt; line with uid 0.
+&gt; &gt; &gt;
+&gt; &gt; &gt; Later, `usermod` locks and opens the database for modification:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/src/usermod.c"}
+&gt; &gt; &gt; if (pw_open (O_CREAT | O_RDWR) == 0) {
+&gt; &gt; &gt;         eprintf(_("%s: cannot open %s\n"), Prog, pw_dbname());
+&gt; &gt; &gt;         fail_exit (E_PW_UPDATE, process_selinux);
+&gt; &gt; &gt; }
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; `pw_open()` goes through `commonio_open()` in shadow-utils’
+&gt; &gt; &gt; `shadow/lib/commonio.c`:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/commonio.c"}
+&gt; &gt; &gt; fd = open (db-&gt;filename,
+&gt; &gt; &gt;            (db-&gt;readonly ? O_RDONLY : O_RDWR)
+&gt; &gt; &gt;            | O_NOCTTY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; This is the second open. It succeeds because the final component is the
+&gt; &gt; &gt; regular file `passwd` inside the fake directory. `O_NOFOLLOW` applies to
+&gt; &gt; &gt; that final component. The intermediate component `pfx` is a symlink, and
+&gt; &gt; &gt; symlinks in the middle of a path are followed normally. The file descriptor
+&gt; &gt; &gt; now refers to the fake file, and `commonio_open()` parses its contents into
+&gt; &gt; &gt; memory.
+&gt; &gt; &gt;
+&gt; &gt; &gt; At this point the watcher sees the second `IN_OPEN` and flips the prefix.
+&gt; &gt; &gt; The open file descriptor is unaffected: it still points to the fake inode
+&gt; &gt; &gt; that was opened. But the string `db-&gt;filename` is still
+&gt; &gt; &gt; `/home/user/pfx/etc/passwd`, and that string now resolves to `/etc/passwd`.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The order matters. If the watcher flipped the prefix before the second
+&gt; &gt; &gt; open, `commonio_open()` would open the real `/etc/passwd` and read the real
+&gt; &gt; &gt; account entries, so the fake uid 0 would never enter the in-memory
+&gt; &gt; &gt; database. The flip has to happen after the second open. It also has to
+&gt; &gt; &gt; happen before `commonio_close()` resolves the path again. The watcher’s
+&gt; &gt; &gt; inotify event guarantees the “after open” part; the million blank lines
+&gt; &gt; &gt; give it time before the close.
+&gt; &gt; &gt;
+&gt; &gt; &gt; ### Step 6: the close path writes through the re-resolved string
+&gt; &gt; &gt; `usermod -c` changes the attacker’s GECOS in the in-memory database. When
+&gt; &gt; &gt; `usermod` is done, it calls `pw_close()`, which reaches `commonio_close()`
+&gt; &gt; &gt; in shadow-utils’ `shadow/lib/commonio.c`.
+&gt; &gt; &gt;
+&gt; &gt; &gt; `commonio_close()` sees that the database is open and changed. It calls:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/commonio.c"}
+&gt; &gt; &gt; create_backup(db-&gt;filename, db-&gt;fp);
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; `db-&gt;filename` is the string `/home/user/pfx/etc/passwd`. After the flip,
+&gt; &gt; &gt; that is `/etc/passwd`. `create_backup()` creates a temporary file next to
+&gt; &gt; &gt; that path, copies the fake database from the already-open descriptor, and
+&gt; &gt; &gt; renames the temporary file to `/etc/passwd-`. The backup is therefore also
+&gt; &gt; &gt; the fake database, but the important target is the next one.
+&gt; &gt; &gt;
+&gt; &gt; &gt; Then `commonio_close()` builds the final temporary filename:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/commonio.c"}
+&gt; &gt; &gt; if (stprintf_a(tmpf, "%s.cioXXXXXX", db-&gt;filename) == -1)
+&gt; &gt; &gt;         goto fail;
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; Again the string resolves to `/etc/passwd.cioXXXXXX`. The process creates
+&gt; &gt; &gt; that temporary file, writes the modified database, flushes it, and calls:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```c {title="shadow/lib/commonio.c"}
+&gt; &gt; &gt; if (rename(tmpf, db-&gt;filename) != 0)
+&gt; &gt; &gt;         goto fail;
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; The rename target is `/etc/passwd`. `rename()` does not care that the
+&gt; &gt; &gt; process opened a different inode earlier; it replaces the directory entry
+&gt; &gt; &gt; named by the target string. The temporary file is created and renamed by
+&gt; &gt; &gt; root, so the new `/etc/passwd` is installed by root.
+&gt; &gt; &gt;
+&gt; &gt; &gt; The installed file contains the attacker’s fake account line, with the
+&gt; &gt; &gt; GECOS that `usermod` just wrote:
+&gt; &gt; &gt;
+&gt; &gt; &gt; ```text
+&gt; &gt; &gt; user:x:0:0:--prefix=/home/user/pfx:/home/user:/bin/bash
+&gt; &gt; &gt; ```
+&gt; &gt; &gt;
+&gt; &gt; &gt; The attacker’s account now has uid 0 and gid 0. The account still has the
+&gt; &gt; &gt; attacker’s home directory and shell.
+&gt; &gt; &gt;
+&gt; &gt; &gt; ### Step 7: logging in as the rewritten account
+&gt; &gt; &gt; `su user` asks for the user’s password and validates it the normal way.
+&gt; &gt; &gt; Once the password is accepted, `su` looks up the target account in
+&gt; &gt; &gt; `/etc/passwd` to decide which uid and gid to switch to. That lookup now
+&gt; &gt; &gt; returns 0 and 0. The process changes to uid 0 and gives the attacker a root
+&gt; &gt; &gt; shell.
+&gt; &gt; 
+&gt; &gt; -- 
+&gt; &gt; &lt;<a href="https://www.alejandro-colomar.es" rel="nofollow">https://www.alejandro-colomar.es</a>&gt;
+&gt; 
+&gt; 
+&gt; 
+&gt; -- 
+&gt; &lt;<a href="https://www.alejandro-colomar.es" rel="nofollow">https://www.alejandro-colomar.es</a>&gt;
+
+
+
+-- 
+&lt;<a href="https://www.alejandro-colomar.es" rel="nofollow">https://www.alejandro-colomar.es</a>&gt;
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="1/1" rel="nofollow" download>signature.asc</a><strong>" of type "</strong>application/pgp-signature<strong>" (834 bytes)</strong></span>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

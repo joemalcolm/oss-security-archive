@@ -1,0 +1,248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Xen Security Advisory 552 v1 (CVE-2026-142569) - x86: race
+ between update and replacement of a vCPU's time area</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="44">[&lt;prev]</a> <a href="46">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-Id: &lt;E1xdY5v-00000007TG7-0F0c&#64;xenbits.xenproject.org&gt;
+Date: Tue, 15 Dec 2026 19:21:51 +0000
+From: Xen.org security team &lt;security&#64;....org&gt;
+To: xen-announce&#64;...ts.xen.org, xen-devel&#64;...ts.xen.org,
+ xen-users&#64;...ts.xen.org, oss-security&#64;...ts.openwall.com
+CC: Xen.org security team &lt;security-team-members&#64;....org&gt;
+Subject: Xen Security Advisory 552 v1 (CVE-2026-142569) - x86: race
+ between update and replacement of a vCPU's time area
+
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+           Xen Security Advisory CVE-2026-142569 / XSA-552
+
+    x86: race between update and replacement of a vCPU's time area
+
+ISSUE DESCRIPTION
+=================
+
+x86 guests can register, for each vCPU, an area of their memory which
+Xen keeps updated with time information.  A guest can modify the
+registration for one vCPU from another vCPU, resulting in an update to
+the time information in the area.  If multiple modifications rate, the
+new contents can be written into an address which has been unmapped, or
+reused for a new purpose.
+
+IMPACT
+======
+
+A malicious guest may be able to crash Xen, causing Denial of Service
+(DoS) affecting the entire host.  Privilege escalation and information
+leaks cannot be ruled out.
+
+VULNERABLE SYSTEMS
+==================
+
+Xen versions 4.18 and onwards are vulnerable.  Xen versions 4.17 and
+older are not vulnerable.
+
+Only x86 systems are vulnerable.  Arm systems are not vulnerable.
+
+PV, HVM and PVH guests are all believed to be able to leverage the
+vulnerability.
+
+Only multi-vCPU guests can leverage the vulnerability.
+
+MITIGATION
+==========
+
+There is no known mitigation.
+
+CREDITS
+=======
+
+This issue was discovered by an automated scan run by AMD.  It was
+subsequently reported by Anthropic's OSS-Scanner service.
+
+RESOLUTION
+==========
+
+Applying the appropriate set of attached patches resolves this issue.
+
+Note that patches for released versions are generally prepared to
+apply to the stable branches, and may not apply cleanly to the most
+recent release tarball.  Downstreams are encouraged to update to the
+tip of the stable branch before applying these patches.
+
+NOTE: With the patches applied a vCPU can only register its own runstate
+and time areas by guest physical address
+(VCPUOP_register_runstate_phys_area and
+VCPUOP_register_vcpu_time_phys_area).  A guest which registers them for
+another vCPU will see the operation fail.  To the best of our knowledge,
+these hypercalls are not used by any guests yet
+
+xsa552/xsa552-?.patch           xen-unstable
+xsa552/xsa552-4.22-?.patch      Xen 4.22.x - Xen 4.21.x
+xsa552/xsa552-4.20-?.patch      Xen 4.20.x
+xsa552/xsa552-4.19-?.patch      Xen 4.19.x
+xsa552/xsa552-4.18-?.patch      Xen 4.18.x
+
+$ sha256sum xsa552*/*
+01c4b5a0c7b1e1847aaab539b10809a6ac53af93a2419b1b0a08da24c1cf48c0  xsa552/xsa552-1.patch
+f6967c498a139c65242aa82cb01edc0309f48aca680d970efacafa612cafa68b  xsa552/xsa552-2.patch
+a447f6f65de02331c91ce590e561c78e4e66c95121256496ce83f284cf35106e  xsa552/xsa552-4.18-1.patch
+d58df9d9f88259a3402c6a59b3a973439800860b933ed2c3d48db4da4bf13bf0  xsa552/xsa552-4.18-2.patch
+5f913fa2ab3f810f6da42c75988c8360c5bc6c36b3067567d919b296a32a800a  xsa552/xsa552-4.19-1.patch
+0b5fec45236ed7e848be5dddf4462c5f48a31a903651aea05fc4d99f243d9a17  xsa552/xsa552-4.19-2.patch
+d2e76e69e6878fbba0f525b111b696a0bf05a37eb798c59f3e9930a6078e1872  xsa552/xsa552-4.20-1.patch
+215a1c4bb513b9c522e4fff9c35c15d2e176abee6e29c96b8c76424cd9d82927  xsa552/xsa552-4.20-2.patch
+0d03bc458bf6a67056329c80bf60b5566e2126187847e3f92ebcc2a6afed39ae  xsa552/xsa552-4.22-1.patch
+a8d1a33466399436a13d2a1b3192ded1c0d52f3020a8877dc81951962adc8602  xsa552/xsa552-4.22-2.patch
+$
+
+DEPLOYMENT DURING EMBARGO
+=========================
+
+The issue was (also) reported in public.
+-----BEGIN PGP SIGNATURE-----
+
+iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmshkzQMHHBncEB4ZW4u
+b3JnAAoJEIP+FMlX6CvZcOEH/1Zi8OTiSowIVqzQ0iyH0RMf7ZYa1WNZKevHwSV9
+tSn1hHUD1ujT2TnEvd63UibfqvPcryi6mSojiJwtMsS1Z2v8O5ByZdmUg8w87gk5
+XGlBJM3GDd8DSOlQq/WSDq82jdCfBDI2RfLqytJEa4RPIFuiay2iANLAorwjzc7B
+7IQKJ0hFBZkrZpG4kc9I/75edKwuSCBb0zwdSdIiywONv+cJwJhAGYnXPyoBihrn
+M79OIkuDZLwpTrqqCEXh4K2dFYokl6CD9ktFxEVSuoLA3PXGfru0wPMGOCCgN0qa
+5WZuo9DRR1VSBDE6THGOBSicwL8BO+5gwUKmAGntWydP550=
+=s2pu
+-----END PGP SIGNATURE-----
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/1" rel="nofollow" download>xsa552/xsa552-1.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (4173 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/2" rel="nofollow" download>xsa552/xsa552-2.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (5512 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/3" rel="nofollow" download>xsa552/xsa552-4.18-1.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (3585 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/4" rel="nofollow" download>xsa552/xsa552-4.18-2.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (5511 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/5" rel="nofollow" download>xsa552/xsa552-4.19-1.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (3585 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/6" rel="nofollow" download>xsa552/xsa552-4.19-2.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (5518 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/7" rel="nofollow" download>xsa552/xsa552-4.20-1.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (3583 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/8" rel="nofollow" download>xsa552/xsa552-4.20-2.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (5518 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/9" rel="nofollow" download>xsa552/xsa552-4.22-1.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (3583 bytes)</strong></span>
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="45/10" rel="nofollow" download>xsa552/xsa552-4.22-2.patch</a><strong>" of type "</strong>application/octet-stream<strong>" (5512 bytes)</strong></span>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
