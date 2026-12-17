@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Re: Use-After-Rebirth: A Past-Life LPE Bug Class in TCP/IP</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="1">[&lt;prev]</a> <a href="3">[next&gt;]</a> <a href="../../../2026/12/09/12">[&lt;thread-prev]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CAAULCWtoznC=LradDT__446swKn9tuGDZv4se7j9HZcZhPLq+A&#64;mail.gmail.com&gt;
+Date: Wed, 16 Dec 2026 13:14:05 +0900
+From: Mineyuki KIMOTO &lt;tadwgpai&#64;...il.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Re: Use-After-Rebirth: A Past-Life LPE Bug Class in TCP/IP
+
+Hi,
+
+While waiting for fixed RHEL/Rocky/Ubuntu kernels, I am running a small
+BPF LSM stopgap for CVE-2026-143204 and CVE-2026-143466 on a few Rocky
+Linux 10 hosts that run untrusted code in podman containers. I have not
+seen a published mitigation for CVE-2026-143204 (the IPV6_ADDRFORM
+filters posted elsewhere cover only CVE-2026-143466), so I am sharing
+it in case it helps others. It is not a fix: please install the fixed
+kernel as soon as your distribution ships it.
+
+  <a href="https://github.com/paijp/uar-guard" rel="nofollow">https://github.com/paijp/uar-guard</a>
+
+What it does
+
+It refuses with EPERM the transitions named in the advisory, which the
+upstream fixes also forbid:
+
+  CVE-2026-143204
+    connect() + connect(AF_UNSPEC) + listen()  -&gt; listen() refused
+    listen() + shutdown() + connect()          -&gt; connect() refused
+  CVE-2026-143466
+    setsockopt(SOL_IPV6, IPV6_ADDRFORM)        -&gt; refused
+
+The call is refused before it runs, so the dangerous socket state is
+never created, even if the socket is shared with another process. (An
+earlier bpftrace version of mine that SIGKILLed the caller after the
+syscall could be bypassed that way: a forked child does the transition
+and dies, the parent keeps the socket.)
+
+Root in the initial PID namespace is never refused, only reported: it
+has nothing to gain, and package scripts or root services should not
+break on a false hit. Root inside a container (own PID namespace) is
+refused.
+
+The core of the BPF program:
+
+  #define F_DISCONNECTED   1
+  #define F_LISTENER       2
+  #define F_LISTENER_DISC  4
+  /* hist: BPF_MAP_TYPE_SK_STORAGE, __u32 flags per socket */
+
+  SEC("fentry/tcp_disconnect")   /* connect(AF_UNSPEC), shutdown() */
+  int BPF_PROG(on_disconnect, struct sock *sk, int flags)
+  {
+      __u32 *h = bpf_sk_storage_get(&amp;hist, sk, 0,
+                                    BPF_SK_STORAGE_GET_F_CREATE);
+      if (h) {
+          if (*h &amp; F_LISTENER)
+              *h |= F_LISTENER_DISC;
+          *h |= F_DISCONNECTED;
+      }
+      return 0;
+  }
+
+  SEC("lsm/socket_listen")
+  int BPF_PROG(on_listen, struct socket *sock, int backlog, int ret)
+  {
+      __u32 *h;
+      if (ret) return ret;
+      h = bpf_sk_storage_get(&amp;hist, sock-&gt;sk, 0,
+                             BPF_SK_STORAGE_GET_F_CREATE);
+      if (!h) return 0;
+      if ((*h &amp; F_DISCONNECTED) &amp;&amp; (ret = hit(143204)))
+          return ret;            /* -EPERM unless root on the host */
+      *h |= F_LISTENER;
+      return 0;
+  }
+
+  SEC("lsm/socket_connect")
+  int BPF_PROG(on_connect, struct socket *sock, struct sockaddr *a,
+               int len, int ret)
+  {
+      __u32 *h;
+      if (ret) return ret;
+      h = bpf_sk_storage_get(&amp;hist, sock-&gt;sk, 0, 0);
+      return (h &amp;&amp; (*h &amp; F_LISTENER_DISC)) ? hit(143204) : 0;
+  }
+
+  SEC("lsm/socket_setsockopt")
+  int BPF_PROG(on_setsockopt, struct socket *sock, int level,
+               int optname, int ret)
+  {
+      if (ret) return ret;
+      return (level == 41 &amp;&amp; optname == 1) ? hit(143466) : 0;
+  }
+
+hit() reports the event through a ring buffer and returns -EPERM in
+enforce mode unless the caller is uid 0 in the initial PID namespace
+(nsproxy-&gt;pid_ns_for_children-&gt;ns.inum == 0xEFFFFFFC). sk_storage is
+freed with the socket and not inherited by accept(), so no stale state
+carries over to a new socket at the same address.
+
+The repository has a libbpf loader, a systemd unit (watch / enforce
+modes, mail on hits and when the program cannot load) and a self-test
+that runs each transition harmlessly on 127.0.0.1 as nobody, as host
+root and as root in a new PID namespace.
+
+Limits
+
+- Needs bpf in the active LSM list (default on RHEL/Rocky 10; others
+  may need lsm=...,bpf) and BTF.
+- Protects only while the loader runs; root can stop it, and there is
+  a window at boot before it attaches.
+- Software that really uses these transitions or IPV6_ADDRFORM gets
+  EPERM, as with the upstream fixes. Start in report-only mode.
+- Tested only on Rocky Linux 10.3, kernel 6.12.0-264.24.1.el10_3. I
+  have not tested it against the public PoC itself, only with the
+  transitions.
+
+This was developed with the help of an AI assistant (Claude).
+Comments and corrections are welcome.
+
+Regards,
+paijp
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
