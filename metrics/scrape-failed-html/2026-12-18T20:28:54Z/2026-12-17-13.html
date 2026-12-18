@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Re: Node.js 26 is vulnerable to RCE</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="12">[&lt;prev]</a> <a href="../../../2026/12/18/1">[next&gt;]</a> <a href="12">[&lt;thread-prev]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;ayRVxcfHvd0Tbrfh&#64;netmeister.org&gt;
+Date: Thu, 17 Dec 2026 16:36:05 -0500
+From: Jan Schaumann &lt;jschauma&#64;...meister.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Re: Node.js 26 is vulnerable to RCE
+
+Antoine du Hamel &lt;duhamelantoine1995&#64;...il.com&gt; wrote:
+&gt; Node.js 26.15.1 is now available and addresses a critical severity vulnerability to remote code execution via memory corruption in `JSON.parse()` of malformed nested input (CVE-2026-143945 &lt;<a href="https://www.cve.org/CVERecord?id=CVE-2026-143945" rel="nofollow">https://www.cve.org/CVERecord?id=CVE-2026-143945</a>&gt;).
+&gt; 
+&gt; Users of the 26.x release line should upgrade to 26.15.1 or later. Node.js 24.x and 22.x are not affected.
+&gt; 
+&gt; More details in <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="nofollow">https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</a> 
+&gt; 
+
+Full text markdown for the archives from
+<a href="https://github.com/nodejs/nodejs.org/blob/main/apps/site/pages/en/blog/vulnerability/december-2026-json-parse-vulnerability.md" rel="nofollow">https://github.com/nodejs/nodejs.org/blob/main/apps/site/pages/en/blog/vulnerability/december-2026-json-parse-vulnerability.md</a>
+
+(I have no affiliation with nodejs.)
+
+---
+date: 2026-12-17T00:00:00.000Z
+category: vulnerability
+title: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse
+slug: december-2026-json-parse-vulnerability
+layout: blog-post
+author: The Node.js Project
+---
+
+## Summary
+
+Node.js 26.15.1 fixes a critical memory corruption
+vulnerability in `JSON.parse()` that affects every
+earlier release of the 26.x line.
+
+`JSON.parse()` is implemented by V8, the JavaScript
+engine that Node.js bundles.  The V8 team had already
+fixed this issue upstream.  Node.js 26.15.1 brings
+that fix to the 26.x line.
+
+**Node.js 24 and 22 are not affected.** They ship
+older V8 versions that do not contain the affected
+code, and no action is needed on those lines.
+
+A remote, unauthenticated attacker who can send JSON
+to a Node.js 26 application can crash the process and,
+as demonstrated to the project, run arbitrary code on
+the server.
+
+**If you run Node.js 26, upgrade to 26.15.1 or
+later.**
+
+## Why this is announced after the release
+
+The fix shipped in Node.js 26.15.1, a regular release,
+on December 12th.  The full security impact was
+confirmed by the project only after that release was
+prepared. We are publishing this notice so that users
+treat 26.15.1 as a security update and do not postpone
+it.
+
+## About the timing
+
+We are sorry about the timing of this announcement.
+The project does not usually publish security patches
+on a Thursday or a Friday, nor close to holidays, so
+that teams have time to plan and apply the update.
+
+This vulnerability is rated critical, so it did not
+follow our regular security release schedule. We
+decided that making the fix and this notice available
+right away was better for users than waiting for a
+more convenient date.
+
+## Details
+
+### Memory corruption in `JSON.parse()` on malformed
+input (CVE-2026-143945) - (Critical)
+
+When `JSON.parse()` rejects certain deeply nested,
+malformed documents, the JSON parser in V8 14.6, the
+version bundled with Node.js 26, leaves internal state
+in an inconsistent condition. The call throws a
+`SyntaxError` as expected, but the process continues
+to run with corrupted memory.
+
+Catching the error does not help. An application that
+wraps `JSON.parse()` in `try`/`catch`, or that relies
+on a framework's JSON body parser, is still affected.
+
+Impact:
+
+- Denial of service: the process crashes.
+- Remote code execution: a working exploit against an
+  official Node.js 26.15.0   binary running a minimal
+  HTTP application was reported to the project and
+  reproduced by the Node.js security team.
+
+Conditions for remote code execution:
+
+The exploit reported to the project does not work
+against every application.
+
+In our tests it needed all of the following:
+
+- An endpoint that sends the parsed JSON back in its
+  response, as is or wrapped in another object, so that
+  the attacker controls the size of the response.
+- The exact Node.js binary the exploit was written
+  for. It has to be adapted for any other build.
+- A connection that reaches Node.js without an HTTP
+  reverse proxy in between.  With nginx in front of the
+  application, the exploit did not work.
+
+These conditions describe the exploit we received and
+are not a guarantee.  Applications that do not meet
+them, including those behind nginx, can still be
+crashed, and other ways to exploit the same memory
+corruption may exist.  Upgrading is the only fix.
+
+Affected versions:
+
+- Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0
+  are affected. The fix is available in 27.0.0-alpha.0.4.0.
+- Node.js 26, up to 26.15.0, is affected. The fix is
+  available in 26.15.1.
+- Node.js 24 is **not** affected.
+- Node.js 22 is **not** affected.
+
+The fix is a backport of the upstream V8 change
+([c00d450dc609](<a href="https://chromium.googlesource.com/v8/v8/+/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f" rel="nofollow">https://chromium.googlesource.com/v8/v8/+/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f</a>)),
+landed in
+[#68338](<a href="https://github.com/nodejs/node/pull/68338" rel="nofollow">https://github.com/nodejs/node/pull/68338</a>).
+
+Thanks to Tyler Nighswander in collaboration with
+Claude and Anthropic Research for reporting this
+vulnerability, and to the V8 team for fixing it.
+
+## Downloads and release details
+
+- [Node.js
+  26.15.1](<a href="https://nodejs.org/en/blog/release/v26.15.1" rel="nofollow">https://nodejs.org/en/blog/release/v26.15.1</a>)
+- [Node.js
+  27.0.0-alpha.0.4.0](<a href="https://nodejs.org/en/blog/release/v27.0.0-alpha.0.4.0" rel="nofollow">https://nodejs.org/en/blog/release/v27.0.0-alpha.0.4.0</a>)
+
+## Recommended action
+
+1. Check your version with `node --version`.
+2. If it reports any `v26.x.x` version below `v26.15.1`, upgrade now.
+3. Restart every Node.js process after upgrading,
+   including long-running services and containers built
+   from older base images.
+
+## Contact and future updates
+
+The current Node.js security policy can be found at
+[<a href="https://nodejs.org/en/security/" rel="nofollow">https://nodejs.org/en/security/</a>](<a href="https://nodejs.org/en/security/" rel="nofollow">https://nodejs.org/en/security/</a>).
+Please follow the process outlined in
+[<a href="https://github.com/nodejs/node/security/policy" rel="nofollow">https://github.com/nodejs/node/security/policy</a>](<a href="https://github.com/nodejs/node/security/policy" rel="nofollow">https://github.com/nodejs/node/security/policy</a>)
+if you wish to report a vulnerability in Node.js.
+
+Subscribe to the low-volume announcement-only
+nodejs-sec mailing list at
+[<a href="https://groups.google.com/forum/#!forum/nodejs-sec" rel="nofollow">https://groups.google.com/forum/#!forum/nodejs-sec</a>](<a href="https://groups.google.com/forum/#!forum/nodejs-sec" rel="nofollow">https://groups.google.com/forum/#!forum/nodejs-sec</a>)
+to stay up to date on security vulnerabilities and
+security-related releases of Node.js and the projects
+maintained in the [nodejs GitHub
+organization](<a href="https://github.com/nodejs" rel="nofollow">https://github.com/nodejs</a>).
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

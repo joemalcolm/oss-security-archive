@@ -1,0 +1,806 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Template-Toolkit versions before 3.107 for Perl (12 CVEs)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="../../../2026/12/17/13">[&lt;prev]</a> <a href="2">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;2da371ab-6b26-4964-822b-780ef939f173&#64;cpansec.org&gt;
+Date: Fri, 18 Dec 2026 00:10:32 +0000
+From: Robert Rothenberg &lt;rrwo&#64;...nsec.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Template-Toolkit versions before 3.107 for Perl (12 CVEs)
+
+CVE-2026-155034
+   Template::Stash::XS versions before 3.107 for Perl read freed memory
+   when code run during a variable lookup frees the value being read
+
+CVE-2026-155035
+   Template::Provider versions before 3.107 for Perl write and load
+   compiled templates outside COMPILE_DIR via parent-directory elements
+   in a template name
+
+CVE-2026-155036
+   Template::Plugin::String versions before 3.107 for Perl allow request
+   data passed to String() to select output filters that run code
+
+CVE-2026-155037
+   Template::App::ttree versions before 3.107 for Perl keep the setuid
+   bit after a failed chown with --preserve and write through
+   destination symlinks with --link
+
+CVE-2026-155039
+   Template::Plugin::Image versions before 3.107 for Perl allow
+   cross-site scripting via an unescaped image name in tag()
+
+CVE-2026-155040
+   Template::Directive versions before 3.107 for Perl allow request data
+   to run Perl through a list value in an interpolated variable name
+
+CVE-2026-155041
+   Template::Stash versions before 3.107 for Perl allow templates to
+   call any loaded Perl function through package-qualified method names
+
+CVE-2026-155042
+   Template::Parser versions before 3.107 for Perl allow templates to
+   run Perl with EVAL_PERL disabled via a single-quoted string ending in
+   a backslash
+
+CVE-2026-155043
+   Template::Document versions before 3.107 for Perl allow templates to
+   run Perl and write files with EVAL_PERL disabled via the template
+   variable
+
+CVE-2026-155044
+   Template::VMethods versions before 3.107 for Perl expose private
+   object members to templates via hash virtual methods
+
+CVE-2026-155045
+   Template::Context versions before 3.107 for Perl let a filter alias
+   defined by one template replace the html filter in later requests
+
+CVE-2026-155046
+   Template::Stash::XS versions before 3.107 for Perl write below the
+   Perl argument stack when method calls fail during a dotted variable
+   lookup
+
+
+========================================================================
+CVE-2026-155034                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155034
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Stash::XS versions before 3.107 for Perl read freed memory
+when code run during a variable lookup frees the value being read
+
+Description
+-----------
+Template::Stash::XS versions before 3.107 for Perl read freed memory
+when code run during a variable lookup frees the value being read.
+
+Template::Stash::XS is the default XS implementation of the Template
+Toolkit variable store.
+
+A lookup can run Perl code, such as an overloaded key object or a code
+reference in the stash, and that code can free the value being read.
+The XS stash takes a key's string before its overload code runs, and
+uses a hash slice's hash, the intermediate values of a dotted variable
+and the list join separator without holding a reference to them.
+
+Reading freed or out-of-bounds memory can crash the rendering process.
+
+Problem types
+-------------
+- CWE-416 Use After Free
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/d3770d605bfedad7aa912af516d81c6e1b476259.patch" rel="nofollow">https://github.com/abw/Template2/commit/d3770d605bfedad7aa912af516d81c6e1b476259.patch</a>
+<a href="https://github.com/abw/Template2/commit/aa3d8ecc1368a8ad27b96538769198739ceee4d4.patch" rel="nofollow">https://github.com/abw/Template2/commit/aa3d8ecc1368a8ad27b96538769198739ceee4d4.patch</a>
+<a href="https://github.com/abw/Template2/commit/7ffb53cba3c5de55d875d79331be37d4bbab6bcb.patch" rel="nofollow">https://github.com/abw/Template2/commit/7ffb53cba3c5de55d875d79331be37d4bbab6bcb.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155035                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155035
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Provider versions before 3.107 for Perl write and load
+compiled templates outside COMPILE_DIR via parent-directory elements in
+a template name
+
+Description
+-----------
+Template::Provider versions before 3.107 for Perl write and load
+compiled templates outside COMPILE_DIR via parent-directory elements in
+a template name.
+
+Template::Provider loads and compiles templates.
+
+The compiled file name is the template's path appended to COMPILE_DIR.
+With ABSOLUTE or RELATIVE enabled, ".." elements in a template name are
+kept, so the compiled Perl is written to, and later loaded from, a path
+outside COMPILE_DIR.
+
+On Windows, the RELATIVE check and the redirect filter's
+parent-directory check look only for "/", so names using "..\" or a
+drive-relative "C:x" are not refused.
+
+An attacker who controls a template name can make the application write
+compiled Perl outside COMPILE_DIR, and load and run any compiled
+template file found at the resulting path.
+
+Problem types
+-------------
+- CWE-22 Improper Limitation of a Pathname to a Restricted Directory
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/e54f16a605b15cf393159eb132e186c09d83f149.patch" rel="nofollow">https://github.com/abw/Template2/commit/e54f16a605b15cf393159eb132e186c09d83f149.patch</a>
+<a href="https://github.com/abw/Template2/commit/972ffb44dda5055d97dc5787b7529300d59c063b.patch" rel="nofollow">https://github.com/abw/Template2/commit/972ffb44dda5055d97dc5787b7529300d59c063b.patch</a>
+<a href="https://github.com/abw/Template2/commit/2ead39ae185a95e500f9bc45348a675edecc678f.patch" rel="nofollow">https://github.com/abw/Template2/commit/2ead39ae185a95e500f9bc45348a675edecc678f.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155036                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155036
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Plugin::String versions before 3.107 for Perl allow request
+data passed to String() to select output filters that run code
+
+Description
+-----------
+Template::Plugin::String versions before 3.107 for Perl allow request
+data passed to String() to select output filters that run code.
+
+Template::Plugin::String provides an object interface for string
+manipulation in templates.
+
+When the value passed to String() is a hash reference, the plugin reads
+it as its configuration, including the filter option that sets output
+filters. Request data shaped as a hash, such as a decoded JSON field,
+can select the evaltt, perl or redirect filter, which is applied when
+the string is rendered.
+
+An attacker can run template code with access to the application's
+template variables, write files through redirect where OUTPUT_PATH is
+set, or run Perl where EVAL_PERL is enabled.
+
+Problem types
+-------------
+- CWE-1336 Improper Neutralization of Special Elements Used in a
+   Template Engine
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/f0cecab6e6e92ff1074ca6b930fcb0357d252962.patch" rel="nofollow">https://github.com/abw/Template2/commit/f0cecab6e6e92ff1074ca6b930fcb0357d252962.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155037                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155037
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::App::ttree versions before 3.107 for Perl keep the setuid bit
+after a failed chown with --preserve and write through destination
+symlinks with --link
+
+Description
+-----------
+Template::App::ttree versions before 3.107 for Perl keep the setuid bit
+after a failed chown with --preserve and write through destination
+symlinks with --link.
+
+Template::App::ttree is the backend of the ttree command, which
+processes a directory tree of templates.
+
+With --preserve, ttree sets each file's mode after calling chown, even
+when the chown failed. A setuid or setgid source file then becomes a
+setuid or setgid file owned by the user running ttree.
+
+With --link, ttree copies the file when the hard link fails, and the
+copy follows a symbolic link already present at the destination.
+
+A user who can write to the source or destination tree can obtain a
+setuid program owned by the user running ttree, or overwrite files that
+user can write.
+
+Problem types
+-------------
+- CWE-281 Improper Preservation of Permissions
+- CWE-59 Improper Link Resolution Before File Access
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/4409150ee2006ca51aca1384f05d00f280d79c47.patch" rel="nofollow">https://github.com/abw/Template2/commit/4409150ee2006ca51aca1384f05d00f280d79c47.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155039                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155039
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Plugin::Image versions before 3.107 for Perl allow cross-site
+scripting via an unescaped image name in tag()
+
+Description
+-----------
+Template::Plugin::Image versions before 3.107 for Perl allow cross-site
+scripting via an unescaped image name in tag().
+
+Template::Plugin::Image gives templates access to image sizes and
+builds img tags.
+
+tag() writes the image name into the src attribute without HTML
+escaping, while other attributes are escaped. A name containing a
+double quote closes the attribute and can add event handlers.
+
+An attacker who controls an image name, such as an uploaded file name,
+can inject script into pages that render the image with tag().
+
+Problem types
+-------------
+- CWE-79 Improper Neutralization of Input During Web Page Generation
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/e8819bd57f26f4379275a1617cfe09864b3c8455.patch" rel="nofollow">https://github.com/abw/Template2/commit/e8819bd57f26f4379275a1617cfe09864b3c8455.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155040                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155040
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Directive versions before 3.107 for Perl allow request data
+to run Perl through a list value in an interpolated variable name
+
+Description
+-----------
+Template::Directive versions before 3.107 for Perl allow request data
+to run Perl through a list value in an interpolated variable name.
+
+Template::Directive generates the Perl code for template directives.
+
+The interpolated form ${name} looks up the value of name and uses it as
+a variable name. When that value is an array reference, the stash walks
+it as a variable path of names and arguments instead, so the value
+chooses which methods are called and with what arguments. A path
+through the template variable reaches the Template::Document
+constructor, which compiles Perl from its argument.
+
+An attacker who can make that value a list, for example through a
+decoded JSON body, can call methods on template variables with chosen
+arguments and run Perl with EVAL_PERL disabled.
+
+Problem types
+-------------
+- CWE-470 Use of Externally-Controlled Input to Select Classes or Code
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later, and remove compiled
+templates written by earlier versions.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/1d1a5857bc89c167d3f97554690922d67da89b8f.patch" rel="nofollow">https://github.com/abw/Template2/commit/1d1a5857bc89c167d3f97554690922d67da89b8f.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155041                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155041
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Stash versions before 3.107 for Perl allow templates to call
+any loaded Perl function through package-qualified method names
+
+Description
+-----------
+Template::Stash versions before 3.107 for Perl allow templates to call
+any loaded Perl function through package-qualified method names.
+
+Template::Stash stores template variables and resolves dotted variable
+names, calling object methods by name.
+
+Both the Perl and the XS stash call a variable's item as a method of
+the object without refusing names that contain "::". Perl resolves such
+a name in the named package, so a method name such as
+File::Path::remove_tree calls that function with the template's
+arguments. Calling can() from a template also returns a code reference
+to a method whose name starts with an underscore, which the template
+can then call although the stash refuses such methods.
+
+A template author can call any function loaded in the process, such as
+deleting directories with File::Path.
+
+Problem types
+-------------
+- CWE-470 Use of Externally-Controlled Input to Select Classes or Code
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/330ed319c5d64f79060bf2948f322f4f85b53c01.patch" rel="nofollow">https://github.com/abw/Template2/commit/330ed319c5d64f79060bf2948f322f4f85b53c01.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155042                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155042
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Parser versions before 3.107 for Perl allow templates to run
+Perl with EVAL_PERL disabled via a single-quoted string ending in a
+backslash
+
+Description
+-----------
+Template::Parser versions before 3.107 for Perl allow templates to run
+Perl with EVAL_PERL disabled via a single-quoted string ending in a
+backslash.
+
+Template::Parser compiles templates into Perl code.
+
+A single-quoted string in a template is copied into the generated Perl
+without escaping a trailing backslash. In a string such as 'a\' the
+backslash escapes the closing quote in Perl, so the string runs on and
+the following template text is compiled as Perl code. BLOCK names, file
+names and CONSTANTS values were emitted with similarly incomplete
+escaping.
+
+Anyone who can write a template can run arbitrary Perl in the rendering
+process.
+
+Problem types
+-------------
+- CWE-94 Improper Control of Generation of Code
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later, and remove compiled
+templates written by earlier versions.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/7d83b3282ba84a5091c7d8e55c8c7c2d30dde55a.patch" rel="nofollow">https://github.com/abw/Template2/commit/7d83b3282ba84a5091c7d8e55c8c7c2d30dde55a.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155043                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155043
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Document versions before 3.107 for Perl allow templates to
+run Perl and write files with EVAL_PERL disabled via the template
+variable
+
+Description
+-----------
+Template::Document versions before 3.107 for Perl allow templates to
+run Perl and write files with EVAL_PERL disabled via the template
+variable.
+
+Template::Document is the compiled template object, which templates see
+as the template variable.
+
+A template can call new() and write_perl_file() on that object. new()
+compiles the Perl source passed as its BLOCK argument, and
+write_perl_file() writes a Perl file to any path.
+
+A template author can run arbitrary Perl and write files with the
+permissions of the rendering process.
+
+Problem types
+-------------
+- CWE-749 Exposed Dangerous Method or Function
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/f64d1fc98fe179d2823eeef278b1872e2c84403c.patch" rel="nofollow">https://github.com/abw/Template2/commit/f64d1fc98fe179d2823eeef278b1872e2c84403c.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155044                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155044
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::VMethods versions before 3.107 for Perl expose private object
+members to templates via hash virtual methods
+
+Description
+-----------
+Template::VMethods versions before 3.107 for Perl expose private object
+members to templates via hash virtual methods.
+
+Template::VMethods implements the virtual methods that templates call
+on variables.
+
+Template Toolkit refuses template access to members whose names start
+with an underscore or a dot. The hash virtual methods, including keys,
+values, each and item, do not apply that rule to an object, and return
+its private members. Hash slices and import had the same gap.
+
+A template author can read fields an object keeps private by this
+convention, such as password hashes or tokens.
+
+Problem types
+-------------
+- CWE-863 Incorrect Authorization
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/f2945d016b40536c71f94f29dcaf6b73ad70e394.patch" rel="nofollow">https://github.com/abw/Template2/commit/f2945d016b40536c71f94f29dcaf6b73ad70e394.patch</a>
+<a href="https://github.com/abw/Template2/commit/4b039aeb1c84cca9ae3adc0a086ad405d3312f1e.patch" rel="nofollow">https://github.com/abw/Template2/commit/4b039aeb1c84cca9ae3adc0a086ad405d3312f1e.patch</a>
+<a href="https://github.com/abw/Template2/commit/396aeabe754f485f09180baf1565855dd22e7297.patch" rel="nofollow">https://github.com/abw/Template2/commit/396aeabe754f485f09180baf1565855dd22e7297.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155045                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155045
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Context versions before 3.107 for Perl let a filter alias
+defined by one template replace the html filter in later requests
+
+Description
+-----------
+Template::Context versions before 3.107 for Perl let a filter alias
+defined by one template replace the html filter in later requests.
+
+Template::Context is the runtime context in which templates are
+processed.
+
+A FILTER directive with an alias, such as FILTER html = trim, stores
+the alias in the context's filter cache. The cache lives as long as the
+Template object and is not reset between process() calls, so every
+later template rendered by that object gets trim wherever it uses the
+html filter.
+
+A template author can turn off HTML escaping in pages later rendered by
+the same Template object, including other users' pages, causing
+cross-site scripting.
+
+Problem types
+-------------
+- CWE-79 Improper Neutralization of Input During Web Page Generation
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/081b1d42476ef5dc6d6465b7eacbf545475a7517.patch" rel="nofollow">https://github.com/abw/Template2/commit/081b1d42476ef5dc6d6465b7eacbf545475a7517.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+========================================================================
+CVE-2026-155046                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-155046
+
+   Distribution:  Template-Toolkit
+       Versions:  before 3.107
+       MetaCPAN:  <a href="https://metacpan.org/dist/Template-Toolkit" rel="nofollow">https://metacpan.org/dist/Template-Toolkit</a>
+       VCS Repo:  <a href="https://github.com/abw/Template2" rel="nofollow">https://github.com/abw/Template2</a>
+
+
+Template::Stash::XS versions before 3.107 for Perl write below the Perl
+argument stack when method calls fail during a dotted variable lookup
+
+Description
+-----------
+Template::Stash::XS versions before 3.107 for Perl write below the Perl
+argument stack when method calls fail during a dotted variable lookup.
+
+Template::Stash::XS is the default XS implementation of the Template
+Toolkit variable store.
+
+When a method call made during a lookup dies and the stash treats the
+error as a missing method, it pops a value the failed call never left
+on the stack. Each such failure lowers the stack pointer by one slot. A
+long dotted variable over objects whose methods fail this way moves it
+below the start of the stack, and later pushes write there.
+
+For long method names the error text the stash compares against is
+truncated before the package name, so Perl's own missing-method error
+from an AUTOLOAD that delegates to another object also matches.
+
+A template that looks up such a variable corrupts memory in the
+rendering process, which can crash it.
+
+Problem types
+-------------
+- CWE-124 Buffer Underwrite
+
+Solutions
+---------
+Upgrade to Template-Toolkit 3.107 or later.
+
+References
+----------
+<a href="https://github.com/abw/Template2/commit/e209a2635c2ebc079736d64aaea02a5fca569947.patch" rel="nofollow">https://github.com/abw/Template2/commit/e209a2635c2ebc079736d64aaea02a5fca569947.patch</a>
+<a href="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes" rel="nofollow">https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</a>
+
+Credits
+-------
+Anthropic's OSS Scanner, finder
+
+
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
