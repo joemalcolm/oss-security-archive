@@ -1,0 +1,376 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - [Golang] crypto/tls: ECH HRR acceptance state not rolled back on final ServerHello rejection (RFC 9849 §6.1.5 MUST terminate)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="6">[&lt;prev]</a> <a href="8">[next&gt;]</a> <a href="../../../2026/12/19/3">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CALj3r0j5JbJ0UqH8Pn+2oVftZ===4CROOB9vaoJ60Vy1Wkt0Wg&#64;mail.gmail.com&gt;
+Date: Sat, 19 Dec 2026 05:44:36 +0800
+From: Coia Prant &lt;coiaprant&#64;...il.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: [Golang] crypto/tls: ECH HRR acceptance state not rolled back on final ServerHello rejection (RFC 9849 §6.1.5 MUST terminate)
+
+Man-in-the-middle is harming the Internet again. But let's backtrack a
+bit first.
+
+There are two pieces of ECH acceptance state in this path:
+
+1. `processHelloRetryRequest` sets `c.echAccepted = true` when the HRR
+carries a valid ECH accept confirmation. It also switches
+`c.serverName` to the inner SNI.
+
+2. Later, in `handshake()`, the final `ServerHello` is checked for ECH
+accept confirmation again. If that check fails, the code only does:
+
+```go
+hs.echContext.echRejected = true
+```
+
+It does NOT send an alert, and it does NOT roll back `c.echAccepted`.
+The final `ServerHello` rejection is therefore not reflected in the
+state used by certificate verification.
+
+`verifyServerCertificate` computes:
+
+```go
+echRejected := c.config.EncryptedClientHelloConfigList != nil &amp;&amp;
+               !c.echAccepted
+```
+
+Because `c.echAccepted` was already set during the HRR path and is
+never rolled back, `echRejected` is false, and certificate
+verification runs against `c.config.ServerName` (the inner SNI).
+
+An on-path attacker who observes the initial `key_share` can, after
+the HRR ECH acceptance, inject their own `key_share` and certificate,
+then withhold `CertificateVerify`. The client either stalls silently
+if the injected certificate matches the inner SNI, or sends
+`alertBadCertificate` if it does not. That difference is an observable
+inner SNI oracle.
+
+RFC 9849 Section 10.12.1 explicitly notes that:
+
+&gt; "the attacker can also withhold the CertificateVerify message. In that scenario, a client which first verifies the Certificate would then respond similarly and leak the same information."
+
+The regular mitigation is `ClientHelloInner.random`, but in the
+HRR-accepted path the attacker has already taken over the key schedule
+via an injected `key_share`, so that binding no longer protects this
+verification step.
+
+Unfortunately, the Go maintainers have been somewhat overwhelmed by a
+flood of low-quality AI-generated reports, and very accidentally
+violated RFC 9849 §6.1.5, giving the Internet Protocol Police
+something to do.
+
+Fortunately, the Internet Protocol Police found it and prevented
+potential Internet crime.
+
+RFC 9849 Section 6.1.5 says:
+
+&gt; "If the ServerHello does not also indicate ECH acceptance, the client MUST terminate the connection with an 'illegal_parameter' alert."
+
+Go does not terminate, does not send `illegal_parameter`, and lets
+`c.echAccepted` survive into `verifyServerCertificate`.
+
+To the best of my search, this is not a duplicate of #81494 (opposite
+direction: HRR rejected ECH, final ServerHello accepted). Obviously AI
+still cannot replace human audit. Nor is it a duplicate of #82974
+(Split Mode documentation semantics). The issue here is the
+HRR-accepted-then-rejected path, where `c.echAccepted` is not rolled
+back and certificate verification still uses the inner SNI.
+
+Relevant code path on current tip:
+
+```go
+if subtle.ConstantTimeCompare(acceptConfirmation,
+    hs.serverHello.encryptedClientHello) == 1 {
+    hello = hs.echContext.innerHello
+    c.serverName = c.config.ServerName   // inner SNI
+    isInnerHello = true
+    c.echAccepted = true                 // set here
+}
+```
+
+Final `ServerHello` ECH accept confirmation check:
+
+```go
+if subtle.ConstantTimeCompare(acceptConfirmation,
+    hs.serverHello.random[len(hs.serverHello.random)-8:]) == 1 {
+    ...
+    c.echAccepted = true
+} else {
+    hs.echContext.echRejected = true
+    // no alert here
+    // no c.echAccepted rollback here
+}
+```
+
+This is the important detail: the final `ServerHello` rejection only
+sets `hs.echContext.echRejected`. It does not overwrite
+`c.echAccepted` and does not send an alert. Later,
+`readServerParameters` sees `hs.echContext.echRejected` and records
+`retryConfigs`, but `verifyServerCertificate` still uses
+`c.echAccepted`, which remains `true` from the HRR path.
+
+`establishHandshakeKeys` uses `hs.serverHello.serverShare.data`, which
+the attacker controls after HRR. `readServerCertificate` reads the
+attacker-injected certificate. Then `Conn.verifyServerCertificate`
+does:
+
+```go
+echRejected := c.config.EncryptedClientHelloConfigList != nil &amp;&amp;
+               !c.echAccepted
+
+// echRejected is false because c.echAccepted == true
+
+} else if !c.config.InsecureSkipVerify {
+    opts := x509.VerifyOptions{
+        DNSName: c.config.ServerName,   // inner SNI
+        ...
+    }
+
+    chains, err := certs[0].Verify(opts)
+    if err != nil {
+        c.sendAlert(alertBadCertificate)
+        return &amp;CertificateVerificationError{...}
+    }
+}
+```
+
+The client then blocks in `readServerCertificate` at
+`c.readHandshake(nil)` waiting for `CertificateVerify`. The attacker
+withholds it and watches for `alertBadCertificate` vs. silence.
+
+PoC: <a href="https://go.dev/play/p/TrSNG78keg4" rel="nofollow">https://go.dev/play/p/TrSNG78keg4</a> (Don't DDoS Internet Protocol
+Police's Demo Server, This is a criminal act, Thanks.)
+
+Running it produces:
+
+```text
+ECHConfig Proof: ServerName: research.cloudflare.com, ECHAccepted: true
+MITM Attack: ServerName: research.cloudflare.com, ECHAccepted: true
+Error: tls: failed to verify certificate: x509: certificate is valid
+for *.gov.cooking, gov.cooking, not research.cloudflare.com
+```
+
+In the MITM scenario, `ECHAccepted` is still `true`, `ServerName` is
+still the inner SNI (`research.cloudflare.com`), and certificate
+verification is performed against the inner SNI.
+
+The cleanest place to close the oracle is the final `ServerHello`
+rejection branch in `handshake()`. When the final `ServerHello` fails
+the ECH accept confirmation after the HRR already accepted ECH, the
+server is contradicting its own earlier acceptance, and the client
+should abort instead of silently setting `echRejected`:
+
+```go
+if subtle.ConstantTimeCompare(acceptConfirmation,
+    hs.serverHello.random[len(hs.serverHello.random)-8:]) == 1 {
+    ...
+    c.echAccepted = true
+} else {
+    if c.echAccepted {
+        c.sendAlert(alertIllegalParameter)
+        return errors.New("tls: server rejected ECH after accepting it
+in HelloRetryRequest")
+    }
+    hs.echContext.echRejected = true
+}
+```
+
+The ordering matters: the `c.echAccepted` check runs first and
+returns, so `hs.echContext.echRejected` is only set on the ordinary
+rejection path (no HRR acceptance). In the contradictory
+HRR-accepted-then-rejected case, the handshake aborts before
+`echRejected` is ever set, and more importantly before `c.echAccepted`
+can survive into `verifyServerCertificate`.
+
+The alert type is open for discussion; `alertIllegalParameter` seems
+reasonable since the server is violating the HRR accept state, but
+`alertHandshakeFailure` or a dedicated path would also work.
+
+This keeps the inner SNI from being used as `DNSName` after a final
+`ServerHello` rejection. For the ordinary ECH rejection path (no HRR
+acceptance), behavior is unchanged.
+
+Other angles worth considering alongside the fix above: whether
+`verifyServerCertificate` should consult `hs.echContext.echRejected`
+in addition to `c.echAccepted`, so certificate verification can never
+diverge from the final `ServerHello` decision; whether HRR-accepted
+ECH should be rebound to the original `ClientHelloInner.random` /
+handshake context before using inner SNI for certificate verification;
+and whether a post-HRR server `key_share` change should be treated as
+incompatible with the ECH acceptance state in this path.
+
+Call stack trace:
+
+```text
+crypto/tls.(*clientHandshakeStateTLS13).handshake
+    // HRR path already did: c.echAccepted = true,
+    // c.serverName = inner SNI
+    // final ServerHello accept confirmation fails:
+    // hs.echContext.echRejected = true
+    // no alert, no c.echAccepted rollback
+    crypto/tls.(*clientHandshakeStateTLS13).processHelloRetryRequest
+        // c.echAccepted = true, c.serverName = inner SNI
+    crypto/tls.(*clientHandshakeStateTLS13).establishHandshakeKeys
+        // attacker-controlled key_share
+    crypto/tls.(*clientHandshakeStateTLS13).readServerCertificate
+        crypto/tls.(*Conn).verifyServerCertificate
+            // echRejected == false because c.echAccepted == true
+            // x509.VerifyOptions{DNSName: c.config.ServerName}
+            // mismatch -&gt; alertBadCertificate
+    crypto/tls.(*Conn).readHandshake
+        // waits for CertificateVerify, attacker withholds it
+```
+
+A member of the Go security team considered this non-security and
+suggested opening a public issue. This report focuses on the RFC 9849
+§6.1.5 MUST requirement and the resulting implementation deviation.
+
+We have a few options:
+
+1. call on legislators to arrest man-in-the-middle (governments will
+obviously not arrest themselves);
+2. fix it;
+3. decide that this vulnerability does not exist;
+4. turn off TLS and bravely use plaintext.
+
+I am inclined to say (2). At minimum, RFC 9849 §6.1.5 already says
+MUST, and `c.echAccepted` should not continue to determine the
+certificate verification `DNSName` after the final `ServerHello`
+rejects ECH.
+
+Thanks to Filippo for the wording this report is modeled on. (from
+<a href="https://go.dev/issues/84037" rel="nofollow">https://go.dev/issues/84037</a>)
+
+---
+
+Similar Vulnerability: CVE-2025-61730, CVE-2026-42505
+
+Internet Protocol Police has reviewed other SSL/TLS stack are enforced
+RFC checks:
+
+- <a href="https://github.com/mozilla/nss/blob/8c7bdebef8325c782fc5e1cce9a1940d326f1fb0/lib/ssl/tls13ech.c#L2438" rel="nofollow">https://github.com/mozilla/nss/blob/8c7bdebef8325c782fc5e1cce9a1940d326f1fb0/lib/ssl/tls13ech.c#L2438</a>
+- <a href="https://github.com/google/boringssl/blob/main/ssl/tls13_client.cc#L458" rel="nofollow">https://github.com/google/boringssl/blob/main/ssl/tls13_client.cc#L458</a>
+- <a href="https://github.com/rustls/rustls/blob/f789a3f9098e8692a9aa6bc30daab2f227d9cca3/rustls/src/client/ech.rs#L521" rel="nofollow">https://github.com/rustls/rustls/blob/f789a3f9098e8692a9aa6bc30daab2f227d9cca3/rustls/src/client/ech.rs#L521</a>
+- <a href="https://github.com/openssl/openssl/blob/78cbc7a470ca5795eec74f1ab119ec37927165b9/ssl/statem/statem_clnt.c#L2110" rel="nofollow">https://github.com/openssl/openssl/blob/78cbc7a470ca5795eec74f1ab119ec37927165b9/ssl/statem/statem_clnt.c#L2110</a>
+- <a href="https://github.com/wolfSSL/wolfssl/blob/master/src/tls13.c#L5772" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/master/src/tls13.c#L5772</a>
+- <a href="https://github.com/pion/dtls/blob/v4.0.3/internal/flight/flight13/ech.go#L80" rel="nofollow">https://github.com/pion/dtls/blob/v4.0.3/internal/flight/flight13/ech.go#L80</a>
+
+---
+
+See <a href="https://github.com/golang/go/issues/84196" rel="nofollow">https://github.com/golang/go/issues/84196</a>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
