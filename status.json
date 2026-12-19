@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "system": "oss-security-archive",
-  "generated_at": "2026-12-19T19:46:37Z",
-  "last_success_at": "2026-12-19T19:46:37Z",
+  "generated_at": "2026-12-19T22:58:44Z",
+  "last_success_at": "2026-12-19T22:58:44Z",
   "last_run": {
     "status": "ok",
-    "duration_s": 139,
+    "duration_s": 140,
     "imported": 0,
     "failed": 0,
     "top_error": null
   },
   "freshness": {
     "expected_interval_s": 14400,
-    "source_lag_s": 63365
+    "source_lag_s": 74893
   },
   "counts": {
     "messages": 35742,

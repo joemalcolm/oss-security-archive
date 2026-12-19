@@ -1,0 +1,282 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Fwd: [ANN] Prosody 13.0.9 security release</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="8">[&lt;prev]</a> <a href="../../../2026/12/19/1">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;87wlp641p6.fsf&#64;gentoo.org&gt;
+Date: Fri, 18 Dec 2026 23:19:01 +0000
+From: Sam James &lt;sam&#64;...too.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Fwd: [ANN] Prosody 13.0.9 security release
+
+
+-------------------- Start of forwarded message --------------------
+From: Matthew Wild &lt;mwild1&#64;...il.com&gt;
+Date: Fri, 18 Dec 2026 15:45:01 +0000
+Subject: [ANN] Prosody 13.0.9 security release
+To: prosody-announce&#64;...glegroups.com
+
+Hi folks,
+
+We are pleased to announce the release of Prosody 13.0.9.
+
+This is a security release for our stable 13.0 branch. We apologise for
+the Friday release, yet again close to upcoming holidays, but as
+previously noted, we believe it is more important to make fixes
+available as soon as practical these days.
+
+The issues fixed in this release are overall much less severe than in
+our previous 13.0.8 release, however we still urge everyone to upgrade as soon
+as possible. We have not exhaustively examined every issue to determine
+potential impact.
+
+This release includes some fixes for DANE (a DNSSEC-based authentication
+method for s2s which is disabled by default). If you have DANE enabled,
+this release makes DANE validation stricter, to prevent potential
+downgrade attacks. We don’t expect any issues, but theoretically some
+previously-reachable servers could become unreachable, e.g. if their
+nameservers return errors in response to TLSA record lookups.
+
+A bug was found and fixed in SQL storage, which prevented per-account
+MAM configuration from applying. These preferences are candidates for
+being deprecated these days - we recommend that if your client supports
+MAM configuration, you should always set it to “always”. However if you
+have rules stored in the database which were previously inactive due to
+this bug, they will begin applying after the upgrade to 13.0.9, and this
+could surprise people.
+
+Another change in this release which has the potential for breaking
+things is that we now opportunistically bump the default
+tls_profile_version to 5.8, so that post-quantum algorithms (PQC) will
+be negotiated by default. When we first introduced this option in 13.0.7
+we said that the default value would be pinned to 5.7 for the lifetime
+of the stable branch (our trunk builds have used version 6.0 as the
+default for some time). However, recent speculation suggests that using
+PQC may be necessary to avoid conventional but weaker algorithms. TLS
+profile version 5.8 supports PQC, but it requires OpenSSL 3.5+ or
+Prosody will fail to accept connections. Most systems have OpenSSL 3.5
+these days, but some older systems may not. If you are unsure, simply
+run prosodyctl check config and it will tell you if your setup is
+lacking PQC.
+
+The bump to TLS profile 5.8 also drops DHE support, although practically
+all clients and servers should support ECDHE by now.
+
+As noted previously, if you want to always receive the latest TLS
+profile and care less about compatibility, you can set
+tls_profile_version = "latest". Conversely, if you want to preserve the
+behaviour of 13.0.8 and earlier, set tls_profile_version = "5.7" to keep
+PQC disabled.
+
+A summary of changes since the previous release:
+
+Security
+
+-   mod_mam: Fix stripping of stanza-id in all outbound copies of a
+    stanza
+-   DANE: Fail connections if TLSA lookup is bogus or fails
+-   MUC: Don’t allow self-registration into members-only MUCs when
+    unaffiliated registration enabled
+-   mod_external_services: Enforce external_service_access option on
+    credential fetch
+-   net.resolvers.service: Keep separate state per basic resolution
+-   util.stanza: Correctly serialize reserved xml-names namespace
+-   util.stanza: Reject 0x14-0x1F control characters in built stanzas
+-   util.stanza: Forbid U+FFFE and U+FFFF in character data of
+    constructed stanzas
+-   mod_user_account_management: Reject empty password change
+-   net.http.server: send_file: Close file and abort response on
+    failures
+-   MUC: Prevent responder modification of original id attribute in
+    relayed iqs
+-   mod_http_file_share: Strict validation of file size/type, and store
+    only the validated forms
+-   mod_limits: Bucket IPv6 addresses correctly
+-   mod_auth_ldap: Add empty password check for bind mode
+
+Fixes and improvements
+
+-   util.startup: Bump tls_profile_version to 5.8 if OpenSSL supports it
+-   net.resolvers.basic: Fix combining A+AAAA records of unequal lengths
+-   util.sqlite3: Don’t truncate return list from transactions
+-   util.ringbuffer: Fix writing past Lua stack for large ranges
+-   mod_smacks: Keep hibernation watchdog when resumption fails (thanks
+    isaxmpplady)
+-   mod_s2s: Advertise the post-auth stanza size limit in bidi handshake
+
+Minor changes
+
+-   certmanager: Skip and warn about certs that fail to load during
+    scanning
+-   prosody,-ctl: Add lua-any metadata expressing Lua version preference
+-   prosodyctl: Hide plugin installer commands when LuaRocks not
+    installed
+-   prosodyctl: Show message on attempt to use plugin installer without
+    LuaRocks installed
+-   prosodyctl: Mark indices for command order
+-   util.pubsub: Forbid creation of node with empty name
+-   util.prosodyctl.check: Warn if configured TLS profile or OpenSSL
+    doesn’t support PQC
+-   rostermanager: Fix empty roster version assignment (off-by-one)
+-   util.prosodyctl.shell: Fix prosodyctl shell exit code on unexpected
+    disconnect
+-   util.adminstream: Bypass default 10KB limit
+-   util.json: Don’t raise error on unexpected types in __hash/__array
+-   util.datamanager: Don’t overwrite files we can’t open when appending
+-   MUC: Fix cache logic
+-   mod_cron: Add error handler to runner
+-   mod_legacyauth: Fix module name
+-   mod_component: Fix field name
+-   mod_admin_adhoc: Fix shutdown command
+-   mod_cloud_notify: Pass triggered watchdog to mod_smacks callback
+-   mod_admin_shell: Delay shutdown to allow sending success response to
+    admin
+-   mod_admin_shell: Fix printing of role names in user:role()
+-   mod_admin_shell: Don’t pretty-print stanzas in runners, fixing
+    debug:async()
+-   MUC: Don’t respond to error stanzas sent to non-occupants (thanks
+    Martin)
+-   mod_register_limits: Fix compatibility with register_blacklist
+    option
+-   mod_storage_sql: Fix map_store:set_keys() when removing non-string
+    keys
+-   mod_storage_sql: Fix map store get() converting false to nil for
+    non-string keys
+-   mod_storage_sql: Fix returning k/v pairs with ‘false’ values
+-   moduleapi: Don’t break in-flight iqs on id conflict
+-   mod_presence: Don’t send roster push for outbound subscribed when
+    item hasn’t changed
+-   mod_storage_sql: Don’t return “” user from users()
+-   mod_roster: Purge roster from cache after account deletion
+-   mod_s2s: Don’t allow certificate validators to skip s2s_secure_auth
+    policy checks
+
+# Download
+
+As usual, download instructions for many platforms can be found on our
+download page: <a href="https://prosody.im/download" rel="nofollow">https://prosody.im/download</a>
+
+If you have any questions, comments or other issues with this release,
+let us know! <a href="https://prosody.im/discuss" rel="nofollow">https://prosody.im/discuss</a>
+
+-- 
+You received this message because you are subscribed to the Google Groups "Prosody announcements" group.
+To unsubscribe from this group and stop receiving emails from it, send an email to prosody-announce+unsubscribe&#64;...glegroups.com.
+To view this discussion, visit <a href="https://groups.google.com/d/msgid/prosody-announce/CAJt9-x5GR9JNuRQLvr0emdsj_4NXMuiN1bhY-MQb2%3DfYHRYaFQ%40mail.gmail.com" rel="nofollow">https://groups.google.com/d/msgid/prosody-announce/CAJt9-x5GR9JNuRQLvr0emdsj_4NXMuiN1bhY-MQb2%3DfYHRYaFQ%40mail.gmail.com</a>.
+-------------------- End of forwarded message --------------------
+
+<span style="font-family: times;"><strong>Download attachment "</strong><a href="9/1" rel="nofollow" download>signature.asc</a><strong>" of type "</strong>application/pgp-signature<strong>" (419 bytes)</strong></span>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
