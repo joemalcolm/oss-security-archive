@@ -1,0 +1,312 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Samba 4.25.4, 4.24.11 and 4.23.15 Security Releases</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="1">[&lt;prev]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;ayetIp8_-iNwo5VU&#64;donburi.himad.notcom.org&gt;
+Date: Sun, 20 Dec 2026 12:41:23 +0200
+From: Valtteri Vuorikoski &lt;vuori&#64;...com.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: Samba 4.25.4, 4.24.11 and 4.23.15 Security Releases
+
+A Samba security release fixing a long list of issues was released on Dec
+17. This includes several fixes to issues that allow domain takeover when using
+the AD DC component. Note that this is a new release that follows the one from
+Dec 10 (4.25.3 etc.), not a repost.
+
+Copied from &lt;<a href="https://www.samba.org/samba/history/samba-4.25.4.html" rel="nofollow">https://www.samba.org/samba/history/samba-4.25.4.html</a>&gt;:
+
+                   ==============================
+                   Release Notes for Samba 4.25.4
+                         December 17, 2026
+                   ==============================
+
+
+This is a security release in order to address the following defects:
+
+o CVE-2026-151236: talloc array functions truncate large element counts to
+                   32 bits
+
+                   Code that passes a count above 4G to the talloc array
+                   functions gets a much smaller array than requested, which
+                   can lead to heap overflows in the calling code.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-151236.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-151236.html</a>
+
+
+o CVE-2026-135115: Local privilege escalation via ncalrpc_as_system
+
+                   A local unprivileged user can get a DCE/RPC session as NT
+                   AUTHORITY\SYSTEM over Samba's local RPC sockets. On an AD
+                   DC this allows taking over the domain.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-135115.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-135115.html</a>
+
+
+o CVE-2026-125632: Unauthenticated heap disclosure in the svcctl RPC service
+
+                   An anonymous client can read up to 8 KiB of server memory
+                   per request through the svcctl QueryServiceStatusEx call.
+                   Reporters used this to steal password hashes, the domain
+                   controller's machine password and other users' SMB
+                   session keys.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-125632.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-125632.html</a>
+
+
+o CVE-2026-125636: Samba AD DC checks userAccountControl as a decimal value
+                   but stores it as octal or hexadecimal, allowing a domain
+                   takeover
+
+                   A userAccountControl value with a leading zero passes the
+                   permission checks of the Samba AD DC as a decimal number,
+                   but is stored as an octal number with different bits. A
+                   user who can create a computer object, e.g. any computer
+                   account, can create a domain controller account and take
+                   over the domain.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-125636.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-125636.html</a>
+
+
+o CVE-2026-135112: Samba AD DC checks only the first of several
+                   primaryGroupID values in a modify request, allowing a
+                   domain takeover
+
+                   An LDAP modify request with several replace operations on
+                   primaryGroupID is checked with the first value, but the
+                   last value is stored. A user who can write primaryGroupID
+                   of an account can make it a member of Domain Admins.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-135112.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-135112.html</a>
+
+
+o CVE-2026-142144: Samba AD DC numeric attribute OIDs allow duplicate
+                   objectClass elements in an LDAP add request, allowing a
+                   domain takeover
+
+                   An LDAP add request that names an attribute both by its
+                   name and by its numeric OID reaches the Samba AD DC
+                   modules with two elements of the same attribute. Any
+                   authenticated user can use this to bypass checks on
+                   objectClass, forge a security principal and take over the
+                   domain.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-142144.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-142144.html</a>
+
+
+o CVE-2026-142146: Samba AD DC paged LDAP searches with numeric attribute
+                   OIDs use freed memory
+
+                   A paged LDAP search whose filter names an attribute by
+                   its numeric OID keeps a filter that refers to memory of
+                   the first request. The following pages compare directory
+                   data against freed memory, which allows any authenticated
+                   user to disclose memory of the LDAP server process.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-142146.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-142146.html</a>
+
+
+o CVE-2026-142145: Samba AD DC frees a running search while it replaces
+                   extended DNs in a modify request
+
+                   An LDAP modify request that deletes a DN value given as
+                   &lt;SID=...&gt; matching more than two objects, including
+                   deleted ones, makes the Samba AD DC free the state of a
+                   search that is still running. If such objects exist, any
+                   authenticated user can trigger this use-after-free in the
+                   LDAP server.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-142145.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-142145.html</a>
+
+
+o CVE-2026-142149: Anonymous LDAP search request causes a double free in the
+                   AD DC LDAP server
+
+                   An unauthenticated client can make the LDAP server of an
+                   Active Directory Domain Controller free memory twice with
+                   a single search request against the RootDSE. This crashes
+                   the LDAP server process and may allow the execution of
+                   code as root.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-142149.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-142149.html</a>
+
+
+o CVE-2026-120375: Unauthenticated clients can make AD DC services allocate
+                   up to 256 MB per connection
+
+                   The length of an incoming message on the TCP ports of the
+                   KDC, kpasswd and other services of an Active Directory
+                   Domain Controller was not limited. An unauthenticated
+                   client can make the server allocate up to 256 MB per
+                   connection, which can exhaust the memory of the server
+                   (denial of service).
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-120375.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-120375.html</a>
+
+
+o CVE-2026-135113: Pre-authentication heap overflow in the AD DC LDAP server
+
+                   An unauthenticated client can write data of its choice
+                   behind the end of a heap buffer in the LDAP server of an
+                   Active Directory Domain Controller, which may allow the
+                   execution of code as root.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-135113.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-135113.html</a>
+
+
+o CVE-2026-142147: Heap overflow in the Heimdal KDC while decoding the
+                   transited field of a ticket
+
+                   A crafted transited field in a ticket makes the embedded
+                   Heimdal KDC of a Samba AD DC copy a huge amount of memory
+                   into a zero-sized heap buffer. Any account that knows its
+                   own key, e.g. a computer account, can trigger this with
+                   an S4U2Proxy request.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-142147.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-142147.html</a>
+
+
+o CVE-2026-154253: Heap overflow in the Heimdal Unicode string preparation,
+                   reachable through PKINIT
+
+                   An unauthenticated attacker can make the embedded Heimdal
+                   KDC of a Samba AD DC with PKINIT enabled write behind the
+                   end of a heap buffer, with a crafted certificate in a
+                   PKINIT request.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-154253.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-154253.html</a>
+
+
+o CVE-2026-154254: Heimdal interprets Kerberos addresses from the network as
+                   internal structures with pointers
+
+                   An authenticated user can crash the embedded Heimdal KDC
+                   of a Samba AD DC and use it as a memory oracle, with
+                   crafted addresses in a Kerberos request.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-154254.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-154254.html</a>
+
+
+o CVE-2026-154252: Legacy PKINIT requests of the Heimdal KDC can be
+                   redirected to another service
+
+                   A man in the middle can change the service of a Windows
+                   2000 style PKINIT request to the embedded Heimdal KDC of
+                   a Samba AD DC with PKINIT enabled, and get a ticket of
+                   the user for a service whose key it holds.
+
+                   <a href="https://www.samba.org/samba/security/CVE-2026-154252.html" rel="nofollow">https://www.samba.org/samba/security/CVE-2026-154252.html</a>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
