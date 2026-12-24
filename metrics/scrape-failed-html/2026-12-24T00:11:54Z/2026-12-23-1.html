@@ -1,0 +1,236 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - CryptX versions before 0.092_001 for Perl (2 CVEs)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="../../../2026/12/22/32">[&lt;prev]</a> <a href="2">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;15701603-624d-4139-a1db-67b7e30913e8&#64;cpansec.org&gt;
+Date: Wed, 23 Dec 2026 00:12:58 +0000
+From: Robert Rothenberg &lt;rrwo&#64;...nsec.org&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: CryptX versions before 0.092_001 for Perl (2 CVEs)
+
+
+CVE-2026-151777
+   CryptX versions before 0.092_001 for Perl allow CPU exhaustion via an
+   RSA public key modulus with all-ones low digits in Crypt::PK::RSA
+   verify_message
+
+CVE-2026-156512
+   CryptX versions before 0.092_001 for Perl allow CPU exhaustion via an
+   oversized RSA modulus in a DER, PEM or certificate key in
+   Crypt::PK::RSA import_key
+
+
+========================================================================
+CVE-2026-151777                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-151777
+
+   Distribution:  CryptX
+       Versions:  before 0.092_001
+       MetaCPAN:  <a href="https://metacpan.org/dist/CryptX" rel="nofollow">https://metacpan.org/dist/CryptX</a>
+       VCS Repo:  <a href="https://github.com/DCIT/perl-CryptX" rel="nofollow">https://github.com/DCIT/perl-CryptX</a>
+
+
+CryptX versions before 0.092_001 for Perl allow CPU exhaustion via an
+RSA public key modulus with all-ones low digits in Crypt::PK::RSA
+verify_message
+
+Description
+-----------
+CryptX versions before 0.092_001 for Perl allow CPU exhaustion via an
+RSA public key modulus with all-ones low digits in Crypt::PK::RSA
+verify_message.
+
+Crypt::PK::RSA provides RSA public key cryptography.
+
+The bundled libtommath picks a reduction method for modular
+exponentiation from the form of the modulus. The method meant for a
+modulus just below a power of two is picked whenever at least half of
+the modulus digits are all ones, wherever they sit. When they are the
+low digits, each pass of that reduction removes about one bit, so a
+reduction takes about as many multiplications as the modulus has bits.
+Nothing checks the form of an imported modulus.
+
+An attacker who can supply an RSA public key, even one with a 4096-bit
+modulus, can make each signature verification with it take seconds of
+CPU time.
+
+Problem types
+-------------
+- CWE-407 Inefficient Algorithmic Complexity
+- CWE-1395 Dependency on Vulnerable Third-Party Component
+
+Solutions
+---------
+Upgrade to CryptX 0.093 or later.
+
+References
+----------
+<a href="https://github.com/DCIT/perl-CryptX/commit/2e10f81c31e9286847ed868c63925102f1a0a133.patch" rel="nofollow">https://github.com/DCIT/perl-CryptX/commit/2e10f81c31e9286847ed868c63925102f1a0a133.patch</a>
+<a href="https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-6m3v-rfwh-943h" rel="nofollow">https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-6m3v-rfwh-943h</a>
+<a href="https://github.com/libtom/libtommath/pull/628" rel="nofollow">https://github.com/libtom/libtommath/pull/628</a>
+<a href="https://metacpan.org/release/MIK/CryptX-0.093/changes" rel="nofollow">https://metacpan.org/release/MIK/CryptX-0.093/changes</a>
+
+
+========================================================================
+CVE-2026-156512                                      CPAN Security Group
+========================================================================
+
+         CVE ID:  CVE-2026-156512
+
+   Distribution:  CryptX
+       Versions:  before 0.092_001
+       MetaCPAN:  <a href="https://metacpan.org/dist/CryptX" rel="nofollow">https://metacpan.org/dist/CryptX</a>
+       VCS Repo:  <a href="https://github.com/DCIT/perl-CryptX" rel="nofollow">https://github.com/DCIT/perl-CryptX</a>
+
+
+CryptX versions before 0.092_001 for Perl allow CPU exhaustion via an
+oversized RSA modulus in a DER, PEM or certificate key in
+Crypt::PK::RSA import_key
+
+Description
+-----------
+CryptX versions before 0.092_001 for Perl allow CPU exhaustion via an
+oversized RSA modulus in a DER, PEM or certificate key in
+Crypt::PK::RSA import_key.
+
+Crypt::PK::RSA provides RSA public key cryptography.
+
+A key given as a hash of hex strings or a JWK has its modulus limited
+to 1024 bytes. A key imported from DER, PEM or an X.509 certificate has
+no limit on its modulus. It is accepted, and each later public key
+operation takes time that grows with the modulus size.
+
+An attacker who can supply an RSA public key in one of these formats
+can make each signature verification with it take seconds of CPU time.
+
+Problem types
+-------------
+- CWE-770 Allocation of Resources Without Limits or Throttling
+
+Solutions
+---------
+Upgrade to CryptX 0.093 or later.
+
+References
+----------
+<a href="https://github.com/DCIT/perl-CryptX/commit/547897d754f0561ac073c7c72d92d03af96bddd8.patch" rel="nofollow">https://github.com/DCIT/perl-CryptX/commit/547897d754f0561ac073c7c72d92d03af96bddd8.patch</a>
+<a href="https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-9cj3-4h27-hvjx" rel="nofollow">https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-9cj3-4h27-hvjx</a>
+<a href="https://metacpan.org/release/MIK/CryptX-0.093/changes" rel="nofollow">https://metacpan.org/release/MIK/CryptX-0.093/changes</a>
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
