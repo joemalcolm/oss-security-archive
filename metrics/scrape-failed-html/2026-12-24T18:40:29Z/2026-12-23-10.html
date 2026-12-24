@@ -1,0 +1,253 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - librelp: librelp 2.0.0: a failed TLS handshake can crash an OpenSSL
+ listener when DNS lookups are enabled (GHSA-cw63-pvgg-6rvr (CVE-2026-151663))</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="9">[&lt;prev]</a> <a href="11">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CADk+mPCd-VdPo0+0TfgCx9Br3RrAa7LfoMABxp7c2pMvPgwGdw&#64;mail.gmail.com&gt;
+Date: Wed, 23 Dec 2026 06:33:03 -0800
+From: rgerhards&#64;...scon.com
+To: oss-security&#64;...ts.openwall.com
+Subject: librelp: librelp 2.0.0: a failed TLS handshake can crash an OpenSSL
+ listener when DNS lookups are enabled (GHSA-cw63-pvgg-6rvr (CVE-2026-151663))
+
+Hello,
+
+librelp has published the following security advisory(ies).
+
+Fix: <a href="https://github.com/rsyslog/librelp/commit/475acb6b936d4bf08a63761ba2b1103a0e056f2e" rel="nofollow">https://github.com/rsyslog/librelp/commit/475acb6b936d4bf08a63761ba2b1103a0e056f2e</a>
+
+GHSA-cw63-pvgg-6rvr (CVE-2026-151663): librelp 2.0.0: a failed TLS
+handshake can crash an OpenSSL listener when DNS lookups are enabled
+Advisory: <a href="https://github.com/rsyslog/librelp/security/advisories/GHSA-cw63-pvgg-6rvr" rel="nofollow">https://github.com/rsyslog/librelp/security/advisories/GHSA-cw63-pvgg-6rvr</a>
+
+### Summary
+
+In librelp 2.0.0, a listener that uses TLS with the OpenSSL library
+and has reverse DNS lookups enabled crashes when the TLS handshake of
+a new connection fails. Anyone who can connect to the port can cause
+this, for example by sending data that is not TLS. In rsyslog this
+affects the RELP input imrelp and ends the whole rsyslogd process.
+
+### Impact
+
+A network peer without a certificate or any other credentials can stop
+the process that uses librelp. For rsyslog this means that all log
+reception and processing on that host stops until rsyslogd is
+restarted, and the attack can be repeated. Severity: High.
+
+### Worst case
+
+- **Maximum impact:** the process crashes, and repeated connections
+keep it from staying up. Messages held only in memory are lost;
+senders that use RELP keep unacknowledged messages and send them
+again.
+- **Checked and ruled out:** The crash is a read through a null
+pointer inside OpenSSL (address sanitizer build), not a write to
+memory an attacker can choose, so we see no path to code execution or
+to disclosure of data. Certificate checks are not bypassed.
+- **Not checked:** Platforms other than Linux; LibreSSL builds.
+
+### Who is affected
+
+- **Default configuration:** not affected. rsyslog opens no RELP
+listener by default, and librelp uses GnuTLS unless OpenSSL is
+selected or it was built without GnuTLS.
+- **Required for exposure:** librelp 2.0.0, a TLS listener (imrelp
+with `tls="on"`), the OpenSSL library (imrelp module parameter
+`tls.tlslib="openssl"`), OpenSSL older than 3.2, and DNS lookups
+enabled (the rsyslog default).
+- **Settings that do NOT protect:** Client certificates, permitted
+peers and any `tls.authmode` do not help, because the crash happens
+when the handshake fails. SELinux and AppArmor do not prevent it. An
+automatic restart by systemd shortens the outage but does not stop
+repeated attacks.
+- **Not affected:** librelp releases before 2.0.0, listeners that use
+GnuTLS, listeners without TLS, and RELP clients (rsyslog omrelp). With
+OpenSSL 3.2 or newer the same call returns an error instead of
+crashing.
+- **How to check:** Look up the installed librelp version with your
+package manager (for example `dpkg -l 'librelp*'` or `rpm -q
+librelp`), then run `grep -rnE "imrelp|tls.tlslib|net.enableDNS"
+/etc/rsyslog.conf /etc/rsyslog.d/`. Distribution packages with an
+older version number are affected as well if they contain a backport
+of the fix for CVE-2026-146711 without this one.
+
+### Workarounds / mitigations
+
+- **Disable DNS lookups.** Set `global(net.enableDNS="off")` in the
+rsyslog configuration and restart rsyslogd.
+  *Why it works:* without lookups the TLS handshake runs on the
+earlier code path, which handles the failure correctly.
+  *Limit:* none known for this issue.
+  *Side effect:* messages carry the numeric address of the sender
+instead of its host name.
+  *Checked:* tested by us.
+- **Use GnuTLS.** Set `tls.tlslib="gnutls"` on the imrelp module and
+restart rsyslogd.
+  *Why it works:* the GnuTLS code path does not use the freed object.
+  *Limit:* requires a librelp build with GnuTLS support.
+  *Side effect:* OpenSSL-specific settings such as `tls.tlscfgcmd` no
+longer apply.
+  *Checked:* tested by us.
+- **Restrict access to the RELP port.** Allow only known senders in
+the firewall.
+  *Why it works:* the attacker must be able to connect to the port.
+  *Limit:* every allowed host can still trigger the crash; the defect remains.
+  *Side effect:* new senders must be added to the firewall rules.
+  *Checked:* not tested.
+
+### Exploitation status
+
+- **Known exploited:** No.
+- **Publicly disclosed before the fix:** No.
+- **Found by:** scanner, run by the maintainer on the librelp source code.
+
+### Detection
+
+rsyslogd ends with a segmentation fault (SIGSEGV) in the system
+journal, directly after an imrelp error message such as "Server
+handshake failed".
+
+### Patches
+
+Fixed in librelp 2.0.1. Affected is librelp 2.0.0 only. The problem
+was introduced by the fix for CVE-2026-146711 (GHSA-w3p8-4q7g-cj6v).
+
+### References / Credits
+
+CVE-2026-151663. Found by Rainer Gerhards of Adiscon using OpenAI
+Codex (gpt-6-astra, Daybreak, effort medium).
+
+### Revision history
+
+- 2026-12-23: Initial publication.
+
+### Contact
+
+Questions about this advisory and new vulnerability reports: see
+SECURITY.md in rsyslog/librelp (GitHub private vulnerability reporting
+or security&#64;...scon.com). Please do not post exploit details in public
+issues.
+
+Affected: librelp = 2.0.0
+Fixed in: 2.0.1
+Severity: High, CVSS 3.1 7.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+
+Regards,
+the rsyslog security team
+(sent automatically by the rsyslog release system)
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
