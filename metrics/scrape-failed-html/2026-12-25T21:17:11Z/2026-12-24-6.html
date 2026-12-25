@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - BenchProctor 2026.12.23: Scorer 3.0.0, broken-check vulnerable cases,
+ and C/C++ sanitizer verification</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="5">[&lt;prev]</a> <a href="7">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CANgsvg3MDQBhqoQN4HxK1KfU4G0BZ7yVwF9os=YxNmb2D+nnNg&#64;mail.gmail.com&gt;
+Date: Thu, 24 Dec 2026 05:38:59 +0700
+From: John CodeRealityLabs &lt;info&#64;...erealitylabs.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: BenchProctor 2026.12.23: Scorer 3.0.0, broken-check vulnerable cases,
+ and C/C++ sanitizer verification
+
+Hello,
+
+This is a follow-up to the November 16 announcement of BenchProctor, an
+Apache-2.0 SAST benchmark corpus with deterministic SARIF 2.1.0 scorers.
+Release 2026.12.23 is now published at:
+
+<a href="https://github.com/TheAuditorTool/BenchProctor" rel="nofollow">https://github.com/TheAuditorTool/BenchProctor</a>
+
+Release 2026.12.23 replaces 2026.12.15 (archived whole in
+archive/2026.12.15.zip) and represents a substantial expansion over
+2026.11.16: 34,370 standalone cases (17,185 vulnerable, 17,185 safe) across
+11 languages, 21 framework targets, 46 API-generation folders (legacy, LTS,
+modern), and 33 weakness classes at 35 cases per side, plus 416 two-service
+applications across 6 service graphs in 5 languages (5,991 labeled flows:
+1,660 vulnerable, 4,331 safe), including C++ memory-safety backends.
+
+Key changes in 2026.12.23:
+
+1. Scorer 3.0.0
+Both standard-library Python scorers remain unchanged from 2026.12.15 (same
+files and SHA-256 hashes):
+score_standalone.py:
+49e8cfde2dc2124bfd9a9c929b52175a99961c2d66138432796d1386b80bff2c
+score_apps.py:
+c02a3b32da91d67677f9350b3dd329a828c0cb47ad3003653e2118146717d586
+Scoring measures category-averaged and flat TPR, FPR, Youden's J, CWE
+family matching, and naming precision. Per SARIF 2.1.0, results without a
+kind field count as findings regardless of level.
+
+2. Vulnerable cases with broken or misapplied checks, and 1:1 pairing
+Every vulnerable standalone case now pairs with a safe case on the exact
+same source, path, and sink (17,185 of 17,185). Across the vulnerable set,
+2,676 cases run a bypassable check (such as an open-ended pattern,
+incomplete filter, or late cap), 6,602 run a valid check on a different
+request value while the tainted value reaches the sink, and 7,907 run no
+check. All invented identifiers now draw from a single neutral pool across
+both sides, resolving the 2026.12.15 identifier leakage documented in
+Changelog.md (no invented name appears in 5 or more files of one side of a
+class and zero of the other). Leave-one-out Youden's J for a sink-only rule
+is negative across all injection classes (-1.00 to -0.25 standalone; -1.00
+to -0.16 in applications).
+
+3. C/C++ sanitizer verification and ground-truth audit
+All 3,920 C and C++ standalone cases (modern and legacy) were built with
+AddressSanitizer, UndefinedBehaviorSanitizer, and LeakSanitizer and
+executed against extreme inputs, with C cases also run through GCC
+-fanalyzer. Zero safe cases triggered a sanitizer report. Dynamic sanitizer
+floors across the 70 vulnerable cases per memory class: 70/70 divide by
+zero and null dereference, 69/70 use after free, 59/70 memory leak, 54/70
+double free, 52/70 heap overflow and format string, 48/70 buffer overflow
+and buffer over-read, 47/70 integer overflow, and 22/70 uninitialized
+variable (Clang 18 static analyzer flagged 70/70 vulnerable C++
+uninitialized-variable cases and 0/70 safe). Six open-source scanners
+(bandit, gosec, Psalm, Semgrep, opengrep, and Bearer) were also run over
+the release, with 13,861 cross-class findings on safe cases screened.
+
+Full defect accounting for 2026.12.15 (including the 19 safe standalone
+cases and 6 safe application flows that were exploitable) is recorded in
+Changelog.md. Reporting procedures and contributor verification are
+documented in Contributing.md and Credits.md. Ground-truth disputes, scorer
+misses, and false-label reports from analyzer maintainers are welcome.
+
+John
+BenchProctor maintainer, Code Reality Labs
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
