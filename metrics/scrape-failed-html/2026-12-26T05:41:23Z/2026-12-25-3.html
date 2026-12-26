@@ -1,0 +1,455 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - wolfSSL &lt;= 5.9.4: client certificate authentication bypasses and
+ out-of-bounds writes fixed without CVE; wolfCrypt FIPS 140-3 conformance</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="2">[&lt;prev]</a> <a href="4">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;CAK3hNHboZRPN2YrDSB0_L1Qx77KzXG3iBHba389TfqCXY36x2A&#64;mail.gmail.com&gt;
+Date: Thu, 24 Dec 2026 21:47:42 -0800
+From: Abhinav Agarwal &lt;abhinavagarwal1996&#64;...il.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Subject: wolfSSL &lt;= 5.9.4: client certificate authentication bypasses and
+ out-of-bounds writes fixed without CVE; wolfCrypt FIPS 140-3 conformance
+
+Hi,
+
+This post covers issues I recently reported to wolfSSL:
+
+1. Vulnerabilities that have a public fix but no CVE.
+2. Possible FIPS 140-3 non-conformance in validated wolfCrypt modules.
+
+Numbers such as #23154 are wolfSSL Zendesk ticket IDs.
+
+
+1. Vulnerabilities fixed without a CVE
+======================================
+
+wolfSSL does not consider an issue that is already fixed on master to be
+a security incident, and does not intend to issue CVEs for such issues:
+
+  "We do not consider this a security incident as this is already fixed.
+  Once something is fixed on master, we generally do not issue a CVE for
+  the issue if it is found after the fix is public." (#23153)
+
+  "We do not retroactively issue CVEs once fixes are public." (#23141)
+
+wolfSSL asked me to "withhold your findings until the fix makes it into
+a release" (#23153). I include technical details for issues with a
+released fix and withhold them for the rest (1.3).
+
+Everything described in 1.1 and 1.2 is fixed in v5.9.6. #23140 (AES-GCM
+IV replaced by zeros) was also fixed without a CVE; see 2.1.
+
+CVSS 3.1 scores are the ones I proposed to wolfSSL.
+
+1.1  Client certificate authentication bypasses (#23154)
+--------------------------------------------------------
+
+I found these three independently and do not claim to be the first.
+Reproduced with nginx 1.28.1, an --enable-nginx build and
+"ssl_verify_client on".
+
+(A) A CA certificate sent by a client stays trusted
+
+  CVSS:     9.1 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N)
+  Affected: v4.2.0 to v5.9.4
+  Fixed in: v5.9.6, <a href="https://github.com/wolfSSL/wolfssl/pull/11110" rel="nofollow">https://github.com/wolfSSL/wolfssl/pull/11110</a>
+
+nginx's verify callback always returns 1, and nginx checks the result
+after the handshake. When the callback returns 1 for a chain CA that
+failed verification, ProcessPeerCerts() clears the error and adds that
+CA to the SSL_CTX trust store. It stays trusted until the worker process
+is replaced:
+<a href="https://github.com/wolfSSL/wolfssl/blob/v5.9.4-stable/src/internal.c#L18855-L18924" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.9.4-stable/src/internal.c#L18855-L18924</a>
+
+The client makes a CA certificate that names the trusted CA as its
+issuer; the server sends that name in its CertificateRequest. It
+connects once with this CA certificate in the chain, then again with
+only its leaf certificate. It needs no certificate or key from the
+trusted CA.
+
+  v5.9.4 -&gt; 400, then 200 with $ssl_client_verify = SUCCESS
+  v5.9.6 -&gt; 400, then 400
+
+(B) The server's own chain certificates become trusted CAs
+
+  CVSS:     9.1 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N)
+  Affected: v3.11.0 to v5.9.2
+  Fixed in: v5.9.4, <a href="https://github.com/wolfSSL/wolfssl/pull/11305" rel="nofollow">https://github.com/wolfSSL/wolfssl/pull/11305</a>
+
+nginx loads the intermediate certificates in its ssl_certificate file
+with SSL_CTX_set0_chain(). wolfssl_ctx_add_to_chain() also adds them to
+the trust store:
+
+      res = AddCA(ctx-&gt;cm, &amp;derBuffer, WOLFSSL_USER_CA,
+          GET_VERIFY_SETTING_CTX(ctx));
+
+<a href="https://github.com/wolfSSL/wolfssl/blob/v5.9.2-stable/src/ssl_load.c#L4942-L4975" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.9.2-stable/src/ssl_load.c#L4942-L4975</a>
+
+nginx then accepts client certificates from the CA that issued the
+server's certificate, even though ssl_client_certificate names a
+different CA. A certificate with only the serverAuth purpose is enough.
+
+  v5.9.2 -&gt; 200 with $ssl_client_verify = SUCCESS
+  v5.9.4 -&gt; 400
+
+(C) A resumed TLS 1.3 handshake accepts a client certificate without
+    CertificateVerify
+
+  CVSS:     9.1 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N)
+  Affected: v5.2.0 to v5.9.2
+  Fixed in: v5.9.4, <a href="https://github.com/wolfSSL/wolfssl/pull/11458" rel="nofollow">https://github.com/wolfSSL/wolfssl/pull/11458</a>
+            (CVE-2026-93304 covers a different fix in the same PR)
+
+The client connects without a certificate to get a session ticket. It
+then resumes and sends another user's public certificate, without
+proving that it has the private key. The server accepts the unsolicited
+Certificate message:
+<a href="https://github.com/wolfSSL/wolfssl/blob/v5.9.2-stable/src/tls13.c#L13268-L13286" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.9.2-stable/src/tls13.c#L13268-L13286</a>
+
+The check for a missing CertificateVerify is skipped in a PSK handshake:
+<a href="https://github.com/wolfSSL/wolfssl/blob/v5.9.2-stable/src/tls13.c#L13499-L13555" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.9.2-stable/src/tls13.c#L13499-L13555</a>
+
+  v5.9.2 -&gt; 400, then 200 as the other user
+  v5.9.4 -&gt; 400, then the handshake fails
+
+1.2  Out-of-bounds writes in wolfCrypt (#23141)
+-----------------------------------------------
+
+Both are also present in v5.2.1-stable, the public source for FIPS
+certificate #4718.
+
+(A) wc_RsaPrivateDecrypt() writes one byte past the output buffer
+
+  CVSS:     4.8 (AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L)
+  Affected: v3.15.7 to v5.8.4 (outLen = 0: to v5.9.4)
+  Fixed in: v5.9.0
+            <a href="https://github.com/wolfSSL/wolfssl/commit/23c5678797007ceb6057b90c29dee481eb729e45" rel="nofollow">https://github.com/wolfSSL/wolfssl/commit/23c5678797007ceb6057b90c29dee481eb729e45</a>
+            v5.9.6 for outLen = 0, reported by Basavesh Ammanaghatta
+            Shivakumar and Swarn Priya
+            <a href="https://github.com/wolfSSL/wolfssl/commit/f90842bb586a89bd3842c1bcaea218c75b6f8ec1" rel="nofollow">https://github.com/wolfSSL/wolfssl/commit/f90842bb586a89bd3842c1bcaea218c75b6f8ec1</a>
+
+This happens when the decrypted message is longer than outLen. Anyone
+with the public key can create such a ciphertext and choose the byte
+that is written. The copy loop stops advancing at outLen but keeps
+writing to out[i]:
+
+      out[i] = key-&gt;data[j];
+      c  = (signed char)ctMaskGTE((int)j, start);
+      c &amp;= (signed char)ctMaskLT((int)i, (int)outLen);
+
+<a href="https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/wolfcrypt/src/rsa.c#L3641-L3648" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.8.4-stable/wolfcrypt/src/rsa.c#L3641-L3648</a>
+
+With a 100-byte message and outLen = 16:
+
+  v5.8.4 -&gt; -131 (RSA_BUFFER_E), out[16] overwritten with the last
+            plaintext byte
+  v5.9.0 -&gt; -131 (RSA_BUFFER_E), out[16] unchanged
+
+OAEP and unpadded decryption have the same write. I found no affected
+path in wolfSSL's TLS or PKCS#7 code.
+
+(B) wc_Tls13_HKDF_Expand_Label() overflows a stack buffer
+
+  CVSS:     none proposed
+  Affected: v5.0.0 to v5.5.1
+  Fixed in: v5.5.2
+            <a href="https://github.com/wolfSSL/wolfssl/commit/56d60877497dee04900c57c4f91339b3ded00537" rel="nofollow">https://github.com/wolfSSL/wolfssl/commit/56d60877497dee04900c57c4f91339b3ded00537</a>
+
+The label is copied into a fixed stack array without a length check:
+
+      byte   data[MAX_TLS13_HKDF_LABEL_SZ];
+      ...
+      XMEMCPY(&amp;data[idx], label, labelLen);
+
+<a href="https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/kdf.c#L435-L451" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/kdf.c#L435-L451</a>
+
+wolfSSL_export_keying_material() on a TLS 1.3 connection reaches it. RFC
+8446 Section 7.1 allows labels up to 249 bytes. With v5.2.1:
+
+  40-byte label  -&gt; 1 (success)
+  200-byte label -&gt; AddressSanitizer: stack-buffer-overflow, WRITE of
+                    size 200
+
+The application chooses the label. I found no way for a TLS peer to
+control it.
+
+1.3  Reports without a released fix
+-----------------------------------
+
+Both tickets are closed. At wolfSSL's request, I am withholding the
+technical details until the fixes are in a release.
+
+#23153  Certificate verification issue in the OpenSSL compatibility
+        layer
+  CVSS:     7.5 (AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H)
+  Affected: v5.9.2, v5.9.4, v5.9.6 and master
+  Status:   an open pull request appears to fix it:
+            <a href="https://github.com/wolfSSL/wolfssl/pull/12041" rel="nofollow">https://github.com/wolfSSL/wolfssl/pull/12041</a>
+
+#23152  Certificate verification issue in the OpenSSL compatibility
+        layer
+  CVSS:     7.4 (AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N)
+  Affected: v5.9.2, v5.9.4, v5.9.6 and master
+  Status:   wolfSSL answered that it is already fixed on master. I found
+            no fix there as of 2026-12-24.
+
+
+2. Possible FIPS 140-3 non-conformance
+======================================
+
+2.1  AES-GCM: module-generated IV is replaced by zeros (#23140)
+---------------------------------------------------------------
+
+Certificates: #4718 (v5.2.1), #5041 (v5.2.0.1), #5548 (v5.2.3)
+
+If the AES-GCM key is set after wc_AesGcmSetIV(), the random IV that the
+module generated is overwritten with zeros. wc_AesGcmEncrypt_ex() then
+encrypts under the all-zero IV and returns 0.
+
+Requirement:
+- SP 800-38D Section 8: the probability of using the same IV and key for
+  two different inputs must not exceed 2^-32.
+- FIPS 140-3 IG C.H, scenario 2: an internally generated IV must come
+  from an approved DRBG inside the module and be at least 96 bits.
+- All three Security Policies claim C.H scenario 2 for internal IVs
+  (#4718 and #5548: Section 2.7, item 3a; #5041: page 6, item 3a).
+  None of them says that the key must be set before the IV.
+
+Code (v5.2.1-stable, wolfcrypt/src/aes.c):
+
+- wc_AesGcmSetIV() writes the DRBG output to aes-&gt;reg and sets
+  aes-&gt;nonceSz:
+  <a href="https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/aes.c#L9472-L9507" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/aes.c#L9472-L9507</a>
+
+- wc_AesGcmSetKey() loads a zero IV into aes-&gt;reg but leaves
+  aes-&gt;nonceSz set:
+
+      XMEMSET(iv, 0, AES_BLOCK_SIZE);
+      ret = wc_AesSetKey(aes, key, len, iv, AES_ENCRYPTION);
+
+  <a href="https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/aes.c#L4639-L4640" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/aes.c#L4639-L4640</a>
+
+- wc_AesGcmEncrypt_ex() checks only that ivOutSz equals aes-&gt;nonceSz,
+  then encrypts under aes-&gt;reg:
+  <a href="https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/aes.c#L9510-L9544" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/v5.2.1-stable/wolfcrypt/src/aes.c#L9510-L9544</a>
+
+Result, using the same key in two new Aes objects:
+
+  v5.2.1-stable
+    SetKey, SetIV, Encrypt_ex -&gt; 0, two different random IVs
+    SetIV, SetKey, Encrypt_ex -&gt; 0, IV 000000000000000000000000 twice
+
+  v5.9.6-stable
+    SetIV, SetKey, Encrypt_ex -&gt; 0, two different random IVs
+
+Reusing an IV under one key exposes the XOR of the plaintexts and allows
+tag forgery. wolfSSL's own TLS code sets the key first and is not
+affected.
+
+Fixed in v5.9.6-stable:
+<a href="https://github.com/wolfSSL/wolfssl/commit/6ced6dd80175c3ca070bc4a6b06d129ac6653845" rel="nofollow">https://github.com/wolfSSL/wolfssl/commit/6ced6dd80175c3ca070bc4a6b06d129ac6653845</a>
+
+Why the validated modules very likely have this:
+- All three Security Policies list aes.c inside the module boundary.
+- wolfSSL's fips-check.sh takes aes.c from v5.2.1-stable for #4718 and
+  from WCv5.0-RC12 for #5041. Both files contain this code:
+  <a href="https://github.com/wolfSSL/wolfssl/blob/d823fea10ea83e1bdd67f145bfbe6ef9d17cd2f7/fips-check.sh#L160-L243" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/d823fea10ea83e1bdd67f145bfbe6ef9d17cd2f7/fips-check.sh#L160-L243</a>
+- For #5548, all six public WCv5.2.3-* tags contain it.
+- The fix was committed on 2026-10-23, after all three validations.
+- It also reproduces through the FIPS wrappers in wolfSSL's FIPS Ready
+  5.2.0 and 5.7.0 bundles.
+
+To test your module: with one key and two new Aes objects, call
+wc_AesGcmSetIV(), wc_AesGcmSetKey() and wc_AesGcmEncrypt_ex() in that
+order, and compare the two returned IVs.
+
+2.2  HMAC and AES keys are not zeroized by the Free calls (#23142)
+------------------------------------------------------------------
+
+Certificate: #5041 (v5.2.0.1)
+
+wc_HmacFree() and wc_AesFree() return without clearing the key.
+
+Requirement:
+- The #5041 Security Policy, Section 4.1, Table 6 (Zeroise), says that
+  key structures allocated by the caller are "zeroized by the Free call
+  corresponding to the allocated structure".
+- Table 9 assigns zeroization method Z1, clearing through Free or
+  function cleanup, to both the HMAC key and the AES key.
+
+Code (WCv5.0-RC12):
+
+- hmac.c contains no ForceZero() call:
+  <a href="https://github.com/wolfSSL/wolfssl/blob/WCv5.0-RC12/wolfcrypt/src/hmac.c#L1070-L1151" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/WCv5.0-RC12/wolfcrypt/src/hmac.c#L1070-L1151</a>
+
+- wc_AesFree() wipes only aes-&gt;devKey, and only in some hardware, async
+  and crypto callback builds. It never wipes aes-&gt;key:
+  <a href="https://github.com/wolfSSL/wolfssl/blob/WCv5.0-RC12/wolfcrypt/src/aes.c#L10323-L10370" rel="nofollow">https://github.com/wolfSSL/wolfssl/blob/WCv5.0-RC12/wolfcrypt/src/aes.c#L10323-L10370</a>
+
+Result, reading each object back after its Free call:
+
+  v5.2.0-stable and FIPS Ready 5.2.0
+    wc_HmacFree() -&gt; key XOR ipad and key XOR opad still present
+    wc_AesFree()  -&gt; key and full key schedule still present
+
+  v5.9.6-stable
+    both objects are cleared
+
+Fixed in v5.6.4 (HMAC) and v5.7.4 (AES):
+<a href="https://github.com/wolfSSL/wolfssl/commit/344e1661e18234c9a3c56d7108aad06987b82b5a" rel="nofollow">https://github.com/wolfSSL/wolfssl/commit/344e1661e18234c9a3c56d7108aad06987b82b5a</a>
+<a href="https://github.com/wolfSSL/wolfssl/commit/f44d12026ab0f72f8765202064fce3df4bdbe870" rel="nofollow">https://github.com/wolfSSL/wolfssl/commit/f44d12026ab0f72f8765202064fce3df4bdbe870</a>
+
+Why the validated module very likely has this:
+- The Security Policy lists aes.c and hmac.c inside the module boundary.
+- fips-check.sh takes both files for #5041 from WCv5.0-RC12, which has
+  the code above.
+- The public FIPS Ready 5.2.0 wrapper for wc_HmacFree() only forwards
+  the call, and there is no wrapper for wc_AesFree().
+
+To test your module: set a known key, call the Free function, then
+search the object for the key (AES) or key XOR 0x36 / 0x5c (HMAC).
+
+2.3  wolfSSL's position
+-----------------------
+
+I do not have access to the validated packages; fips.c is not public. I
+asked wolfSSL whether the validated modules behave this way. They closed
+both tickets without answering.
+
+#23142: "I am closing this ticket as you are claiming an issue against a
+software package you could not have access to."
+
+#23140: "We do not issue CVEs for issues where the fix is already
+public." I asked them to close it if they did not plan to look at the
+FIPS question, and they closed it.
+
+2.4  CMVP
+---------
+
+I wrote to the CMVP in the past but did not hear back, so I am not
+reporting these issues to them.
+If you use a FIPS-validated wolfCrypt module, please test it and raise
+it as appropriate.
+
+Security Policies:
+<a href="https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4718.pdf" rel="nofollow">https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4718.pdf</a>
+<a href="https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5041.pdf" rel="nofollow">https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5041.pdf</a>
+<a href="https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5548.pdf" rel="nofollow">https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5548.pdf</a>
+
+Best,
+Abhinav Agarwal
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
