@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "system": "oss-security-archive",
-  "generated_at": "2026-12-30T16:00:49Z",
-  "last_success_at": "2026-12-30T16:00:49Z",
+  "generated_at": "2026-12-30T22:01:38Z",
+  "last_success_at": "2026-12-30T22:01:38Z",
   "last_run": {
     "status": "ok",
-    "duration_s": 142,
-    "imported": 0,
+    "duration_s": 161,
+    "imported": 12,
     "failed": 0,
     "top_error": null
   },
   "freshness": {
     "expected_interval_s": 14400,
-    "source_lag_s": 36020
+    "source_lag_s": 1608
   },
   "counts": {
-    "messages": 35884,
-    "stored": 49528,
+    "messages": 35896,
+    "stored": 49540,
     "duplicates": 13644
   },
   "problems": [],
