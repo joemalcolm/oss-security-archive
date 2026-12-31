@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Re: The GNU C Library security advisories update for
+ 2026-12-08</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="17">[&lt;prev]</a> <a href="../../../2026/12/31/1">[next&gt;]</a> <a href="17">[&lt;thread-prev]</a> <a href="../../../2026/12/31/1">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;m17bgqo1eu.fsf&#64;gmail.com&gt;
+Date: Wed, 30 Dec 2026 14:21:13 -0800
+From: Collin Funk &lt;collin.funk1&#64;...il.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Cc: Sam James &lt;sam&#64;...too.org&gt;,  Özgün Kültekin
+ &lt;ozgun&#64;...efield.co&gt;
+Subject: Re: The GNU C Library security advisories update for
+ 2026-12-08
+
+Donald Buczek &lt;buczek&#64;...gen.mpg.de&gt; writes:
+
+&gt; I hate that nowadays everything assumes you are using a distribution.
+&gt; The report mentions several distribution versions but omits the basic
+&gt; information: which glibc releases are affected. The major vendors
+&gt; coordinate everything among themselves while the embargo is still
+&gt; active, yet upstream (glibc) doesn't even publish a release or a
+&gt; patch.
+
+I don't really understand the criticism here. If every package were
+required to be released whenever a vulnerability was discovered, the
+cadence would be unsustainable, especially in current year.
+
+Maybe it would be possible for certain severe vulnerabilities, but then
+inevitably someone will be unhappy when they consider something severe
+that the project doesn't. Perhaps any time a software security company
+thinks it is warranted to register a condescending domain name [1], a
+new release should be made? That seems like the most objective measure.
+
+&gt; If you are not using a distribution, you don't get any information
+&gt; until the embargo is lifted. And because distributions have already
+&gt; fixed the issue, upstream does not seem to feel the need to help those
+&gt; who use glibc directly. We are left to dig through repositories and
+&gt; cherry-pick the patches ourselves.
+
+There isn't any possible way to contact every person who uses glibc
+directly, i.e., not using a distribution, without effectively making the
+issue public. That would make any embargo meaningless.
+
+&gt; I don't object to the embargo. I object to what we get when it ends.
+&gt; By then, large distributions have fixed packages ready, but those who
+&gt; use glibc directly get no clear list of affected releases, no new
+&gt; release and no ready-to-apply patch from upstream. The information
+&gt; should be complete and useful to everyone, not only to those who can
+&gt; wait for their distribution. Free software should not leave small
+&gt; organisations and individuals to piece together their own security
+&gt; fixes from the repository.
+
+&gt;From the glibc git repository [2]:
+
+    Vulnerable-Commit: c90a2db6e0c4661091a9c5b1454a9beffc611e9e (glibc-2.1.9000-385)
+    Fix-Commit: 360590d3b2339f1418e82806c334a3dffc7313e7 (2.45)
+    Fix-Commit: dbfe61f146a2360cae7c1a02f1b2df7cdb053269 (2.44-98)
+    Fix-Commit: 6570e979ffea228a65f43ac56f01b641d138f882 (2.43-104)
+    Fix-Commit: 52413b8eddd0e14bd558a4e20a50639867972717 (2.42-123)
+    Fix-Commit: d9087f90b8422f76ce07aec025668fb15b3e519b (2.41-186)
+    Fix-Commit: 8042da2f3ff7cfb82138067d524b2cfc0511065e (2.40-276)
+    Fix-Commit: 33f8312522b07750cfbab8f1533b71f4e2c61f11 (2.39-341)
+    Fix-Commit: 2ac4bf00e0a23f9b4e74b75a7dac076fbc5b1793 (2.38-263)
+    Fix-Commit: f4fd9ae87afb6ceecfb8b838687b599f7d630d92 (2.37-232)
+    Fix-Commit: 2b751cf94f07df7f2381de0db1c4dbdd9c63bad4 (2.36-304)
+    Fix-Commit: 80c48b60b9aa3568ef89118de84386ba75734229 (2.35-440)
+    Fix-Commit: be95f7699dce0ad9516d9cabaeee4b68d4e49607 (2.34-566)
+
+The tag to the right of the "Vulnerable-Commit" shows the first affected
+version, generally, and you can easily see other affected versions using
+'git tag --contains' on the commit hash in the "Fixed-Version".
+
+You can easily get the patch for any of those versions using 'git diff'
+with the hash, or from the online repository [3]. I'm not convinced that
+this is much more work than downloading a patch attached to the email.
+
+Collin
+
+[1] <a href="https://glibchit.com/" rel="nofollow">https://glibchit.com/</a> for this one, gpg.fail, and so on...
+[2] <a href="https://forge.sourceware.org/glibc/glibc-mirror/src/commit/fe05cb2c56dc2c2977a11821c38d57773ed5de82/advisories/GLIBC-SA-2026-0033" rel="nofollow">https://forge.sourceware.org/glibc/glibc-mirror/src/commit/fe05cb2c56dc2c2977a11821c38d57773ed5de82/advisories/GLIBC-SA-2026-0033</a>
+[3] <a href="https://forge.sourceware.org/glibc/glibc-mirror/commit/360590d3b2339f1418e82806c334a3dffc7313e7.patch" rel="nofollow">https://forge.sourceware.org/glibc/glibc-mirror/commit/360590d3b2339f1418e82806c334a3dffc7313e7.patch</a>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
