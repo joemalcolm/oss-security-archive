@@ -1,0 +1,588 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - JSON::PP versions before 4.19 for Perl (7 CVEs)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="8">[&lt;prev]</a> <a href="10">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-Id: &lt;A8DC3BD9-264A-4ADF-8D21-5DF118DB3DAD&#64;stig.io&gt;
+Date: Thu, 31 Dec 2026 14:09:42 +0100
+From: Stig Palmquist &lt;stig&#64;...g.io&gt;
+To: cve-announce&#64;...urity.metacpan.org,
+ oss-security&#64;...ts.openwall.com
+Subject: JSON::PP versions before 4.19 for Perl (7 CVEs)
+
+CVE-2026-118860
+  JSON::PP versions from 3.99_01 before 4.19 for Perl let input
+  chunking change the decoded value of top-level numbers in incr_parse
+
+CVE-2026-118861
+  JSON::PP versions before 4.19 for Perl allow memory exhaustion by
+  encoding exponent notation as full decimal digits under allow_bignum
+
+CVE-2026-118862
+  JSON::PP versions from 3.99_01 before 4.19 for Perl allow memory
+  exhaustion via nested tagged values under allow_tags in decode
+
+CVE-2026-118863
+  JSON::PP versions from 4.07 before 4.19 for Perl allow quadratic CPU
+  use on non-ASCII text in decode and incr_parse
+
+CVE-2026-118864
+  JSON::PP versions from 2.91_01 before 4.19 for Perl allow memory
+  exhaustion by buffering input past max_size after a NUL byte in
+  incr_parse
+
+CVE-2026-160812
+  JSON::PP versions from 4.08 before 4.19 for Perl drop the digit 0
+  written as \u0030 from strings and object keys in decode
+
+CVE-2026-160813
+  JSON::PP versions from 3.99_01 before 4.19 for Perl allow JSON
+  injection via unencoded FREEZE return values under allow_tags in
+  encode
+
+
+========================================================================
+CVE-2026-118860                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-118860
+
+  Distribution:  JSON-PP
+      Versions:  from 3.99_01 before 4.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/JSON-PP" rel="nofollow">https://metacpan.org/dist/JSON-PP</a>
+      VCS Repo:  <a href="https://github.com/makamaka/JSON-PP" rel="nofollow">https://github.com/makamaka/JSON-PP</a>
+
+  Distribution:  perl
+      Versions:  from 5.29.8 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+JSON::PP versions from 3.99_01 before 4.19 for Perl let input chunking
+change the decoded value of top-level numbers in incr_parse
+
+Description
+-----------
+JSON::PP versions from 3.99_01 before 4.19 for Perl let input chunking
+change the decoded value of top-level numbers in incr_parse.
+
+allow_nonref is enabled by default and incr_parse inherits it. A
+top-level number has no closing delimiter, and the incremental parser
+returns it as soon as the buffered input ends. The bytes 12 decode as
+one value when read together, but as 1 and then 2 when split across two
+reads.
+
+A peer that can influence read boundaries can change how many values a
+stream consumer decodes and what they are.
+
+Problem types
+-------------
+- CWE-436 Interpretation Conflict
+
+Workarounds
+-----------
+Install JSON-PP 4.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to JSON-PP 4.19 or later.
+
+References
+----------
+<a href="https://github.com/makamaka/JSON-PP/commit/9ff25d5b9aef56b42299c746c623b05b8952ab80.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/9ff25d5b9aef56b42299c746c623b05b8952ab80.patch</a>
+<a href="https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes" rel="nofollow">https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes</a>
+
+Timeline
+--------
+- 2026-12-07: Version 4.19 released with fix.
+
+Credits
+-------
+Ivan Kolesnyk, reporter
+
+
+========================================================================
+CVE-2026-118861                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-118861
+
+  Distribution:  JSON-PP
+      Versions:  before 4.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/JSON-PP" rel="nofollow">https://metacpan.org/dist/JSON-PP</a>
+      VCS Repo:  <a href="https://github.com/makamaka/JSON-PP" rel="nofollow">https://github.com/makamaka/JSON-PP</a>
+
+  Distribution:  perl
+      Versions:  from 5.13.9 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+JSON::PP versions before 4.19 for Perl allow memory exhaustion by
+encoding exponent notation as full decimal digits under allow_bignum
+
+Description
+-----------
+JSON::PP versions before 4.19 for Perl allow memory exhaustion by
+encoding exponent notation as full decimal digits under allow_bignum.
+
+With allow_bignum, a JSON number with a fraction or exponent decodes to
+a Math::BigFloat, which stores the exponent separately and so decodes
+cheaply. encode writes it in plain decimal form with one digit per unit
+of exponent. Nothing bounds the exponent, so the 12-byte text
+[1e10000000] encodes to 10 MB.
+
+Untrusted JSON decoded with allow_bignum and encoded again can exhaust
+memory.
+
+Problem types
+-------------
+- CWE-405 Asymmetric Resource Consumption (Amplification)
+
+Workarounds
+-----------
+Install JSON-PP 4.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to JSON-PP 4.19 or later.
+
+References
+----------
+<a href="https://github.com/makamaka/JSON-PP/commit/855fa25d7d80a393c5d9b07be23db2c772d8e306.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/855fa25d7d80a393c5d9b07be23db2c772d8e306.patch</a>
+<a href="https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes" rel="nofollow">https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes</a>
+
+Timeline
+--------
+- 2026-12-07: Version 4.19 released with fix.
+
+Credits
+-------
+Ivan Kolesnyk, reporter
+
+
+========================================================================
+CVE-2026-118862                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-118862
+
+  Distribution:  JSON-PP
+      Versions:  from 3.99_01 before 4.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/JSON-PP" rel="nofollow">https://metacpan.org/dist/JSON-PP</a>
+      VCS Repo:  <a href="https://github.com/makamaka/JSON-PP" rel="nofollow">https://github.com/makamaka/JSON-PP</a>
+
+  Distribution:  perl
+      Versions:  from 5.29.8 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+JSON::PP versions from 3.99_01 before 4.19 for Perl allow memory
+exhaustion via nested tagged values under allow_tags in decode
+
+Description
+-----------
+JSON::PP versions from 3.99_01 before 4.19 for Perl allow memory
+exhaustion via nested tagged values under allow_tags in decode.
+
+With allow_tags, "(" starts a tagged value. Its tag and value are
+decoded recursively, and each can start another tagged value. Unlike
+arrays and objects, this nesting is not counted against max_depth.
+
+An attacker can exhaust process memory with a run of "(" bytes, each
+costing more than 1 KB, regardless of max_depth.
+
+Problem types
+-------------
+- CWE-674 Uncontrolled Recursion
+
+Workarounds
+-----------
+Install JSON-PP 4.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to JSON-PP 4.19 or later.
+
+References
+----------
+<a href="https://github.com/makamaka/JSON-PP/commit/f7e48c4493599cd035afee38ef2909130e3accd1.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/f7e48c4493599cd035afee38ef2909130e3accd1.patch</a>
+<a href="https://github.com/makamaka/JSON-PP/commit/dc8463bbc64bafa894be3776df9eb9a5455f6695.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/dc8463bbc64bafa894be3776df9eb9a5455f6695.patch</a>
+<a href="https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes" rel="nofollow">https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes</a>
+
+Timeline
+--------
+- 2026-12-07: Version 4.19 released with fix.
+
+Credits
+-------
+Ivan Kolesnyk, reporter
+
+
+========================================================================
+CVE-2026-118863                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-118863
+
+  Distribution:  JSON-PP
+      Versions:  from 4.07 before 4.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/JSON-PP" rel="nofollow">https://metacpan.org/dist/JSON-PP</a>
+      VCS Repo:  <a href="https://github.com/makamaka/JSON-PP" rel="nofollow">https://github.com/makamaka/JSON-PP</a>
+
+  Distribution:  perl
+      Versions:  from 5.35.7 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+JSON::PP versions from 4.07 before 4.19 for Perl allow quadratic CPU
+use on non-ASCII text in decode and incr_parse
+
+Description
+-----------
+JSON::PP versions from 4.07 before 4.19 for Perl allow quadratic CPU
+use on non-ASCII text in decode and incr_parse.
+
+For every non-ASCII character in a string, decode copies the rest of
+the input to check that the character is valid UTF-8. With utf8
+disabled, incr_parse converts the whole remaining buffer to and from
+UTF-8 for each value it returns. In both cases, doubling the input
+quadruples the work.
+
+incr_parse is affected from version 4.07, and decode and decode_json
+from version 4.08.
+
+An attacker can tie up the process for seconds of CPU time with less
+than a megabyte of non-ASCII JSON.
+
+Problem types
+-------------
+- CWE-407 Inefficient Algorithmic Complexity
+
+Workarounds
+-----------
+Install JSON-PP 4.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to JSON-PP 4.19 or later.
+
+References
+----------
+<a href="https://github.com/makamaka/JSON-PP/commit/0e03070ad3de39e92b4ed51c3c956564105b5a51.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/0e03070ad3de39e92b4ed51c3c956564105b5a51.patch</a>
+<a href="https://github.com/makamaka/JSON-PP/commit/5643798abf28a31684eecb5be0730eaba83a2564.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/5643798abf28a31684eecb5be0730eaba83a2564.patch</a>
+<a href="https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes" rel="nofollow">https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes</a>
+
+Timeline
+--------
+- 2026-12-07: Version 4.19 released with fix.
+
+Credits
+-------
+Ivan Kolesnyk, reporter
+
+
+========================================================================
+CVE-2026-118864                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-118864
+
+  Distribution:  JSON-PP
+      Versions:  from 2.91_01 before 4.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/JSON-PP" rel="nofollow">https://metacpan.org/dist/JSON-PP</a>
+      VCS Repo:  <a href="https://github.com/makamaka/JSON-PP" rel="nofollow">https://github.com/makamaka/JSON-PP</a>
+
+  Distribution:  perl
+      Versions:  from 5.27.1 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+JSON::PP versions from 2.91_01 before 4.19 for Perl allow memory
+exhaustion by buffering input past max_size after a NUL byte in
+incr_parse
+
+Description
+-----------
+JSON::PP versions from 2.91_01 before 4.19 for Perl allow memory
+exhaustion by buffering input past max_size after a NUL byte in
+incr_parse.
+
+incr_parse appends each chunk to its buffer and compares max_size with
+how far the parser has progressed, not with the buffer length. A NUL
+byte inside an array or object stops the parser without an error, so
+the input after it is buffered but does not count towards max_size.
+
+A peer streaming data to an incr_parse consumer can exhaust process
+memory regardless of max_size.
+
+Problem types
+-------------
+- CWE-770 Allocation of Resources Without Limits or Throttling
+
+Workarounds
+-----------
+Install JSON-PP 4.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to JSON-PP 4.19 or later.
+
+References
+----------
+<a href="https://github.com/makamaka/JSON-PP/commit/75ae69ab463315708360403fb2108fe6e9239758.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/75ae69ab463315708360403fb2108fe6e9239758.patch</a>
+<a href="https://github.com/makamaka/JSON-PP/commit/5c2484e8b3dde12537e43104075f8d887413e953.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/5c2484e8b3dde12537e43104075f8d887413e953.patch</a>
+<a href="https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes" rel="nofollow">https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes</a>
+
+Timeline
+--------
+- 2026-12-07: Version 4.19 released with fix.
+
+Credits
+-------
+Ivan Kolesnyk, reporter
+
+
+========================================================================
+CVE-2026-160812                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-160812
+
+  Distribution:  JSON-PP
+      Versions:  from 4.08 before 4.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/JSON-PP" rel="nofollow">https://metacpan.org/dist/JSON-PP</a>
+      VCS Repo:  <a href="https://github.com/makamaka/JSON-PP" rel="nofollow">https://github.com/makamaka/JSON-PP</a>
+
+  Distribution:  perl
+      Versions:  from 5.37.2 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+JSON::PP versions from 4.08 before 4.19 for Perl drop the digit 0
+written as \u0030 from strings and object keys in decode
+
+Description
+-----------
+JSON::PP versions from 4.08 before 4.19 for Perl drop the digit 0
+written as \u0030 from strings and object keys in decode.
+
+decode appends the character for a \uXXXX escape only if that character
+is true in Perl. "0" is false, so \u0030 is skipped without an error.
+`["1\u0030"]` decodes to "1" instead of "10", and
+`{"role":"user","role\u0030":"admin"}` to the single key role with the
+value admin.
+
+An attacker can craft JSON that passes a check made with another
+decoder and yields different values or keys when JSON::PP decodes it.
+
+Problem types
+-------------
+- CWE-436 Interpretation Conflict
+
+Workarounds
+-----------
+Install JSON-PP 4.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to JSON-PP 4.19 or later.
+
+References
+----------
+<a href="https://github.com/makamaka/JSON-PP/commit/8aa3aa37c845da87a62d09bcaa016ae3441ce613.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/8aa3aa37c845da87a62d09bcaa016ae3441ce613.patch</a>
+<a href="https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes" rel="nofollow">https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes</a>
+
+Timeline
+--------
+- 2026-12-07: Version 4.19 released with fix.
+
+Credits
+-------
+Tomohiro Momose, reporter
+
+
+========================================================================
+CVE-2026-160813                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-160813
+
+  Distribution:  JSON-PP
+      Versions:  from 3.99_01 before 4.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/JSON-PP" rel="nofollow">https://metacpan.org/dist/JSON-PP</a>
+      VCS Repo:  <a href="https://github.com/makamaka/JSON-PP" rel="nofollow">https://github.com/makamaka/JSON-PP</a>
+
+  Distribution:  perl
+      Versions:  from 5.29.8 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+JSON::PP versions from 3.99_01 before 4.19 for Perl allow JSON
+injection via unencoded FREEZE return values under allow_tags in encode
+
+Description
+-----------
+JSON::PP versions from 3.99_01 before 4.19 for Perl allow JSON
+injection via unencoded FREEZE return values under allow_tags in
+encode.
+
+With allow_tags, encode calls an object's FREEZE method and writes the
+returned values as the array of a tagged value. They are joined into
+the output as they are instead of being encoded as JSON, so a string
+such as `0],"role":["admin"` closes the array and adds a key to the
+enclosing object.
+
+An attacker who controls a string returned by FREEZE can add or
+overwrite keys in the encoded JSON. If the output is decoded with
+allow_tags, they can also have THAW called with chosen arguments on any
+loaded class that defines it.
+
+Problem types
+-------------
+- CWE-116 Improper Encoding or Escaping of Output
+
+Workarounds
+-----------
+Install JSON-PP 4.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to JSON-PP 4.19 or later.
+
+References
+----------
+<a href="https://github.com/makamaka/JSON-PP/commit/76ffa0b1f5237e57433ee05a0ff8576434b1bf2c.patch" rel="nofollow">https://github.com/makamaka/JSON-PP/commit/76ffa0b1f5237e57433ee05a0ff8576434b1bf2c.patch</a>
+<a href="https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes" rel="nofollow">https://metacpan.org/release/ISHIGAKI/JSON-PP-4.19/changes</a>
+
+Timeline
+--------
+- 2026-12-07: Version 4.19 released with fix.
+
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

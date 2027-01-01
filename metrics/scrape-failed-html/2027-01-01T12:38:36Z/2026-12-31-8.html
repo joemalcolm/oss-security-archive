@@ -1,0 +1,193 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - [NotCVE-2026-0022] oFono 1.22 through 2.19 MBIM command_read_handler Heap-based Buffer Overflow Allows Code Execution via Malicious MBIM Device</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="7">[&lt;prev]</a> <a href="9">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;26cb32998683753308e01c3d&#64;notcve.org&gt;
+Date: Thu, 31 Dec 2026 09:51:09 +0000
+From: advisories&#64;...cve.org
+To: oss-security&#64;...ts.openwall.com
+Subject: [NotCVE-2026-0022] oFono 1.22 through 2.19 MBIM command_read_handler Heap-based Buffer Overflow Allows Code Execution via Malicious MBIM Device
+
+----------------------------------------------------------------------------
+NotCVE Advisory — NotCVE-2026-0022
+----------------------------------------------------------------------------
+
+[-] Summary:
+A heap-based buffer overflow exists in command_read_handler() of the MBIM
+modem driver (drivers/mbimmodem/mbim.c) in oFono. A device that presents
+itself as an MBIM modem, for example a crafted USB device attached to the
+host or a modem whose firmware the attacker already controls, can send an
+MBIM message whose header declares a length larger than the receive buffer,
+and the oFono daemon writes the excess past the end of a heap buffer. No
+credentials on the host and no user action are needed once the device is
+attached. The report says the overflow is used as one step of a chain that
+reaches arbitrary code execution in the oFono process. CVSS:3.1 6.8
+(AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+
+[-] Affected:
+oFono 1.22 through 2.19, when built with the MBIM driver and opening the
+device's MBIM control channel. No fixed version is currently verified: the
+latest release tag, 2.19, and the master branch of the official mirror at
+commit 00c3cb126746b1f68abd5605f5eed655d0fcde2f (2026-05-20) still contain
+the unchecked length.
+
+[-] Technical Description:
+command_read_handler() reads the fixed MBIM message header from the control
+channel and takes its length field, hdr-&gt;len, as sent by the device. It sets
+device-&gt;segment_bytes_remaining to hdr-&gt;len minus sizeof(struct
+mbim_message_header) and uses that value as the iov_len of a readv() whose
+destination is device-&gt;segment. That buffer is allocated with
+l_malloc(max_segment_size - HEADER_SIZE), and max_segment_size is capped at
+MAX_CONTROL_TRANSFER (4096) in mbim_device_new(). No statement compares
+hdr-&gt;len with max_segment_size before the read, so the device decides how
+many bytes are written into a buffer of fixed size. The code suggests that a
+hdr-&gt;len smaller than the header size also makes the unsigned subtraction
+wrap to a very large remaining count.
+
+A device can trigger this by answering with a message of type
+MBIM_COMMAND_DONE or MBIM_INDICATE_STATUS_MSG whose hdr-&gt;len declares more
+bytes than device-&gt;segment can hold, and then supplying that number of
+bytes. They are written past the end of the heap buffer into adjacent
+allocations of the oFono daemon, corrupting heap memory with data chosen by
+the device. The report describes the write as an unbounded heap overflow
+into an allocation whose size the device can influence through its CDC
+descriptor, and says it is combined with other bugs to execute arbitrary
+code in the oFono process; those other bugs are not part of this record.
+
+Weaknesses:
+CWE-122: Heap-based Buffer Overflow
+CWE-130: Improper Handling of Length Parameter Inconsistency
+CAPEC-100: Overflow Buffers
+
+[-] Credit:
+Discovered by Rob Blakely working with TrendAI Zero Day Initiative.
+
+[-] Full Details and Updates:
+<a href="https://notcve.org/notcve/NotCVE-2026-0022" rel="nofollow">https://notcve.org/notcve/NotCVE-2026-0022</a>
+
+[-] Main References:
+<a href="https://lore.kernel.org/all/BYAPR01MB3830E1E9E11FC8716A722A588062A&#64;BYAPR01MB3830.prod.exchangelabs.com/" rel="nofollow">https://lore.kernel.org/all/BYAPR01MB3830E1E9E11FC8716A722A588062A&#64;BYAPR01MB3830.prod.exchangelabs.com/</a>
+<a href="https://lore.kernel.org/all/20261107162219.472399-1-ivo.g.dimitrov.75&#64;gmail.com/" rel="nofollow">https://lore.kernel.org/all/20261107162219.472399-1-ivo.g.dimitrov.75&#64;gmail.com/</a>
+<a href="https://kernel.googlesource.com/pub/scm/network/ofono/ofono/+/refs/tags/2.19/drivers/mbimmodem/mbim.c" rel="nofollow">https://kernel.googlesource.com/pub/scm/network/ofono/ofono/+/refs/tags/2.19/drivers/mbimmodem/mbim.c</a>
+
+[-] About NotCVE:
+NotCVE (<a href="https://notcve.org" rel="nofollow">https://notcve.org</a>) assigns public, timestamped NotCVE IDs to
+vulnerabilities not acknowledged by vendors. Vendor will not assign a CVE?
+Request a NotCVE: <a href="https://notcve.org/form/" rel="nofollow">https://notcve.org/form/</a> · Contributors:
+<a href="https://notcve.org/hall/" rel="nofollow">https://notcve.org/hall/</a>
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

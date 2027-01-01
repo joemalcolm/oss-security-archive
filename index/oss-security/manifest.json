@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "source": "oss-security",
-  "generated_at": "2027-01-01T01:23:04Z",
-  "built_from": {"0": "39e97ace2453a42335ad80d3c5a8453f31b7de3d"},
+  "generated_at": "2027-01-01T12:39:40Z",
+  "built_from": {"0": "6e16112194bf0e3c3e29d06aeb1e3e0c40c4337e"},
   "messages": {
     "2008": {"count": 1358, "sha256": "e7a49d2a86e94083b6358b2ed13d49bea50c5a5d998a0296ad83b098d1288745"},
     "2009": {"count": 1103, "sha256": "ecf8d86e677c520c89bc87030d27f6525c4269c5873c93cc86eca3739b9feda1"},
@@ -22,7 +22,7 @@
     "2023": {"count": 1172, "sha256": "a2ff81100186bb25b2e77f3a5e8ebfd717463b20cfe20ce3a4a80ef252ea14a3"},
     "2024": {"count": 1150, "sha256": "f3b3fec21f5b7006c5cde347e18b71a5f46d3cf856c4b777a25f00358553f831"},
     "2025": {"count": 1168, "sha256": "94f46ce6faa230b5aed67258dabf115150810a54ef65d125c5f557ca88b345d4"},
-    "2026": {"count": 4037, "sha256": "b5405431e80b31a62d8470984bfc7629ba3cc4a1ab9e19373f2942b1512e86b5"}
+    "2026": {"count": 4039, "sha256": "43d407387d194b1beeeb2e2dc3566b159e0dfabd1e9763f7121c69f9443c7f2d"}
   },
   "cves": {
     "1066": {"count": 1, "sha256": "4dcffb7e8d60aa1b367c7b8db41fdea60c047a11e651485a40d5f23bd46a81bb"},
@@ -80,10 +80,10 @@
     "2023": {"count": 1172, "bytes": 3134803, "sha256": "c75359562f1dd90e778f9e640441a795acfdbcf41b08a32aa597b76ccbeec86a"},
     "2024": {"count": 1150, "bytes": 3138855, "sha256": "25c65440eebb454a52f4528ae544534892cd92d66c5013de5b84c6aa753857c9"},
     "2025": {"count": 1168, "bytes": 2989772, "sha256": "39030515cec42d77df1eb942ca7bacd8756d7897642358a5078b1038b3d00cc1"},
-    "2026": {"count": 4037, "bytes": 12169077, "sha256": "9db394f8906b5a74d7c1d249897b0b712d714a26a017371774b90f10ed112e12"}
+    "2026": {"count": 4039, "bytes": 12175317, "sha256": "3519bc4975a350ead1f296d82d25e4b0632e133465046e120729244204c7eb85"}
   },
-  "total_messages": 35914,
-  "total_stored": 49558,
+  "total_messages": 35916,
+  "total_stored": 49560,
   "total_cves": 24847,
   "total_ghsas": 964
 }
