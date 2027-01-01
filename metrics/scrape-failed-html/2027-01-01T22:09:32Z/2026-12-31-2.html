@@ -1,0 +1,337 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Re: NoisyTCP — CVE-2026-99288 (Was Re: Backports available - cBPF JIT spray hardening)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="1">[&lt;prev]</a> <a href="3">[next&gt;]</a> <a href="../../../2026/11/20/3">[&lt;thread-prev]</a> <a href="5">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;e8d72355ffbb7fa529d71ea63a74d444&#64;metztli.com&gt;
+Date: Wed, 30 Dec 2026 20:19:45 -0800
+From: Jose R Rodriguez &lt;jose.r.r&#64;...ztli.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Cc: Greg KH &lt;greg&#64;...ah.com&gt;, Edward Shishkin &lt;edward.shishkin&#64;...il.com&gt;,
+ Reiserfs Devel &lt;reiserfs-devel&#64;...r.kernel.org&gt;
+Subject: Re: NoisyTCP — CVE-2026-99288 (Was Re: Backports available - cBPF JIT spray hardening)
+
+On 2026-11-19 16:45, Dominique Martinet wrote:
+&gt; Hi Jose,
+&gt; 
+&gt; (not sure why this comes as a reply to the bpf hardening CVE..)
+&gt; 
+&gt; Jose R Rodriguez wrote on Thu, Nov 19, 2026 at 03:25:25PM -0800:
+&gt;&gt; Since the time of your comment I have been keeping up with reiser4 
+&gt;&gt; -enhanced
+&gt;&gt; 5.15 LTS build iterations -- with the latest being 5.15.224.
+&gt;&gt; Notwithstanding, 'NoisyTCP — CVE-2026-99288' came along and the latest
+&gt;&gt; 5.15.225 LTS iteration did not address the critical vulnerability. I 
+&gt;&gt; have
+&gt;&gt; the 5.15 LTS kernel(s) deployed online and I got spooked. Accordingly, 
+&gt;&gt; on a
+&gt;&gt; best effort basis, I backported the patch from upstream:
+&gt; 
+&gt; The patch "inet: reject unhashed sockets during established lookups"
+&gt; marked as fixing this CVE already has been backported to older trees,
+&gt; including 5.15 already and is in the 5.15.226-rc1 (which will likely be
+&gt; released today (11/20) or tomorrow)
+&gt; 
+&gt; You can already pull the patch from
+&gt; git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+&gt; if you want to rebuild your own kernel early
+&gt; 
+&gt; 
+&gt; OTOH if you want quick fixes it's best to upgrade to a newer release if
+&gt; possible
+Fact is there are no reiser4 patches for 6.x.y, much less 7.x.y. 
+Accordingly, looking at 5.15.227 LTS even CVE-2026-157840 "ConfusedTCP" 
+has not made it yet. Thus, I have, as well, backported a patch to 
+address referenced vulnerability (as I have resources online running 
+LTS):
+
+ From 8154a65d7b126d62d20bb6d92ee472979e3820cd Mon Sep 17 00:00:00 2001
+ From: Metztli Information Technology &lt;jose&#64;...ocoiatzin.metztli.it&gt;
+Date: Wed, 30 Dec 2026 20:03:27 -0800
+Subject: [PATCH] Ic ce (First) commit patch for 5.15.227 LTS against
+  ConfusedTCP - CVE-2026-157840
+
+---
+  net/ipv4/route.c     |  3 ++-
+  net/ipv4/tcp_ipv4.c  | 28 ++++++++++++++++++++++++++++
+  net/ipv4/udp.c       | 15 ++++++++++++++-
+  net/mptcp/protocol.h |  2 +-
+  net/mptcp/subflow.c  |  2 +-
+  5 files changed, 46 insertions(+), 4 deletions(-)
+
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index 0440fe07e0a1..3dd76ecae6e9 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -1191,7 +1191,8 @@ void ipv4_sk_update_pmtu(struct sk_buff *skb, 
+struct sock *sk, u32 mtu)
+
+  	odst = sk_dst_get(sk);
+
+-	if (sock_owned_by_user(sk) || !odst) {
++	if (sock_owned_by_user(sk) || !odst ||
++	    odst-&gt;ops-&gt;family != AF_INET) {
+  		__ipv4_sk_update_pmtu(skb, sk, mtu);
+  		goto out;
+  	}
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 3a4dce8ea95c..11b32cfe81d2 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -474,6 +474,23 @@ EXPORT_SYMBOL(tcp_ld_RTO_revert);
+   *
+   */
+
++/* Checks the ops, not sk_family, because v4-mapped sockets and 
+requests
++ * made from an IPv4 SYN are AF_INET6 too but send IPv4.
++ */
++static bool tcp_sk_sends_ipv6(const struct sock *sk)
++{
++#if IS_ENABLED(CONFIG_IPV6)
++	if (sk-&gt;sk_family != AF_INET6)
++		return false;
++	if (sk-&gt;sk_state == TCP_NEW_SYN_RECV)
++		return inet_reqsk(sk)-&gt;rsk_ops-&gt;family == AF_INET6;
++	return READ_ONCE(inet_csk(sk)-&gt;icsk_af_ops)-&gt;net_header_len ==
++	       sizeof(struct ipv6hdr);
++#else
++	return false;
++#endif
++}
++
+  int tcp_v4_err(struct sk_buff *skb, u32 info)
+  {
+  	const struct iphdr *iph = (const struct iphdr *)skb-&gt;data;
+@@ -501,6 +518,11 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
+  	}
+  	seq = ntohl(th-&gt;seq);
+  	if (sk-&gt;sk_state == TCP_NEW_SYN_RECV) {
++		if (unlikely(tcp_sk_sends_ipv6(sk))) {
++			sock_gen_put(sk);
++			__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
++			return -ENOENT;
++		}
+  		tcp_req_err(sk, seq, type == ICMP_PARAMETERPROB ||
+  				     type == ICMP_TIME_EXCEEDED ||
+  				     (type == ICMP_DEST_UNREACH &amp;&amp;
+@@ -510,6 +532,12 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
+  	}
+
+  	bh_lock_sock(sk);
++	if (unlikely(tcp_sk_sends_ipv6(sk))) {
++		bh_unlock_sock(sk);
++		sock_put(sk);
++		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
++		return -ENOENT;
++	}
+  	/* If too many ICMPs get dropped on busy
+  	 * servers this needs to be solved differently.
+  	 * We do take care of PMTU discovery (RFC1191) special case :
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index b3878e610c2a..b353cd5975f2 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -647,6 +647,17 @@ static int __udp4_lib_err_encap_no_sk(struct 
+sk_buff *skb, u32 info)
+  	return -ENOENT;
+  }
+
++static bool inet6_sk_no_ipv4_addr(const struct sock *sk)
++{
++#if IS_ENABLED(CONFIG_IPV6)
++	return sk-&gt;sk_family == AF_INET6 &amp;&amp;
++	       !ipv6_addr_any(&amp;sk-&gt;sk_v6_rcv_saddr) &amp;&amp;
++	       !ipv6_addr_v4mapped(&amp;sk-&gt;sk_v6_rcv_saddr);
++#else
++	return false;
++#endif
++}
++
+  /* Try to match ICMP errors to UDP tunnels by looking up a socket 
+without
+   * reversing source and destination port: this will match tunnels that 
+force the
+   * same destination port on both endpoints (e.g. VXLAN, GENEVE). Note 
+that
+@@ -701,7 +712,7 @@ static struct sock *__udp4_lib_err_encap(struct net 
+*net,
+  		up = udp_sk(sk);
+
+  		lookup = READ_ONCE(up-&gt;encap_err_lookup);
+-		if (!lookup || lookup(sk, skb))
++		if (!lookup || inet6_sk_no_ipv4_addr(sk) || lookup(sk, skb))
+  			sk = NULL;
+  	}
+
+@@ -743,6 +754,8 @@ int __udp4_lib_err(struct sk_buff *skb, u32 info, 
+struct udp_table *udptable)
+  			       iph-&gt;saddr, uh-&gt;source, skb-&gt;dev-&gt;ifindex,
+  			       inet_sdif(skb), udptable, NULL);
+
++	if (sk &amp;&amp; unlikely(inet6_sk_no_ipv4_addr(sk)))
++		sk = NULL;
+  	if (!sk || udp_sk(sk)-&gt;encap_type) {
+  		/* No socket for error: try tunnels before discarding */
+  		if (static_branch_unlikely(&amp;udp_encap_needed_key)) {
+diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+index 0e1136783873..f03b1e22b116 100644
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -621,7 +621,7 @@ static inline void mptcp_subflow_tcp_fallback(struct 
+sock *sk,
+  	sk-&gt;sk_write_space = ctx-&gt;tcp_write_space;
+  	sk-&gt;sk_error_report = ctx-&gt;tcp_error_report;
+
+-	inet_csk(sk)-&gt;icsk_af_ops = ctx-&gt;icsk_af_ops;
++	WRITE_ONCE(inet_csk(sk)-&gt;icsk_af_ops, ctx-&gt;icsk_af_ops);
+  }
+
+  static inline bool mptcp_has_another_subflow(struct sock *ssk)
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index c0fb2400b907..258a4afc64a2 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1441,7 +1441,7 @@ void mptcpv6_handle_mapped(struct sock *sk, bool 
+mapped)
+  		return;
+
+  	subflow-&gt;icsk_af_ops = icsk-&gt;icsk_af_ops;
+-	icsk-&gt;icsk_af_ops = target;
++	WRITE_ONCE(icsk-&gt;icsk_af_ops, target);
+  }
+  #endif
+
+-- 
+2.53.0
+
+  - except for embedded or platforms with specific hardware it's
+&gt; generally not too hard to switch to the latest LTS.
+
+-- 
+Best Professional Regards.
+
+--
+Jose R R
+<a href="http://metztli.it" rel="nofollow">http://metztli.it</a>
+---------------------------------------------------------------------------------------------
+Download Metztli Reiser4: Debian Trixie w/ Linux 5.17.15-4 AMD64
+---------------------------------------------------------------------------------------------
+feats ZSTD compression <a href="https://sf.net/projects/metztli-reiser4/" rel="nofollow">https://sf.net/projects/metztli-reiser4/</a>
+-------------------------------------------------------------------------------------------
+Official current Reiser4 resources: <a href="https://reiser4.wiki.kernel.org/" rel="nofollow">https://reiser4.wiki.kernel.org/</a>
+<span style="font-family: times;"><strong>View attachment "</strong><a href="2/1">metztli-5_15_227-LTS-ConfusedTCP.patch</a><strong>" of type "</strong>text/x-diff<strong>" (4892 bytes)</strong></span>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>

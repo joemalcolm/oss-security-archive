@@ -1,0 +1,507 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - libnet for Perl (6 CVEs)</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="12">[&lt;prev]</a> <a href="14">[next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-Id: &lt;105E45F7-598C-4733-9862-A4DF885AC48D&#64;stig.io&gt;
+Date: Thu, 31 Dec 2026 15:27:04 +0100
+From: Stig Palmquist &lt;stig&#64;...g.io&gt;
+To: cve-announce&#64;...urity.metacpan.org,
+ oss-security&#64;...ts.openwall.com
+Subject: libnet for Perl (6 CVEs)
+
+CVE-2026-93469
+  Net::Cmd versions before 3.16 for Perl buffer server responses of any
+  size in memory
+
+CVE-2026-140091
+  Net::FTP versions before 3.18 for Perl accept an active mode data
+  connection from any peer
+
+CVE-2026-160808
+  Net::FTP versions from 1.28 before 3.19 for Perl accept plaintext
+  replies sent before the TLS handshake as TLS replies in starttls
+
+CVE-2026-160809
+  Net::NNTP versions from 3.03 before 3.19 for Perl continue in
+  plaintext after a failed TLS handshake in new
+
+CVE-2026-160810
+  Net::SMTP versions before 3.19 for Perl allow ESMTP parameter
+  injection via an envelope address containing &gt;
+
+CVE-2026-161207
+  Net::Config versions from 1.0607 before 3.19 for Perl run the user's
+  .libnetrc file as Perl code in a set-gid process
+
+
+========================================================================
+CVE-2026-93469                                       CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-93469
+
+  Distribution:  libnet
+      Versions:  before 3.16
+      MetaCPAN:  <a href="https://metacpan.org/dist/libnet" rel="nofollow">https://metacpan.org/dist/libnet</a>
+      VCS Repo:  <a href="https://github.com/steve-m-hay/perl-libnet" rel="nofollow">https://github.com/steve-m-hay/perl-libnet</a>
+
+  Distribution:  perl
+      Versions:  from 5.7.2 before 5.45.5
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+Net::Cmd versions before 3.16 for Perl buffer server responses of any
+size in memory
+
+Description
+-----------
+Net::Cmd versions before 3.16 for Perl buffer server responses of any
+size in memory.
+
+getline collects data until a line ending arrives, response keeps every
+line of a multiline reply, and read_until_dot keeps every line up to
+the terminating dot when called without a filehandle. None of them has
+a size limit. The timeout only measures inactivity, so it does not stop
+a server that keeps sending.
+
+A malicious server can exhaust the memory of a client built on
+Net::Cmd, such as Net::SMTP, Net::FTP, Net::POP3 or Net::NNTP.
+
+Problem types
+-------------
+- CWE-770 Allocation of Resources Without Limits or Throttling
+
+Workarounds
+-----------
+Install libnet 3.16 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to libnet 3.16 or later.
+
+References
+----------
+<a href="https://github.com/steve-m-hay/perl-libnet/commit/3b6f054bfee28c62983e0069eb32f7775ab7df19.patch" rel="nofollow">https://github.com/steve-m-hay/perl-libnet/commit/3b6f054bfee28c62983e0069eb32f7775ab7df19.patch</a>
+<a href="https://github.com/steve-m-hay/perl-libnet/commit/a6caebda645065b2135fcb7e35f7e7f00489b0eb.patch" rel="nofollow">https://github.com/steve-m-hay/perl-libnet/commit/a6caebda645065b2135fcb7e35f7e7f00489b0eb.patch</a>
+<a href="https://metacpan.org/release/SHAY/libnet-3.16/changes" rel="nofollow">https://metacpan.org/release/SHAY/libnet-3.16/changes</a>
+
+Timeline
+--------
+- 2026-10-24: Version 3.16 released with fix.
+
+Credits
+-------
+Jitka Plesnikova, reporter
+
+
+========================================================================
+CVE-2026-140091                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-140091
+
+  Distribution:  libnet
+      Versions:  before 3.18
+      MetaCPAN:  <a href="https://metacpan.org/dist/libnet" rel="nofollow">https://metacpan.org/dist/libnet</a>
+      VCS Repo:  <a href="https://github.com/steve-m-hay/perl-libnet" rel="nofollow">https://github.com/steve-m-hay/perl-libnet</a>
+
+  Distribution:  perl
+      Versions:  from 5.7.2 before 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+Net::FTP versions before 3.18 for Perl accept an active mode data
+connection from any peer
+
+Description
+-----------
+Net::FTP versions before 3.18 for Perl accept an active mode data
+connection from any peer.
+
+In active mode the client listens on a port and uses the first
+connection that arrives for the transfer. It does not check that the
+connection comes from the FTP server.
+
+A local user, or a remote host that can reach the port, can connect
+before the server does. They can then supply the contents of a
+downloaded file or receive an uploaded one.
+
+Passive mode, the default since libnet 1.21, is not affected.
+
+Problem types
+-------------
+- CWE-940 Improper Verification of Source of a Communication Channel
+
+Workarounds
+-----------
+Install libnet 3.18 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to libnet 3.18 or later.
+
+References
+----------
+<a href="https://github.com/steve-m-hay/perl-libnet/commit/bf71d9dbde01d489549d2a9cf679bfda71fe596e.patch" rel="nofollow">https://github.com/steve-m-hay/perl-libnet/commit/bf71d9dbde01d489549d2a9cf679bfda71fe596e.patch</a>
+<a href="https://metacpan.org/release/SHAY/libnet-3.18/changes" rel="nofollow">https://metacpan.org/release/SHAY/libnet-3.18/changes</a>
+
+Timeline
+--------
+- 2026-12-12: Version 3.18 released with fix.
+
+Credits
+-------
+Todd Rinaldo, reporter
+
+
+========================================================================
+CVE-2026-160808                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-160808
+
+  Distribution:  libnet
+      Versions:  from 1.28 before 3.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/libnet" rel="nofollow">https://metacpan.org/dist/libnet</a>
+      VCS Repo:  <a href="https://github.com/steve-m-hay/perl-libnet" rel="nofollow">https://github.com/steve-m-hay/perl-libnet</a>
+
+  Distribution:  perl
+      Versions:  from 5.21.5 through 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+Net::FTP versions from 1.28 before 3.19 for Perl accept plaintext
+replies sent before the TLS handshake as TLS replies in starttls
+
+Description
+-----------
+Net::FTP versions from 1.28 before 3.19 for Perl accept plaintext
+replies sent before the TLS handshake as TLS replies in starttls.
+
+starttls does not discard replies received before the handshake, so
+later commands take them as their own. It also ignores a failure to
+turn on encryption for data connections.
+
+A network attacker can append an error line to the server's plaintext
+reply to AUTH TLS. starttls then returns true but leaves data
+connections unencrypted, and login can return true without sending the
+password.
+
+Problem types
+-------------
+- CWE-349 Acceptance of Extraneous Untrusted Data With Trusted Data
+
+Workarounds
+-----------
+Install libnet 3.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to libnet 3.19 or later.
+
+References
+----------
+<a href="https://github.com/steve-m-hay/perl-libnet/commit/73c12a844d33d58feb61bde9aa92bd879376e6ce.patch" rel="nofollow">https://github.com/steve-m-hay/perl-libnet/commit/73c12a844d33d58feb61bde9aa92bd879376e6ce.patch</a>
+<a href="https://metacpan.org/release/SHAY/libnet-3.19/changes" rel="nofollow">https://metacpan.org/release/SHAY/libnet-3.19/changes</a>
+
+Timeline
+--------
+- 2026-12-24: Version 3.19 released with fix.
+
+
+========================================================================
+CVE-2026-160809                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-160809
+
+  Distribution:  libnet
+      Versions:  from 3.03 before 3.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/libnet" rel="nofollow">https://metacpan.org/dist/libnet</a>
+      VCS Repo:  <a href="https://github.com/steve-m-hay/perl-libnet" rel="nofollow">https://github.com/steve-m-hay/perl-libnet</a>
+
+  Distribution:  perl
+      Versions:  from 5.21.7 through 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+Net::NNTP versions from 3.03 before 3.19 for Perl continue in plaintext
+after a failed TLS handshake in new
+
+Description
+-----------
+Net::NNTP versions from 3.03 before 3.19 for Perl continue in plaintext
+after a failed TLS handshake in new.
+
+With the SSL option, new connects to the server and then starts TLS. If
+the handshake fails on the last host tried, new keeps the open socket
+and returns an unencrypted connection instead of an error. authinfo
+then sends the user name and password in plaintext.
+
+A network attacker can make the handshake fail and answer in place of
+the server to obtain the credentials and to read or modify articles.
+
+Problem types
+-------------
+- CWE-636 Not Failing Securely
+- CWE-319 Cleartext Transmission of Sensitive Information
+
+Workarounds
+-----------
+Install libnet 3.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to libnet 3.19 or later.
+
+References
+----------
+<a href="https://github.com/steve-m-hay/perl-libnet/commit/d8aee46c020b5fb497b07f437ad819a775033443.patch" rel="nofollow">https://github.com/steve-m-hay/perl-libnet/commit/d8aee46c020b5fb497b07f437ad819a775033443.patch</a>
+<a href="https://metacpan.org/release/SHAY/libnet-3.19/changes" rel="nofollow">https://metacpan.org/release/SHAY/libnet-3.19/changes</a>
+
+Timeline
+--------
+- 2026-12-24: Version 3.19 released with fix.
+
+
+========================================================================
+CVE-2026-160810                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-160810
+
+  Distribution:  libnet
+      Versions:  before 3.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/libnet" rel="nofollow">https://metacpan.org/dist/libnet</a>
+      VCS Repo:  <a href="https://github.com/steve-m-hay/perl-libnet" rel="nofollow">https://github.com/steve-m-hay/perl-libnet</a>
+
+  Distribution:  perl
+      Versions:  from 5.7.2 through 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+Net::SMTP versions before 3.19 for Perl allow ESMTP parameter injection
+via an envelope address containing &gt;
+
+Description
+-----------
+Net::SMTP versions before 3.19 for Perl allow ESMTP parameter injection
+via an envelope address containing &gt;.
+
+Methods such as mail and recipient put the address in angle brackets
+without checking it for &gt;. The server reads whatever follows that
+character as ESMTP parameters. No line break is needed.
+
+Example:
+
+  $smtp-&gt;mail('user&#64;...mple.org&gt; AUTH=&lt;admin&#64;...mple.org');
+  # MAIL FROM:&lt;user&#64;...mple.org&gt; AUTH=&lt;admin&#64;...mple.org&gt;
+
+An attacker who supplies a sender or recipient address can set
+parameters that the application did not, such as AUTH to name another
+submitter or NOTIFY to suppress bounce messages.
+
+Problem types
+-------------
+- CWE-88 Improper Neutralization of Argument Delimiters in a Command
+
+Workarounds
+-----------
+Install libnet 3.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to libnet 3.19 or later.
+
+References
+----------
+<a href="https://github.com/steve-m-hay/perl-libnet/commit/95901cad53bd9e9812f9ebefa0802b00a0ab87c8.patch" rel="nofollow">https://github.com/steve-m-hay/perl-libnet/commit/95901cad53bd9e9812f9ebefa0802b00a0ab87c8.patch</a>
+<a href="https://metacpan.org/release/SHAY/libnet-3.19/changes" rel="nofollow">https://metacpan.org/release/SHAY/libnet-3.19/changes</a>
+
+Timeline
+--------
+- 2026-12-24: Version 3.19 released with fix.
+
+
+========================================================================
+CVE-2026-161207                                      CPAN Security Group
+========================================================================
+
+        CVE ID:  CVE-2026-161207
+
+  Distribution:  libnet
+      Versions:  from 1.0607 before 3.19
+      MetaCPAN:  <a href="https://metacpan.org/dist/libnet" rel="nofollow">https://metacpan.org/dist/libnet</a>
+      VCS Repo:  <a href="https://github.com/steve-m-hay/perl-libnet" rel="nofollow">https://github.com/steve-m-hay/perl-libnet</a>
+
+  Distribution:  perl
+      Versions:  from 5.7.2 through 5.45.6
+      MetaCPAN:  <a href="https://metacpan.org/dist/perl" rel="nofollow">https://metacpan.org/dist/perl</a>
+      VCS Repo:  <a href="https://github.com/Perl/perl5" rel="nofollow">https://github.com/Perl/perl5</a>
+
+
+Net::Config versions from 1.0607 before 3.19 for Perl run the user's
+.libnetrc file as Perl code in a set-gid process
+
+Description
+-----------
+Net::Config versions from 1.0607 before 3.19 for Perl run the user's
+.libnetrc file as Perl code in a set-gid process.
+
+When loaded, Net::Config runs .libnetrc from the home directory of the
+user. It skips the file if the real and effective user IDs differ, but
+does not compare the group IDs.
+
+A local user can run arbitrary code with the group privileges of a
+set-gid Perl program that loads Net::Config, directly or through a
+module such as Net::FTP or Net::SMTP.
+
+Problem types
+-------------
+- CWE-250 Execution with Unnecessary Privileges
+- CWE-427 Uncontrolled Search Path Element
+
+Workarounds
+-----------
+Install libnet 3.19 or later into your @INC include path, so it takes
+precedence over the vulnerable core module shipped with Perl.
+
+Solutions
+---------
+Upgrade to libnet 3.19 or later.
+
+References
+----------
+<a href="https://github.com/steve-m-hay/perl-libnet/commit/886d11f7907a787af00d2b6b0fc2dfc2ff29467c.patch" rel="nofollow">https://github.com/steve-m-hay/perl-libnet/commit/886d11f7907a787af00d2b6b0fc2dfc2ff29467c.patch</a>
+<a href="https://metacpan.org/release/SHAY/libnet-3.19/changes" rel="nofollow">https://metacpan.org/release/SHAY/libnet-3.19/changes</a>
+
+Timeline
+--------
+- 2026-12-24: Version 3.19 released with fix.
+
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
