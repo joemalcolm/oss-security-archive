@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>oss-security - Northstar, abuse of supply chain infrastructure, and social
+ engineering tactics against multiple Linux distributions</title>
+
+<link href="/style.css" type="text/css" rel="stylesheet">
+<style type="text/css">
+.calendar { text-align: center; }
+.ccell { background: #ccc; width: 5ex; padding: 2px; }
+
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+<table bgcolor="#ffffff" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+
+<td>
+<a href="/"><img class="logo" src="/logo.png" border="0" width="182" height="80" alt="Openwall"></a>
+<td width="100%">
+<div class="nav">
+<ul>
+<li><a href="/">Products</a>
+<ul>
+<li><a href="/Owl/">Openwall GNU/*/Linux &nbsp; <i>server OS</i></a>
+<li><a href="/lkrg/">Linux Kernel Runtime Guard</a>
+<li><a href="/john/">John the Ripper &nbsp; <i>password cracker</i></a>
+<ul>
+<li><a href="/john/">Free &amp; Open Source for any platform</a>
+<li><a href="/john/cloud/">in the cloud</a>
+<li><a href="/john/pro/linux/">Pro for Linux</a>
+<li><a href="/john/pro/macosx/">Pro for macOS</a>
+</ul>
+<li><a href="/wordlists/">Wordlists &nbsp; <i>for password cracking</i></a>
+<li><a href="/passwdqc/">passwdqc &nbsp; <i>policy enforcement</i></a>
+<ul>
+<li><a href="/passwdqc/">Free &amp; Open Source for Unix</a>
+<li><a href="/passwdqc/windows/">Pro for Windows (Active Directory)</a>
+</ul>
+<li><a href="/yescrypt/">yescrypt &nbsp; <i>KDF &amp; password hashing</i></a>
+<li><a href="/yespower/">yespower &nbsp; <i>Proof-of-Work (PoW)</i></a>
+<li><a href="/crypt/">crypt_blowfish &nbsp; <i>password hashing</i></a>
+<li><a href="/phpass/">phpass &nbsp; <i>ditto in PHP</i></a>
+<li><a href="/tcb/">tcb &nbsp; <i>better password shadowing</i></a>
+<li><a href="/pam/">Pluggable Authentication Modules</a>
+<li><a href="/scanlogd/">scanlogd &nbsp; <i>port scan detector</i></a>
+<li><a href="/popa3d/">popa3d &nbsp; <i>tiny POP3 daemon</i></a>
+<li><a href="/blists/">blists &nbsp; <i>web interface to mailing lists</i></a>
+<li><a href="/msulogin/">msulogin &nbsp; <i>single user mode login</i></a>
+<li><a href="/php_mt_seed/">php_mt_seed &nbsp; <i>mt_rand() cracker</i></a>
+</ul>
+<li><a href="/services/">Services</a>
+<li id="narrow-li-1"><a>Publications</a>
+<ul>
+<li><a href="/articles/">Articles</a>
+<li><a href="/presentations/">Presentations</a>
+</ul>
+<li><a>Resources</a>
+<ul>
+<li><a href="/lists/">Mailing lists</a>
+<li><a href="https://openwall.info/wiki/">Community wiki</a>
+<li><a href="https://github.com/openwall">Source code repositories (GitHub)</a>
+<li><a href="/mirrors/">File archive &amp; mirrors</a>
+<li><a href="/signatures/">How to verify digital signatures</a>
+<li><a href="/ove/">OVE IDs</a>
+</ul>
+<li id="last-li"><a href="/news">What's new</a>
+</ul>
+</div>
+
+
+</table>
+
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+<a href="https://twitter.com/openwall">
+Follow @Openwall on Twitter for new release announcements and other news</a>
+
+</TABLE>
+</TABLE>
+
+<a href="../../../2026/12/31/17">[&lt;prev]</a> <a href="2">[next&gt;]</a> <a href="6">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-ID: &lt;20261231161306.1215278d&#64;gmail.com&gt;
+Date: Thu, 31 Dec 2026 16:13:06 -0600
+From: Aaron Rainbolt &lt;arraybolt3&#64;...il.com&gt;
+To: oss-security&#64;...ts.openwall.com
+Cc: arraybolt3&#64;...eup.net
+Subject: Northstar, abuse of supply chain infrastructure, and social
+ engineering tactics against multiple Linux distributions
+
+I think most of us here who pay attention to Linux happenings in
+general already know what's happening here, but in case some of us are
+living under a rock, I figured it was worth bringing here.
+
+Recently a largely LLM-vibe-coded web browser named Northstar [1]
+(previously also known as Nordstjernen but that name seems to have been
+dropped) has popped up. This in and of itself is no big news, people
+vibecode things all the time. What is concerning is some of the tactics
+the browser's author has been using against major open-source
+infrastructure in an attempt to get their browser as widely available
+as possible:
+
+* At least two major threads on debian-devel have appeared regarding
+  the browser [2] [3], in both of which the developer has been
+  **extremely** (it's hard to overstate just how extremely) pushy at
+  trying to get someone, anyone, to allow the browser to be packaged
+  for Debian and placed into the official repos. This has included
+  accusing the Linux kernel's ext4 filesystem maintainer of
+  semi-malicious behavior in response to a security review they
+  produced [4], repeatedly inferring that accepting the browser into
+  the distribution is a moral obligation [5] [6], and potentially
+  offering to bribe Debian developers into helping them [9], seemingly
+  all to try to get their browser used by as many people as possible
+  [7].
+* Despite this, they (at least initially) displayed a serious lack of
+  ability to create a secure product, as the ext4 filesystem maintainer
+  pointed out quite powerfully [8].
+* At the same time, they began pressuring Fedora into accepting the
+  browser [10]. Apparently they have done similar things with Arch,
+  however the Arch mailing list interface is down right now so I can't
+  find a link to it.
+* They intend to abuse popular programming package managers (Node's NPM,
+  Python's PyPI, and Rust's crates.io) to act as distribution
+  mechanisms for the browser. [11]
+
+LWN did an article about some of these happenings [12], but some of
+them are recent (as in, happened today) developments.
+
+Given that web browsers have access to almost everything you could ever
+know about a human in 2027 and often can be used to compromise
+everything they use, this is, to state it gently, alarming. While I
+haven't seen anyone find a backdoor in the browser *yet*, that doesn't
+mean one won't be introduced later, that doesn't mean one is even
+needed given that the browser appears to be about as secure as a spider
+web acting as a front door, and that doesn't mean one won't be found
+eventually (given that the browser is hundreds of thousands of lines
+long).
+
+If you are maintaining an operating system or distribution thereof, and
+are interacting with Northstar and its developers, I would encourage
+some level of caution. The world has seen these patterns of insistence
+with at least two large-scale social engineering attacks (xz-utils and
+anacron), and while this isn't an exact analog to either of them, the
+similarities are there.
+
+Stay safe, and happy new year everyone :)
+
+[1] <a href="https://github.com/nordstjernen-web/northstar-web-browser" rel="nofollow">https://github.com/nordstjernen-web/northstar-web-browser</a>
+[2] <a href="https://lists.debian.org/debian-devel/2026/10/msg00114.html" rel="nofollow">https://lists.debian.org/debian-devel/2026/10/msg00114.html</a>
+[3] <a href="https://lists.debian.org/debian-devel/2026/12/msg00427.html" rel="nofollow">https://lists.debian.org/debian-devel/2026/12/msg00427.html</a>
+[4] <a href="https://lists.debian.org/debian-devel/2026/10/msg00226.html" rel="nofollow">https://lists.debian.org/debian-devel/2026/10/msg00226.html</a>
+[5] <a href="https://lists.debian.org/debian-devel/2026/12/msg00550.html" rel="nofollow">https://lists.debian.org/debian-devel/2026/12/msg00550.html</a>
+[6] <a href="https://lists.debian.org/debian-devel/2026/12/msg00529.html" rel="nofollow">https://lists.debian.org/debian-devel/2026/12/msg00529.html</a>
+[7] <a href="https://lists.debian.org/debian-devel/2026/10/msg00116.html" rel="nofollow">https://lists.debian.org/debian-devel/2026/10/msg00116.html</a>
+[8] <a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1142659" rel="nofollow">https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1142659</a>
+[9] <a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1142659" rel="nofollow">https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1142659</a>
+[10]
+<a href="https://lists.fedoraproject.org/archives/list/devel&#64;lists.fedoraproject.org/thread/N6EEYZA6Y5VSUE2GTDFOHRLGEATOJHP2/" rel="nofollow">https://lists.fedoraproject.org/archives/list/devel&#64;lists.fedoraproject.org/thread/N6EEYZA6Y5VSUE2GTDFOHRLGEATOJHP2/</a>
+[11] <a href="https://lists.debian.org/debian-devel/2026/12/msg00530.html" rel="nofollow">https://lists.debian.org/debian-devel/2026/12/msg00530.html</a>
+[12] <a href="https://lwn.net/Articles/1102738/" rel="nofollow">https://lwn.net/Articles/1102738/</a>
+
+<span style="font-family: times;"><strong>Content of type "</strong>application/pgp-signature<strong>" skipped</strong></span>
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+Please check out the
+<a href="https://oss-security.openwall.org/wiki/">
+Open Source Software Security Wiki</a>, which is counterpart to this
+<a href="https://oss-security.openwall.org/wiki/mailing-lists/oss-security">mailing list</a>.
+<p>
+Confused about <a href="/lists/">mailing lists</a> and their use?
+<a href="https://en.wikipedia.org/wiki/Electronic_mailing_list">Read about mailing lists on Wikipedia</a>
+and check out these
+<a href="https://www.complang.tuwien.ac.at/anton/mail-news-errors.html">guidelines on proper formatting of your messages</a>.
+<p>
+
+</body>
+</html>
